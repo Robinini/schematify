@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "schematify"
+version = "0.0.1"
+description = "Octilinear (metro-map style) schematics of geographic networks: rivers, sewers, water supply, transit."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["networkx>=3", "shapely>=2", "ortools>=9.10"]
+
+[project.optional-dependencies]
+geo = ["geopandas>=0.14", "pyproj"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["schematify*"]

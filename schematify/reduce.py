@@ -1,0 +1,156 @@
+"""Network reduction: collapse chains of pass-through nodes into single edges.
+
+This is both the classic metro-map preprocessing step (Noellenburg & Wolff 2011, §5.1:
+contract degree-2 stations between interchanges) and the way a wastewater
+*Stammkarte* is derived from the detailed pipe network (manholes between special
+structures disappear, the trunk remains).
+
+Graph convention (networkx ``MultiDiGraph``):
+
+* node attrs: ``x``, ``y`` (projected or lon/lat), optional ``kind``, ``label``
+* edge attrs: ``coords`` (list of (x, y), oriented u -> v), ``line`` (hashable key
+  that must match for two edges to merge: e.g. Nutzungsart, set of metro lines),
+  optional ``members`` (source ids)
+* edge direction = flow direction for directed networks (rivers, sewers). For
+  undirected networks (metro) pass ``directed=False``: orientation is then ignored.
+"""
+from __future__ import annotations
+
+from typing import Callable, Hashable
+
+import networkx as nx
+
+KeepFn = Callable[[Hashable, dict], bool]
+
+
+def _pass_through(G: nx.MultiDiGraph, n, directed: bool):
+    """Return (e_in, e_out) if ``n`` is a pass-through node, else None.
+
+    Each edge is (u, v, key, data). Directed: exactly one inflow, one outflow.
+    Undirected: exactly two incident edges, no self-loop.
+    """
+    ins = list(G.in_edges(n, keys=True, data=True))
+    outs = list(G.out_edges(n, keys=True, data=True))
+    if directed:
+        if len(ins) == 1 and len(outs) == 1 and ins[0][0] != n:
+            return ins[0], outs[0]
+        return None
+    inc = ins + outs
+    if len(inc) != 2 or any(u == v for u, v, *_ in inc):
+        return None
+    a, b = inc
+    # orient both so the chain reads a.u -> n -> b.v
+    if a[1] != n:
+        a = _flip(a)
+    if b[0] != n:
+        b = _flip(b)
+    return a, b
+
+
+def _flip(e):
+    u, v, k, d = e
+    d = dict(d, coords=list(reversed(d.get("coords", []))))
+    return v, u, k, d
+
+
+def contract(G: nx.MultiDiGraph, keep: KeepFn | None = None, directed: bool = True,
+             merge_lines: bool = False) -> nx.MultiDiGraph:
+    """Return a copy of ``G`` with pass-through nodes removed.
+
+    ``keep(node, attrs)`` marks nodes that must survive (special structures,
+    stations, measuring points). Edges only merge when their ``line`` keys are
+    equal, unless ``merge_lines`` is set. Merged edges concatenate ``coords``
+    and ``members`` and sum ``length``.
+    """
+    H = G.copy()
+    keep = keep or (lambda n, d: False)
+    changed = True
+    while changed:
+        changed = False
+        for n in list(H.nodes):
+            if keep(n, H.nodes[n]):
+                continue
+            pt = _pass_through(H, n, directed)
+            if pt is None:
+                continue
+            (u, _, k1, d1), (_, v, k2, d2) = pt
+            if u == v:            # would create a self-loop (ring); keep the node
+                continue
+            if not merge_lines and d1.get("line") != d2.get("line"):
+                continue
+            c1, c2 = d1.get("coords", []), d2.get("coords", [])
+            d = dict(d1)
+            d["coords"] = c1 + c2[1:] if c1 and c2 else c1 or c2
+            d["members"] = list(d1.get("members", [])) + list(d2.get("members", []))
+            d["length"] = d1.get("length", 0) + d2.get("length", 0)
+            d["via"] = list(d1.get("via", [])) + [n] + list(d2.get("via", []))
+            # an edge label survives on the merged edge, text and box size together; if both
+            # parts have one, the downstream part's (it sits next to the node it belongs to)
+            if d2.get("label") or (d2.get("label_size") and not d1.get("label")):
+                d["label"], d["label_size"] = d2.get("label"), d2.get("label_size")
+            H.remove_node(n)
+            H.add_edge(u, v, **d)
+            changed = True
+    return H
+
+
+def prune_stubs(G: nx.MultiDiGraph, min_length: float, keep: KeepFn | None = None,
+                rounds: int = 3) -> nx.MultiDiGraph:
+    """Remove dead-end edges shorter than ``min_length`` (Stammkarte clean-up).
+
+    An edge is a stub if one end has degree 1 and is not kept. Run after
+    :func:`contract` so that ``length`` covers whole chains; repeated ``rounds``
+    times because removing a stub can expose another.
+    """
+    H = G.copy()
+    keep = keep or (lambda n, d: False)
+    for _ in range(rounds):
+        drop = [n for n in H if H.degree(n) == 1 and not keep(n, H.nodes[n])
+                and next(iter(_incident(H, n)))[3].get("length", 0) < min_length]
+        if not drop:
+            break
+        H.remove_nodes_from(drop)
+        H.remove_nodes_from([n for n in list(H) if H.degree(n) == 0])
+    return H
+
+
+def _incident(H, n):
+    yield from H.in_edges(n, keys=True, data=True)
+    yield from H.out_edges(n, keys=True, data=True)
+
+
+def add_source_stubs(G: nx.MultiDiGraph, where: KeepFn | None = None, length: float | None = None,
+                     directed: bool = True) -> list:
+    """Add a short edge *above* every source node, so that it has an upstream edge to carry
+    an edge label (e.g. the catchment of a station at a river's source).
+
+    Source = no incoming edge (``directed``) or degree 1 (undirected). ``where(node, attrs)``
+    limits it to some nodes (default: all labelled ones). The stub continues the direction of
+    the node's edge backwards, ``length`` long (default: half the median edge length), keeps
+    its ``line`` and gets ``stub=True``; the new node is ``("stub", n)`` with ``kind='stub'``.
+    Changes ``G`` in place; returns the new edges (u, v, key).
+    """
+    import math
+    import statistics
+    where = where or (lambda n, d: bool(d.get("label")))
+    if length is None:
+        lens = [d.get("length") or math.dist(*(d["coords"][0], d["coords"][-1]))
+                for *_, d in G.edges(data=True) if d.get("coords")]
+        length = 0.5 * statistics.median(lens) if lens else 1.0
+    new = []
+    for n, nd in list(G.nodes(data=True)):
+        src = G.in_degree(n) == 0 if directed else G.degree(n) == 1
+        if not src or not where(n, nd) or G.degree(n) == 0:
+            continue
+        u, v, k, d = next(iter(_incident(G, n)))
+        c = d.get("coords") or [(G.nodes[u]["x"], G.nodes[u]["y"]), (G.nodes[v]["x"], G.nodes[v]["y"])]
+        p, q = (c[0], c[1]) if u == n else (c[-1], c[-2])       # n and the next vertex along its edge
+        L = math.dist(p, q) or 1.0
+        s = (p[0] + (p[0] - q[0]) / L * length, p[1] + (p[1] - q[1]) / L * length)
+        t = ("stub", n)
+        G.add_node(t, x=s[0], y=s[1], kind="stub", label=None,
+                   **{a: nd[a] for a in ("system",) if a in nd})
+        attrs = {a: d[a] for a in ("line", "system") if a in d}
+        k2 = G.add_edge(t, n, coords=[s, tuple(p)], length=length, stub=True, members=[], **attrs)
+        new.append((t, n, k2))
+    return new

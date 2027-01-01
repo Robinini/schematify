@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+build/
+dist/
+out/
+# never commit project/client data
+data/private/
+*.gpkg
+.pytest_cache/

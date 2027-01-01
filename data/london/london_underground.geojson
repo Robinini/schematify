@@ -1,0 +1,10635 @@
+{
+"type": "FeatureCollection",
+"attribution": "(c) OpenStreetMap contributors, ODbL 1.0",
+"features": [
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Acton Town"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.27987530833333335,
+51.502660383333335
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Aldgate"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.07570608,
+51.51425138
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Aldgate East"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.07082284999999999,
+51.5156226
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Alperton"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.3001669,
+51.5408283
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Angel"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.10469869999999999,
+51.531495150000005
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Archway"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1348788,
+51.56502315
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Arnos Grove"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1330685,
+51.616251049999995
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Arsenal"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1074543,
+51.5584378
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Baker Street"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.15717302352941176,
+51.523034347058825
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Balham"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1526699,
+51.4436358
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Bank"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.0885759,
+51.51269367142857
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Barbican"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.0987277,
+51.520216500000004
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Barking"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.08001533749999999,
+51.5399939875
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Barkingside"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.0886654,
+51.58581425
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Barons Court"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.21449045714285714,
+51.49034900714286
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Bayswater"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.18824765,
+51.51228845
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Becontree"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.12628935,
+51.540292
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Belsize Park"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.16463925,
+51.550307000000004
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Bermondsey"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.06421753333333334,
+51.497672466666664
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Bethnal Green"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.0544726,
+51.52723374999999
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Blackfriars"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.10381347142857143,
+51.51156925714286
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Blackhorse Road"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.042119500000000004,
+51.58686015
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Bond Street"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.14940177142857142,
+51.51480015714286
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Borough"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.09341499999999998,
+51.50109104999999
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Boston Manor"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.3248293,
+51.4957158
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Bounds Green"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.124924,
+51.60737745
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Bow Road"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.024801,
+51.526890050000006
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Brent Cross"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.21394155,
+51.576793550000005
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Brixton"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1147045,
+51.4626296
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Bromley-By-Bow"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.01240915,
+51.52468075
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Buckhurst Hill"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.0468168,
+51.62595435
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Burnt Oak"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.2641044,
+51.6028549
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Caledonian Road"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.11830489999999999,
+51.548453499999994
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Camden Town"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.14259426666666666,
+51.53954096666667
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Canada Water"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.04967876666666667,
+51.4979081
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Canary Wharf"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.0176685,
+51.5033406
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Canning Town"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.008335500000000001,
+51.513828366666665
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Cannon Street"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.0903015,
+51.51149355
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Canons Park"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.2948992,
+51.60841226666667
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Chalfont & Latimer"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.56091025,
+51.668058
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Chalk Farm"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.15347449999999999,
+51.54420435
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Chancery Lane"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1130635,
+51.51826255
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Charing Cross"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.12588068571428573,
+51.508532314285716
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Chigwell"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.07552425,
+51.617702
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Chiswick Park"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.26807585,
+51.49463575
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Chorleywood"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.51831095,
+51.65417335
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Clapham Common"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1372629,
+51.46209725
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Clapham North"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1294315,
+51.46566005
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Clapham South"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.14742795,
+51.453019250000004
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Colindale"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.2500384,
+51.595484549999995
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Colliers Wood"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.17778605,
+51.4183491
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Covent Garden"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1242678,
+51.51309475
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Croxley"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.44103135,
+51.6475785
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Dagenham East"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.1647886,
+51.5439928
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Dagenham Heathway"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.1458028,
+51.54155355
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Debden"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.0835828,
+51.6452824
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Dollis Hill"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.2392516,
+51.552030566666666
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Ealing Broadway"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.30137185,
+51.51521365
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Ealing Common"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.28823,
+51.51023145
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Earl's Court"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.19403824375,
+51.49155834375
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "East Acton"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.24813625,
+51.5173452
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "East Finchley"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1649243,
+51.587249750000005
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "East Ham"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.05239365,
+51.539345499999996
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "East Putney"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.2113257,
+51.45868765
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Eastcote"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.39705714999999997,
+51.5765879
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Edgware Road"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1677367125,
+51.52023235
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Elephant & Castle"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1005729,
+51.49493745
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Elm Park"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.1973027,
+51.5495498
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Embankment"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.12222187272727272,
+51.507275568181825
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Euston"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.13330059545454545,
+51.52846884090909
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Euston Square"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.13518565,
+51.5258284
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Fairlop"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.09112920000000001,
+51.5959475
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Farringdon"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.10523164999999998,
+51.5208211
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Finchley Central"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.19259621875,
+51.6009305
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Finchley Road"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.18078331428571429,
+51.54724577142857
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Finsbury Park"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.10664741,
+51.56457888
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Fulham Broadway"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.19438424999999998,
+51.4809129
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Gants Hill"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.06482684999999999,
+51.5765261
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Gloucester Road"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1837162928571429,
+51.49453865714286
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Golders Green"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.19394835,
+51.572293650000006
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Goldhawk Road"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.22652624999999998,
+51.5015682
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Goodge Street"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1342944,
+51.52053375
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Grange Hill"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.0925337,
+51.6131478
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Great Portland Street"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.14387960000000002,
+51.523810649999994
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Green Park"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.14153047692307694,
+51.506749330769225
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Greenford"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.3456109,
+51.54231205
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Gunnersbury"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.2755788,
+51.49130715
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Hainault"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.0934345,
+51.60330555
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Hammersmith"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.22351203125000002,
+51.49239621875
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Hampstead"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.17841289999999999,
+51.5565756
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Hanger Lane"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.2933006,
+51.530243150000004
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Harlesden"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.25815374999999996,
+51.5365115
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Harrow-on-the-Hill"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.3362110125,
+51.5792307125
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Hatton Cross"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.42395554999999996,
+51.4665418
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Heathrow Terminals 2 & 3"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.45269823333333337,
+51.47146156666667
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Hendon Central"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.22626754999999998,
+51.58317425
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "High Street Kensington"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.19194730000000002,
+51.50015993333333
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Highbury & Islington"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1035938,
+51.54716605
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Highgate"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1465162,
+51.577870600000004
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Hillingdon"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.45041139999999996,
+51.55361905
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Holborn"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.11982492857142857,
+51.51747289285714
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Holland Park"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.2053937,
+51.5072208
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Holloway Road"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.11308204999999999,
+51.5528066
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Hornchurch"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.21800645000000002,
+51.55385315
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Hounslow Central"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.36580965000000004,
+51.47132525
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Hounslow East"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.35630735,
+51.4732741
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Hounslow West"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.38563525,
+51.47362525
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Hyde Park Corner"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.15428525,
+51.50273455000001
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Ickenham"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.44236790000000004,
+51.561502999999995
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Kennington"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.10608391666666667,
+51.4881747
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Kensal Green"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.2239746,
+51.530633550000005
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Kensington (Olympia)"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.2097577,
+51.4973802
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Kentish Town"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1406721,
+51.5503324
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Kenton"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.31664225,
+51.5815271
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Kew Gardens"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.28497875,
+51.477057599999995
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Kilburn"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.204789,
+51.54693296666667
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Kilburn Park"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1942506,
+51.53503225
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "King's Cross St Pancras"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.12375484615384616,
+51.53043921923077
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Kingsbury"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.2787406333333333,
+51.58425773333334
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Knightsbridge"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1614387,
+51.501330700000004
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Ladbroke Grove"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.2111039,
+51.51726135
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Lambeth North"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.11150574999999999,
+51.498548650000004
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Lancaster Gate"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1750889,
+51.511746599999995
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Latimer Road"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.21805135,
+51.5132806
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Leicester Square"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.12815391666666665,
+51.51179236666667
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Leyton"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.0048376,
+51.55700795
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Leytonstone"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.00844402,
+51.56857238
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Liverpool Street"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.08241165,
+51.51773178333333
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "London Bridge"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.0883505111111111,
+51.50569998888889
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Loughton"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.05564765,
+51.64133855
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Maida Vale"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.18592035,
+51.529821049999995
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Manor House"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.096456,
+51.57030935
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Mansion House"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.0952186,
+51.511874649999996
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Marble Arch"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.15826935,
+51.513458
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Marylebone"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1635884,
+51.52225695
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Mile End"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.0334391,
+51.525343825
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Monument"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.08604429999999999,
+51.5107047
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Moor Park"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.43213015000000005,
+51.62978139999999
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Moorgate"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.0892405125,
+51.5185952
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Mornington Crescent"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1384558,
+51.53439525000001
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Neasden"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.25109576666666666,
+51.554403900000004
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Newbury Park"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.08996989999999999,
+51.57547835
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Nine Elms"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1295069,
+51.48014625
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "North Acton"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.260017,
+51.5236769
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "North Ealing"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.28849765,
+51.51776605
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "North Greenwich"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.0048413,
+51.5007299
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "North Harrow"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.36309065,
+51.58513250000001
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "North Wembley"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.3038798,
+51.562413649999996
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Northfields"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.3131616,
+51.4996703
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Northolt"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.369455,
+51.5484212
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Northwick Park"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.317482525,
+51.5784134125
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Northwood"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.4236589499999999,
+51.610790449999996
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Northwood Hills"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.40850739999999996,
+51.600185399999994
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Notting Hill Gate"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.19648244999999998,
+51.508886116666666
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Oakwood"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.13184754999999998,
+51.6476083
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Old Street"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.0875733,
+51.5253207
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Osterley"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.35230475,
+51.481137100000005
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Oval"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.11243195,
+51.481819550000004
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Oxford Circus"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.14131902142857142,
+51.515512771428575
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Paddington"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.17676319000000001,
+51.516831769999996
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Park Royal"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.28407610000000005,
+51.5268025
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Parsons Green"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.2013173,
+51.47519955
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Perivale"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.322921,
+51.53657165
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Piccadilly Circus"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1343885125,
+51.5098602375
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Pimlico"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1352289,
+51.4891767
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Pinner"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.381,
+51.5928137
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Plaistow"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.01695255,
+51.53121535
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Preston Road"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.2957691125,
+51.57227625
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Putney Bridge"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.2087872,
+51.4683452
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Queen's Park"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.205576,
+51.53400365
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Queensbury"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.28612153333333334,
+51.594156633333334
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Queensway"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.18724475,
+51.510247750000005
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Ravenscourt Park"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.23564765,
+51.49412115
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Rayners Lane"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.37131224999999995,
+51.575184199999995
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Redbridge"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.0454396,
+51.57630795
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Regent's Park"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1466009,
+51.523652
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Richmond"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.3011269,
+51.4633416
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Rickmansworth"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.4735806,
+51.6402193
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Roding Valley"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.0438871,
+51.61710255
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Royal Oak"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.18749844999999998,
+51.5190322
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Ruislip"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.4213384,
+51.57140545000001
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Ruislip Gardens"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.41048745,
+51.5606879
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Ruislip Manor"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.41172735,
+51.573419449999996
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Russell Square"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.12425095000000001,
+51.5230966
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Seven Sisters"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.0734891,
+51.58294475
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Shepherd's Bush"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.2177773,
+51.504446849999994
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Shepherd's Bush Market"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.226265,
+51.50633175
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Sloane Square"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.15555315,
+51.4921592
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Snaresbrook"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.0211022,
+51.5801526
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "South Ealing"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.30784765,
+51.500873549999994
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "South Harrow"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.35161584999999995,
+51.5641784
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "South Kensington"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.17330092142857143,
+51.49409046428572
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "South Kenton"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.30848794999999996,
+51.570253550000004
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "South Ruislip"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.3993363,
+51.55697845
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "South Wimbledon"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.19266355000000002,
+51.4151553
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "South Woodford"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.027461250000000003,
+51.591924799999994
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Southfields"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.2066163,
+51.44569285
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Southgate"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.12823205000000001,
+51.6319851
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Southwark"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.10588606666666667,
+51.50420523333333
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "St. James's Park"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.13461095,
+51.49926635
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "St. John's Wood"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.17432616666666667,
+51.53543786666666
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "St. Paul's"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.09914375,
+51.515515050000005
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Stamford Brook"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.24613205,
+51.4949773
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Stepney Green"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.04672505,
+51.521699850000005
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Stockwell"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1230208,
+51.47173865
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Stonebridge Park"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.2762752,
+51.5441291
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Stratford"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.0036663499999999996,
+51.5415265
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Sudbury Hill"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.33660455,
+51.556955349999996
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Sudbury Town"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.31556385,
+51.550719400000006
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Swiss Cottage"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.17494853333333335,
+51.54361803333334
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Temple"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.11428695,
+51.51100515
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Theydon Bois"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.10329515,
+51.671716700000005
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Tooting Bec"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1594449,
+51.4357534
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Tooting Broadway"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.16835889999999998,
+51.4276942
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Tottenham Court Road"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.13083344000000002,
+51.515898830000005
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Tottenham Hale"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.0610534,
+51.5880712
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Totteridge & Whetstone"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.17914894999999997,
+51.630717250000004
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Tower Hill"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.0766276,
+51.50982355
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Tufnell Park"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.13845280000000001,
+51.556925799999995
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Turnham Green"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.25451030714285716,
+51.495133
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Turnpike Lane"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.10263755000000001,
+51.59003945
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Upminster"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.25179665,
+51.559024750000006
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Upminster Bridge"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.23458685,
+51.5582049
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Upney"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.09977205,
+51.5382664
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Upton Park"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.0340754,
+51.535131050000004
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Vauxhall"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.12490690000000002,
+51.4860392
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Victoria"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.14372243333333332,
+51.49643951666667
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Walthamstow Central"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.0199597,
+51.582879500000004
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Wanstead"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.02866765,
+51.5756286
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Warren Street"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.13813965,
+51.524546362500004
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Warwick Avenue"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.18335200000000001,
+51.52300635
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Waterloo"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.11410759411764707,
+51.503508264705886
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Watford"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.417578,
+51.657333449999996
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Wembley Central"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.29685005,
+51.55227995
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Wembley Park"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.28019945714285716,
+51.56375180714286
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "West Acton"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.2804322,
+51.51833345
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "West Brompton"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1949933,
+51.4869292
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "West Finchley"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.18846105000000002,
+51.60917635
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "West Ham"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.005341142857142858,
+51.5281527
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "West Hampstead"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.19050033333333335,
+51.54676033333334
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "West Harrow"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.3530551,
+51.5796235
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "West Kensington"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.2059425,
+51.49070075
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Westbourne Park"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.20155045,
+51.5209342
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Westminster"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.12511977272727273,
+51.50126772727273
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "White City"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.22421634999999998,
+51.51194525
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Whitechapel"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.0610358,
+51.5194772
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Willesden Green"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.22213943333333333,
+51.54932386666667
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Willesden Junction"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.24472090000000002,
+51.53244115
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Wimbledon"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.20598925,
+51.4216958
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Wimbledon Park"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1987851,
+51.433699000000004
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Wood Green"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.1098439,
+51.59738015
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Wood Lane"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.2240403,
+51.5099102
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Woodford"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+0.0339237,
+51.606639
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "station",
+"name": "Woodside Park"
+},
+"geometry": {
+"type": "Point",
+"coordinates": [
+-0.18556665,
+51.617805849999996
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Acton Town",
+"b": "Chiswick Park",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.27987530833333335,
+51.502660383333335
+],
+[
+-0.26807585,
+51.49463575
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Acton Town",
+"b": "Ealing Common",
+"lines": [
+"District",
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.27987530833333335,
+51.502660383333335
+],
+[
+-0.28823,
+51.51023145
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Acton Town",
+"b": "South Ealing",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.27987530833333335,
+51.502660383333335
+],
+[
+-0.30784765,
+51.500873549999994
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Acton Town",
+"b": "Turnham Green",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.27987530833333335,
+51.502660383333335
+],
+[
+-0.25451030714285716,
+51.495133
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Aldgate",
+"b": "Liverpool Street",
+"lines": [
+"Circle",
+"Metropolitan"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.07570608,
+51.51425138
+],
+[
+-0.08241165,
+51.51773178333333
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Aldgate",
+"b": "Tower Hill",
+"lines": [
+"Circle"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.07570608,
+51.51425138
+],
+[
+-0.0766276,
+51.50982355
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Aldgate East",
+"b": "Liverpool Street",
+"lines": [
+"Hammersmith & City"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.07082284999999999,
+51.5156226
+],
+[
+-0.08241165,
+51.51773178333333
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Aldgate East",
+"b": "Tower Hill",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.07082284999999999,
+51.5156226
+],
+[
+-0.0766276,
+51.50982355
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Aldgate East",
+"b": "Whitechapel",
+"lines": [
+"District",
+"Hammersmith & City"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.07082284999999999,
+51.5156226
+],
+[
+-0.0610358,
+51.5194772
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Alperton",
+"b": "Park Royal",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.3001669,
+51.5408283
+],
+[
+-0.28407610000000005,
+51.5268025
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Alperton",
+"b": "Sudbury Town",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.3001669,
+51.5408283
+],
+[
+-0.31556385,
+51.550719400000006
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Angel",
+"b": "King's Cross St Pancras",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.10469869999999999,
+51.531495150000005
+],
+[
+-0.12375484615384616,
+51.53043921923077
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Angel",
+"b": "Old Street",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.10469869999999999,
+51.531495150000005
+],
+[
+-0.0875733,
+51.5253207
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Archway",
+"b": "Highgate",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1348788,
+51.56502315
+],
+[
+-0.1465162,
+51.577870600000004
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Archway",
+"b": "Tufnell Park",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1348788,
+51.56502315
+],
+[
+-0.13845280000000001,
+51.556925799999995
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Arnos Grove",
+"b": "Bounds Green",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1330685,
+51.616251049999995
+],
+[
+-0.124924,
+51.60737745
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Arnos Grove",
+"b": "Southgate",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1330685,
+51.616251049999995
+],
+[
+-0.12823205000000001,
+51.6319851
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Arsenal",
+"b": "Finsbury Park",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1074543,
+51.5584378
+],
+[
+-0.10664741,
+51.56457888
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Arsenal",
+"b": "Holloway Road",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1074543,
+51.5584378
+],
+[
+-0.11308204999999999,
+51.5528066
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Baker Street",
+"b": "Bond Street",
+"lines": [
+"Jubilee"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.15717302352941176,
+51.523034347058825
+],
+[
+-0.14940177142857142,
+51.51480015714286
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Baker Street",
+"b": "Edgware Road",
+"lines": [
+"Circle",
+"Hammersmith & City"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.15717302352941176,
+51.523034347058825
+],
+[
+-0.1677367125,
+51.52023235
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Baker Street",
+"b": "Finchley Road",
+"lines": [
+"Metropolitan"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.15717302352941176,
+51.523034347058825
+],
+[
+-0.18078331428571429,
+51.54724577142857
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Baker Street",
+"b": "Great Portland Street",
+"lines": [
+"Circle",
+"Hammersmith & City",
+"Metropolitan"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.15717302352941176,
+51.523034347058825
+],
+[
+-0.14387960000000002,
+51.523810649999994
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Baker Street",
+"b": "Marylebone",
+"lines": [
+"Bakerloo"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.15717302352941176,
+51.523034347058825
+],
+[
+-0.1635884,
+51.52225695
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Baker Street",
+"b": "Regent's Park",
+"lines": [
+"Bakerloo"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.15717302352941176,
+51.523034347058825
+],
+[
+-0.1466009,
+51.523652
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Baker Street",
+"b": "St. John's Wood",
+"lines": [
+"Jubilee"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.15717302352941176,
+51.523034347058825
+],
+[
+-0.17432616666666667,
+51.53543786666666
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Balham",
+"b": "Clapham South",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1526699,
+51.4436358
+],
+[
+-0.14742795,
+51.453019250000004
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Balham",
+"b": "Tooting Bec",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1526699,
+51.4436358
+],
+[
+-0.1594449,
+51.4357534
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Bank",
+"b": "Liverpool Street",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.0885759,
+51.51269367142857
+],
+[
+-0.08241165,
+51.51773178333333
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Bank",
+"b": "London Bridge",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.0885759,
+51.51269367142857
+],
+[
+-0.0883505111111111,
+51.50569998888889
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Bank",
+"b": "Moorgate",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.0885759,
+51.51269367142857
+],
+[
+-0.0892405125,
+51.5185952
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Bank",
+"b": "St. Paul's",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.0885759,
+51.51269367142857
+],
+[
+-0.09914375,
+51.515515050000005
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Barbican",
+"b": "Farringdon",
+"lines": [
+"Circle",
+"Hammersmith & City",
+"Metropolitan"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.0987277,
+51.520216500000004
+],
+[
+-0.10523164999999998,
+51.5208211
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Barbican",
+"b": "Moorgate",
+"lines": [
+"Circle",
+"Hammersmith & City",
+"Metropolitan"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.0987277,
+51.520216500000004
+],
+[
+-0.0892405125,
+51.5185952
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Barking",
+"b": "East Ham",
+"lines": [
+"District",
+"Hammersmith & City"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.08001533749999999,
+51.5399939875
+],
+[
+0.05239365,
+51.539345499999996
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Barking",
+"b": "Upney",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.08001533749999999,
+51.5399939875
+],
+[
+0.09977205,
+51.5382664
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Barkingside",
+"b": "Fairlop",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.0886654,
+51.58581425
+],
+[
+0.09112920000000001,
+51.5959475
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Barkingside",
+"b": "Newbury Park",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.0886654,
+51.58581425
+],
+[
+0.08996989999999999,
+51.57547835
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Barons Court",
+"b": "Earl's Court",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.21449045714285714,
+51.49034900714286
+],
+[
+-0.19403824375,
+51.49155834375
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Barons Court",
+"b": "Hammersmith",
+"lines": [
+"District",
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.21449045714285714,
+51.49034900714286
+],
+[
+-0.22351203125000002,
+51.49239621875
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Barons Court",
+"b": "West Kensington",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.21449045714285714,
+51.49034900714286
+],
+[
+-0.2059425,
+51.49070075
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Bayswater",
+"b": "Notting Hill Gate",
+"lines": [
+"Circle",
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.18824765,
+51.51228845
+],
+[
+-0.19648244999999998,
+51.508886116666666
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Bayswater",
+"b": "Paddington",
+"lines": [
+"Circle",
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.18824765,
+51.51228845
+],
+[
+-0.17676319000000001,
+51.516831769999996
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Becontree",
+"b": "Dagenham Heathway",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.12628935,
+51.540292
+],
+[
+0.1458028,
+51.54155355
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Becontree",
+"b": "Upney",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.12628935,
+51.540292
+],
+[
+0.09977205,
+51.5382664
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Belsize Park",
+"b": "Chalk Farm",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.16463925,
+51.550307000000004
+],
+[
+-0.15347449999999999,
+51.54420435
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Belsize Park",
+"b": "Hampstead",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.16463925,
+51.550307000000004
+],
+[
+-0.17841289999999999,
+51.5565756
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Bermondsey",
+"b": "Canada Water",
+"lines": [
+"Jubilee"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.06421753333333334,
+51.497672466666664
+],
+[
+-0.04967876666666667,
+51.4979081
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Bermondsey",
+"b": "London Bridge",
+"lines": [
+"Jubilee"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.06421753333333334,
+51.497672466666664
+],
+[
+-0.0883505111111111,
+51.50569998888889
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Bethnal Green",
+"b": "Liverpool Street",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.0544726,
+51.52723374999999
+],
+[
+-0.08241165,
+51.51773178333333
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Bethnal Green",
+"b": "Mile End",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.0544726,
+51.52723374999999
+],
+[
+-0.0334391,
+51.525343825
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Blackfriars",
+"b": "Mansion House",
+"lines": [
+"Circle",
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.10381347142857143,
+51.51156925714286
+],
+[
+-0.0952186,
+51.511874649999996
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Blackfriars",
+"b": "Temple",
+"lines": [
+"Circle",
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.10381347142857143,
+51.51156925714286
+],
+[
+-0.11428695,
+51.51100515
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Blackhorse Road",
+"b": "Tottenham Hale",
+"lines": [
+"Victoria"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.042119500000000004,
+51.58686015
+],
+[
+-0.0610534,
+51.5880712
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Blackhorse Road",
+"b": "Walthamstow Central",
+"lines": [
+"Victoria"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.042119500000000004,
+51.58686015
+],
+[
+-0.0199597,
+51.582879500000004
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Bond Street",
+"b": "Green Park",
+"lines": [
+"Jubilee"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.14940177142857142,
+51.51480015714286
+],
+[
+-0.14153047692307694,
+51.506749330769225
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Bond Street",
+"b": "Marble Arch",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.14940177142857142,
+51.51480015714286
+],
+[
+-0.15826935,
+51.513458
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Bond Street",
+"b": "Oxford Circus",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.14940177142857142,
+51.51480015714286
+],
+[
+-0.14131902142857142,
+51.515512771428575
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Borough",
+"b": "Elephant & Castle",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.09341499999999998,
+51.50109104999999
+],
+[
+-0.1005729,
+51.49493745
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Borough",
+"b": "London Bridge",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.09341499999999998,
+51.50109104999999
+],
+[
+-0.0883505111111111,
+51.50569998888889
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Boston Manor",
+"b": "Northfields",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.3248293,
+51.4957158
+],
+[
+-0.3131616,
+51.4996703
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Boston Manor",
+"b": "Osterley",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.3248293,
+51.4957158
+],
+[
+-0.35230475,
+51.481137100000005
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Bounds Green",
+"b": "Wood Green",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.124924,
+51.60737745
+],
+[
+-0.1098439,
+51.59738015
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Bow Road",
+"b": "Bromley-By-Bow",
+"lines": [
+"District",
+"Hammersmith & City"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.024801,
+51.526890050000006
+],
+[
+-0.01240915,
+51.52468075
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Bow Road",
+"b": "Mile End",
+"lines": [
+"District",
+"Hammersmith & City"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.024801,
+51.526890050000006
+],
+[
+-0.0334391,
+51.525343825
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Brent Cross",
+"b": "Golders Green",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.21394155,
+51.576793550000005
+],
+[
+-0.19394835,
+51.572293650000006
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Brent Cross",
+"b": "Hendon Central",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.21394155,
+51.576793550000005
+],
+[
+-0.22626754999999998,
+51.58317425
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Brixton",
+"b": "Stockwell",
+"lines": [
+"Victoria"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1147045,
+51.4626296
+],
+[
+-0.1230208,
+51.47173865
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Bromley-By-Bow",
+"b": "West Ham",
+"lines": [
+"District",
+"Hammersmith & City"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.01240915,
+51.52468075
+],
+[
+0.005341142857142858,
+51.5281527
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Buckhurst Hill",
+"b": "Loughton",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.0468168,
+51.62595435
+],
+[
+0.05564765,
+51.64133855
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Buckhurst Hill",
+"b": "Woodford",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.0468168,
+51.62595435
+],
+[
+0.0339237,
+51.606639
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Burnt Oak",
+"b": "Colindale",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.2641044,
+51.6028549
+],
+[
+-0.2500384,
+51.595484549999995
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Caledonian Road",
+"b": "Holloway Road",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.11830489999999999,
+51.548453499999994
+],
+[
+-0.11308204999999999,
+51.5528066
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Caledonian Road",
+"b": "King's Cross St Pancras",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.11830489999999999,
+51.548453499999994
+],
+[
+-0.12375484615384616,
+51.53043921923077
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Camden Town",
+"b": "Chalk Farm",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.14259426666666666,
+51.53954096666667
+],
+[
+-0.15347449999999999,
+51.54420435
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Camden Town",
+"b": "Euston",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.14259426666666666,
+51.53954096666667
+],
+[
+-0.13330059545454545,
+51.52846884090909
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Camden Town",
+"b": "Kentish Town",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.14259426666666666,
+51.53954096666667
+],
+[
+-0.1406721,
+51.5503324
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Camden Town",
+"b": "Mornington Crescent",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.14259426666666666,
+51.53954096666667
+],
+[
+-0.1384558,
+51.53439525000001
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Canada Water",
+"b": "Canary Wharf",
+"lines": [
+"Jubilee"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.04967876666666667,
+51.4979081
+],
+[
+-0.0176685,
+51.5033406
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Canary Wharf",
+"b": "North Greenwich",
+"lines": [
+"Jubilee"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.0176685,
+51.5033406
+],
+[
+0.0048413,
+51.5007299
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Canning Town",
+"b": "North Greenwich",
+"lines": [
+"Jubilee"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.008335500000000001,
+51.513828366666665
+],
+[
+0.0048413,
+51.5007299
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Canning Town",
+"b": "West Ham",
+"lines": [
+"Jubilee"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.008335500000000001,
+51.513828366666665
+],
+[
+0.005341142857142858,
+51.5281527
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Cannon Street",
+"b": "Mansion House",
+"lines": [
+"Circle",
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.0903015,
+51.51149355
+],
+[
+-0.0952186,
+51.511874649999996
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Cannon Street",
+"b": "Monument",
+"lines": [
+"Circle",
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.0903015,
+51.51149355
+],
+[
+-0.08604429999999999,
+51.5107047
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Canons Park",
+"b": "Queensbury",
+"lines": [
+"Jubilee"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.2948992,
+51.60841226666667
+],
+[
+-0.28612153333333334,
+51.594156633333334
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Chalfont & Latimer",
+"b": "Chorleywood",
+"lines": [
+"Metropolitan"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.56091025,
+51.668058
+],
+[
+-0.51831095,
+51.65417335
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Chancery Lane",
+"b": "Holborn",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1130635,
+51.51826255
+],
+[
+-0.11982492857142857,
+51.51747289285714
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Chancery Lane",
+"b": "St. Paul's",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1130635,
+51.51826255
+],
+[
+-0.09914375,
+51.515515050000005
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Charing Cross",
+"b": "Embankment",
+"lines": [
+"Bakerloo",
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.12588068571428573,
+51.508532314285716
+],
+[
+-0.12222187272727272,
+51.507275568181825
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Charing Cross",
+"b": "Leicester Square",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.12588068571428573,
+51.508532314285716
+],
+[
+-0.12815391666666665,
+51.51179236666667
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Charing Cross",
+"b": "Piccadilly Circus",
+"lines": [
+"Bakerloo"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.12588068571428573,
+51.508532314285716
+],
+[
+-0.1343885125,
+51.5098602375
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Chigwell",
+"b": "Grange Hill",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.07552425,
+51.617702
+],
+[
+0.0925337,
+51.6131478
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Chigwell",
+"b": "Roding Valley",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.07552425,
+51.617702
+],
+[
+0.0438871,
+51.61710255
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Chiswick Park",
+"b": "Turnham Green",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.26807585,
+51.49463575
+],
+[
+-0.25451030714285716,
+51.495133
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Chorleywood",
+"b": "Rickmansworth",
+"lines": [
+"Metropolitan"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.51831095,
+51.65417335
+],
+[
+-0.4735806,
+51.6402193
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Clapham Common",
+"b": "Clapham North",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1372629,
+51.46209725
+],
+[
+-0.1294315,
+51.46566005
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Clapham Common",
+"b": "Clapham South",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1372629,
+51.46209725
+],
+[
+-0.14742795,
+51.453019250000004
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Clapham North",
+"b": "Stockwell",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1294315,
+51.46566005
+],
+[
+-0.1230208,
+51.47173865
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Colindale",
+"b": "Hendon Central",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.2500384,
+51.595484549999995
+],
+[
+-0.22626754999999998,
+51.58317425
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Colliers Wood",
+"b": "South Wimbledon",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.17778605,
+51.4183491
+],
+[
+-0.19266355000000002,
+51.4151553
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Colliers Wood",
+"b": "Tooting Broadway",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.17778605,
+51.4183491
+],
+[
+-0.16835889999999998,
+51.4276942
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Covent Garden",
+"b": "Holborn",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1242678,
+51.51309475
+],
+[
+-0.11982492857142857,
+51.51747289285714
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Covent Garden",
+"b": "Leicester Square",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1242678,
+51.51309475
+],
+[
+-0.12815391666666665,
+51.51179236666667
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Croxley",
+"b": "Moor Park",
+"lines": [
+"Metropolitan"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.44103135,
+51.6475785
+],
+[
+-0.43213015000000005,
+51.62978139999999
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Croxley",
+"b": "Watford",
+"lines": [
+"Metropolitan"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.44103135,
+51.6475785
+],
+[
+-0.417578,
+51.657333449999996
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Dagenham East",
+"b": "Dagenham Heathway",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.1647886,
+51.5439928
+],
+[
+0.1458028,
+51.54155355
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Dagenham East",
+"b": "Elm Park",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.1647886,
+51.5439928
+],
+[
+0.1973027,
+51.5495498
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Debden",
+"b": "Loughton",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.0835828,
+51.6452824
+],
+[
+0.05564765,
+51.64133855
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Debden",
+"b": "Theydon Bois",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.0835828,
+51.6452824
+],
+[
+0.10329515,
+51.671716700000005
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Dollis Hill",
+"b": "Neasden",
+"lines": [
+"Jubilee"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.2392516,
+51.552030566666666
+],
+[
+-0.25109576666666666,
+51.554403900000004
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Dollis Hill",
+"b": "Willesden Green",
+"lines": [
+"Jubilee"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.2392516,
+51.552030566666666
+],
+[
+-0.22213943333333333,
+51.54932386666667
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Ealing Broadway",
+"b": "Ealing Common",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.30137185,
+51.51521365
+],
+[
+-0.28823,
+51.51023145
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Ealing Common",
+"b": "North Ealing",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.28823,
+51.51023145
+],
+[
+-0.28849765,
+51.51776605
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Earl's Court",
+"b": "Gloucester Road",
+"lines": [
+"District",
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.19403824375,
+51.49155834375
+],
+[
+-0.1837162928571429,
+51.49453865714286
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Earl's Court",
+"b": "High Street Kensington",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.19403824375,
+51.49155834375
+],
+[
+-0.19194730000000002,
+51.50015993333333
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Earl's Court",
+"b": "Kensington (Olympia)",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.19403824375,
+51.49155834375
+],
+[
+-0.2097577,
+51.4973802
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Earl's Court",
+"b": "West Brompton",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.19403824375,
+51.49155834375
+],
+[
+-0.1949933,
+51.4869292
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Earl's Court",
+"b": "West Kensington",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.19403824375,
+51.49155834375
+],
+[
+-0.2059425,
+51.49070075
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "East Acton",
+"b": "North Acton",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.24813625,
+51.5173452
+],
+[
+-0.260017,
+51.5236769
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "East Acton",
+"b": "White City",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.24813625,
+51.5173452
+],
+[
+-0.22421634999999998,
+51.51194525
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "East Finchley",
+"b": "Finchley Central",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1649243,
+51.587249750000005
+],
+[
+-0.19259621875,
+51.6009305
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "East Finchley",
+"b": "Highgate",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1649243,
+51.587249750000005
+],
+[
+-0.1465162,
+51.577870600000004
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "East Ham",
+"b": "Upton Park",
+"lines": [
+"District",
+"Hammersmith & City"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.05239365,
+51.539345499999996
+],
+[
+0.0340754,
+51.535131050000004
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "East Putney",
+"b": "Putney Bridge",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.2113257,
+51.45868765
+],
+[
+-0.2087872,
+51.4683452
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "East Putney",
+"b": "Southfields",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.2113257,
+51.45868765
+],
+[
+-0.2066163,
+51.44569285
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Eastcote",
+"b": "Rayners Lane",
+"lines": [
+"Metropolitan",
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.39705714999999997,
+51.5765879
+],
+[
+-0.37131224999999995,
+51.575184199999995
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Eastcote",
+"b": "Ruislip Manor",
+"lines": [
+"Metropolitan",
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.39705714999999997,
+51.5765879
+],
+[
+-0.41172735,
+51.573419449999996
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Edgware Road",
+"b": "Marylebone",
+"lines": [
+"Bakerloo"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1677367125,
+51.52023235
+],
+[
+-0.1635884,
+51.52225695
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Edgware Road",
+"b": "Paddington",
+"lines": [
+"Bakerloo",
+"Circle",
+"District",
+"Hammersmith & City"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1677367125,
+51.52023235
+],
+[
+-0.17676319000000001,
+51.516831769999996
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Elephant & Castle",
+"b": "Kennington",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1005729,
+51.49493745
+],
+[
+-0.10608391666666667,
+51.4881747
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Elm Park",
+"b": "Hornchurch",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.1973027,
+51.5495498
+],
+[
+0.21800645000000002,
+51.55385315
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Embankment",
+"b": "Temple",
+"lines": [
+"Circle",
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.12222187272727272,
+51.507275568181825
+],
+[
+-0.11428695,
+51.51100515
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Embankment",
+"b": "Waterloo",
+"lines": [
+"Bakerloo",
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.12222187272727272,
+51.507275568181825
+],
+[
+-0.11410759411764707,
+51.503508264705886
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Embankment",
+"b": "Westminster",
+"lines": [
+"Circle",
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.12222187272727272,
+51.507275568181825
+],
+[
+-0.12511977272727273,
+51.50126772727273
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Euston",
+"b": "King's Cross St Pancras",
+"lines": [
+"Northern",
+"Victoria"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.13330059545454545,
+51.52846884090909
+],
+[
+-0.12375484615384616,
+51.53043921923077
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Euston",
+"b": "Mornington Crescent",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.13330059545454545,
+51.52846884090909
+],
+[
+-0.1384558,
+51.53439525000001
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Euston",
+"b": "Warren Street",
+"lines": [
+"Northern",
+"Victoria"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.13330059545454545,
+51.52846884090909
+],
+[
+-0.13813965,
+51.524546362500004
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Euston Square",
+"b": "Great Portland Street",
+"lines": [
+"Circle",
+"Hammersmith & City",
+"Metropolitan"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.13518565,
+51.5258284
+],
+[
+-0.14387960000000002,
+51.523810649999994
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Euston Square",
+"b": "King's Cross St Pancras",
+"lines": [
+"Circle",
+"Hammersmith & City",
+"Metropolitan"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.13518565,
+51.5258284
+],
+[
+-0.12375484615384616,
+51.53043921923077
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Fairlop",
+"b": "Hainault",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.09112920000000001,
+51.5959475
+],
+[
+0.0934345,
+51.60330555
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Farringdon",
+"b": "King's Cross St Pancras",
+"lines": [
+"Circle",
+"Hammersmith & City",
+"Metropolitan"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.10523164999999998,
+51.5208211
+],
+[
+-0.12375484615384616,
+51.53043921923077
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Finchley Central",
+"b": "West Finchley",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.19259621875,
+51.6009305
+],
+[
+-0.18846105000000002,
+51.60917635
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Finchley Road",
+"b": "Swiss Cottage",
+"lines": [
+"Jubilee"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.18078331428571429,
+51.54724577142857
+],
+[
+-0.17494853333333335,
+51.54361803333334
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Finchley Road",
+"b": "Wembley Park",
+"lines": [
+"Metropolitan"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.18078331428571429,
+51.54724577142857
+],
+[
+-0.28019945714285716,
+51.56375180714286
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Finchley Road",
+"b": "West Hampstead",
+"lines": [
+"Jubilee"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.18078331428571429,
+51.54724577142857
+],
+[
+-0.19050033333333335,
+51.54676033333334
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Finsbury Park",
+"b": "Highbury & Islington",
+"lines": [
+"Victoria"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.10664741,
+51.56457888
+],
+[
+-0.1035938,
+51.54716605
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Finsbury Park",
+"b": "Manor House",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.10664741,
+51.56457888
+],
+[
+-0.096456,
+51.57030935
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Finsbury Park",
+"b": "Seven Sisters",
+"lines": [
+"Victoria"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.10664741,
+51.56457888
+],
+[
+-0.0734891,
+51.58294475
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Fulham Broadway",
+"b": "Parsons Green",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.19438424999999998,
+51.4809129
+],
+[
+-0.2013173,
+51.47519955
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Fulham Broadway",
+"b": "West Brompton",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.19438424999999998,
+51.4809129
+],
+[
+-0.1949933,
+51.4869292
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Gants Hill",
+"b": "Newbury Park",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.06482684999999999,
+51.5765261
+],
+[
+0.08996989999999999,
+51.57547835
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Gants Hill",
+"b": "Redbridge",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.06482684999999999,
+51.5765261
+],
+[
+0.0454396,
+51.57630795
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Gloucester Road",
+"b": "High Street Kensington",
+"lines": [
+"Circle"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1837162928571429,
+51.49453865714286
+],
+[
+-0.19194730000000002,
+51.50015993333333
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Gloucester Road",
+"b": "South Kensington",
+"lines": [
+"Circle",
+"District",
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1837162928571429,
+51.49453865714286
+],
+[
+-0.17330092142857143,
+51.49409046428572
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Golders Green",
+"b": "Hampstead",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.19394835,
+51.572293650000006
+],
+[
+-0.17841289999999999,
+51.5565756
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Goldhawk Road",
+"b": "Hammersmith",
+"lines": [
+"Circle",
+"Hammersmith & City"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.22652624999999998,
+51.5015682
+],
+[
+-0.22351203125000002,
+51.49239621875
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Goldhawk Road",
+"b": "Shepherd's Bush Market",
+"lines": [
+"Circle",
+"Hammersmith & City"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.22652624999999998,
+51.5015682
+],
+[
+-0.226265,
+51.50633175
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Goodge Street",
+"b": "Tottenham Court Road",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1342944,
+51.52053375
+],
+[
+-0.13083344000000002,
+51.515898830000005
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Goodge Street",
+"b": "Warren Street",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1342944,
+51.52053375
+],
+[
+-0.13813965,
+51.524546362500004
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Grange Hill",
+"b": "Hainault",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.0925337,
+51.6131478
+],
+[
+0.0934345,
+51.60330555
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Green Park",
+"b": "Hyde Park Corner",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.14153047692307694,
+51.506749330769225
+],
+[
+-0.15428525,
+51.50273455000001
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Green Park",
+"b": "Oxford Circus",
+"lines": [
+"Victoria"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.14153047692307694,
+51.506749330769225
+],
+[
+-0.14131902142857142,
+51.515512771428575
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Green Park",
+"b": "Piccadilly Circus",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.14153047692307694,
+51.506749330769225
+],
+[
+-0.1343885125,
+51.5098602375
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Green Park",
+"b": "Victoria",
+"lines": [
+"Victoria"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.14153047692307694,
+51.506749330769225
+],
+[
+-0.14372243333333332,
+51.49643951666667
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Green Park",
+"b": "Westminster",
+"lines": [
+"Jubilee"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.14153047692307694,
+51.506749330769225
+],
+[
+-0.12511977272727273,
+51.50126772727273
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Greenford",
+"b": "Northolt",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.3456109,
+51.54231205
+],
+[
+-0.369455,
+51.5484212
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Greenford",
+"b": "Perivale",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.3456109,
+51.54231205
+],
+[
+-0.322921,
+51.53657165
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Gunnersbury",
+"b": "Kew Gardens",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.2755788,
+51.49130715
+],
+[
+-0.28497875,
+51.477057599999995
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Gunnersbury",
+"b": "Turnham Green",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.2755788,
+51.49130715
+],
+[
+-0.25451030714285716,
+51.495133
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Hammersmith",
+"b": "Ravenscourt Park",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.22351203125000002,
+51.49239621875
+],
+[
+-0.23564765,
+51.49412115
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Hammersmith",
+"b": "Turnham Green",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.22351203125000002,
+51.49239621875
+],
+[
+-0.25451030714285716,
+51.495133
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Hanger Lane",
+"b": "North Acton",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.2933006,
+51.530243150000004
+],
+[
+-0.260017,
+51.5236769
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Hanger Lane",
+"b": "Perivale",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.2933006,
+51.530243150000004
+],
+[
+-0.322921,
+51.53657165
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Harlesden",
+"b": "Stonebridge Park",
+"lines": [
+"Bakerloo"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.25815374999999996,
+51.5365115
+],
+[
+-0.2762752,
+51.5441291
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Harlesden",
+"b": "Willesden Junction",
+"lines": [
+"Bakerloo"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.25815374999999996,
+51.5365115
+],
+[
+-0.24472090000000002,
+51.53244115
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Harrow-on-the-Hill",
+"b": "North Harrow",
+"lines": [
+"Metropolitan"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.3362110125,
+51.5792307125
+],
+[
+-0.36309065,
+51.58513250000001
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Harrow-on-the-Hill",
+"b": "Northwick Park",
+"lines": [
+"Metropolitan"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.3362110125,
+51.5792307125
+],
+[
+-0.317482525,
+51.5784134125
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Harrow-on-the-Hill",
+"b": "West Harrow",
+"lines": [
+"Metropolitan"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.3362110125,
+51.5792307125
+],
+[
+-0.3530551,
+51.5796235
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Hatton Cross",
+"b": "Heathrow Terminals 2 & 3",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.42395554999999996,
+51.4665418
+],
+[
+-0.45269823333333337,
+51.47146156666667
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Hatton Cross",
+"b": "Hounslow West",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.42395554999999996,
+51.4665418
+],
+[
+-0.38563525,
+51.47362525
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "High Street Kensington",
+"b": "Notting Hill Gate",
+"lines": [
+"Circle",
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.19194730000000002,
+51.50015993333333
+],
+[
+-0.19648244999999998,
+51.508886116666666
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Highbury & Islington",
+"b": "King's Cross St Pancras",
+"lines": [
+"Victoria"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1035938,
+51.54716605
+],
+[
+-0.12375484615384616,
+51.53043921923077
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Hillingdon",
+"b": "Ickenham",
+"lines": [
+"Metropolitan",
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.45041139999999996,
+51.55361905
+],
+[
+-0.44236790000000004,
+51.561502999999995
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Holborn",
+"b": "Russell Square",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.11982492857142857,
+51.51747289285714
+],
+[
+-0.12425095000000001,
+51.5230966
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Holborn",
+"b": "Tottenham Court Road",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.11982492857142857,
+51.51747289285714
+],
+[
+-0.13083344000000002,
+51.515898830000005
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Holland Park",
+"b": "Notting Hill Gate",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.2053937,
+51.5072208
+],
+[
+-0.19648244999999998,
+51.508886116666666
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Holland Park",
+"b": "Shepherd's Bush",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.2053937,
+51.5072208
+],
+[
+-0.2177773,
+51.504446849999994
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Hornchurch",
+"b": "Upminster Bridge",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.21800645000000002,
+51.55385315
+],
+[
+0.23458685,
+51.5582049
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Hounslow Central",
+"b": "Hounslow East",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.36580965000000004,
+51.47132525
+],
+[
+-0.35630735,
+51.4732741
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Hounslow Central",
+"b": "Hounslow West",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.36580965000000004,
+51.47132525
+],
+[
+-0.38563525,
+51.47362525
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Hounslow East",
+"b": "Osterley",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.35630735,
+51.4732741
+],
+[
+-0.35230475,
+51.481137100000005
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Hyde Park Corner",
+"b": "Knightsbridge",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.15428525,
+51.50273455000001
+],
+[
+-0.1614387,
+51.501330700000004
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Ickenham",
+"b": "Ruislip",
+"lines": [
+"Metropolitan",
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.44236790000000004,
+51.561502999999995
+],
+[
+-0.4213384,
+51.57140545000001
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Kennington",
+"b": "Nine Elms",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.10608391666666667,
+51.4881747
+],
+[
+-0.1295069,
+51.48014625
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Kennington",
+"b": "Oval",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.10608391666666667,
+51.4881747
+],
+[
+-0.11243195,
+51.481819550000004
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Kennington",
+"b": "Waterloo",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.10608391666666667,
+51.4881747
+],
+[
+-0.11410759411764707,
+51.503508264705886
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Kensal Green",
+"b": "Queen's Park",
+"lines": [
+"Bakerloo"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.2239746,
+51.530633550000005
+],
+[
+-0.205576,
+51.53400365
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Kensal Green",
+"b": "Willesden Junction",
+"lines": [
+"Bakerloo"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.2239746,
+51.530633550000005
+],
+[
+-0.24472090000000002,
+51.53244115
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Kentish Town",
+"b": "Tufnell Park",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1406721,
+51.5503324
+],
+[
+-0.13845280000000001,
+51.556925799999995
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Kenton",
+"b": "South Kenton",
+"lines": [
+"Bakerloo"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.31664225,
+51.5815271
+],
+[
+-0.30848794999999996,
+51.570253550000004
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Kew Gardens",
+"b": "Richmond",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.28497875,
+51.477057599999995
+],
+[
+-0.3011269,
+51.4633416
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Kilburn",
+"b": "West Hampstead",
+"lines": [
+"Jubilee"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.204789,
+51.54693296666667
+],
+[
+-0.19050033333333335,
+51.54676033333334
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Kilburn",
+"b": "Willesden Green",
+"lines": [
+"Jubilee"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.204789,
+51.54693296666667
+],
+[
+-0.22213943333333333,
+51.54932386666667
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Kilburn Park",
+"b": "Maida Vale",
+"lines": [
+"Bakerloo"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1942506,
+51.53503225
+],
+[
+-0.18592035,
+51.529821049999995
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Kilburn Park",
+"b": "Queen's Park",
+"lines": [
+"Bakerloo"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1942506,
+51.53503225
+],
+[
+-0.205576,
+51.53400365
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "King's Cross St Pancras",
+"b": "Russell Square",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.12375484615384616,
+51.53043921923077
+],
+[
+-0.12425095000000001,
+51.5230966
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Kingsbury",
+"b": "Queensbury",
+"lines": [
+"Jubilee"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.2787406333333333,
+51.58425773333334
+],
+[
+-0.28612153333333334,
+51.594156633333334
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Kingsbury",
+"b": "Wembley Park",
+"lines": [
+"Jubilee"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.2787406333333333,
+51.58425773333334
+],
+[
+-0.28019945714285716,
+51.56375180714286
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Knightsbridge",
+"b": "South Kensington",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1614387,
+51.501330700000004
+],
+[
+-0.17330092142857143,
+51.49409046428572
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Ladbroke Grove",
+"b": "Latimer Road",
+"lines": [
+"Circle",
+"Hammersmith & City"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.2111039,
+51.51726135
+],
+[
+-0.21805135,
+51.5132806
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Ladbroke Grove",
+"b": "Westbourne Park",
+"lines": [
+"Circle",
+"Hammersmith & City"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.2111039,
+51.51726135
+],
+[
+-0.20155045,
+51.5209342
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Lambeth North",
+"b": "Waterloo",
+"lines": [
+"Bakerloo"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.11150574999999999,
+51.498548650000004
+],
+[
+-0.11410759411764707,
+51.503508264705886
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Lancaster Gate",
+"b": "Marble Arch",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1750889,
+51.511746599999995
+],
+[
+-0.15826935,
+51.513458
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Lancaster Gate",
+"b": "Queensway",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1750889,
+51.511746599999995
+],
+[
+-0.18724475,
+51.510247750000005
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Latimer Road",
+"b": "Wood Lane",
+"lines": [
+"Circle",
+"Hammersmith & City"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.21805135,
+51.5132806
+],
+[
+-0.2240403,
+51.5099102
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Leicester Square",
+"b": "Piccadilly Circus",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.12815391666666665,
+51.51179236666667
+],
+[
+-0.1343885125,
+51.5098602375
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Leicester Square",
+"b": "Tottenham Court Road",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.12815391666666665,
+51.51179236666667
+],
+[
+-0.13083344000000002,
+51.515898830000005
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Leyton",
+"b": "Leytonstone",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.0048376,
+51.55700795
+],
+[
+0.00844402,
+51.56857238
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Leyton",
+"b": "Stratford",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.0048376,
+51.55700795
+],
+[
+-0.0036663499999999996,
+51.5415265
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Leytonstone",
+"b": "Snaresbrook",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.00844402,
+51.56857238
+],
+[
+0.0211022,
+51.5801526
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Leytonstone",
+"b": "Wanstead",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.00844402,
+51.56857238
+],
+[
+0.02866765,
+51.5756286
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Liverpool Street",
+"b": "Moorgate",
+"lines": [
+"Circle",
+"Hammersmith & City",
+"Metropolitan"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.08241165,
+51.51773178333333
+],
+[
+-0.0892405125,
+51.5185952
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "London Bridge",
+"b": "Southwark",
+"lines": [
+"Jubilee"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.0883505111111111,
+51.50569998888889
+],
+[
+-0.10588606666666667,
+51.50420523333333
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Maida Vale",
+"b": "Warwick Avenue",
+"lines": [
+"Bakerloo"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.18592035,
+51.529821049999995
+],
+[
+-0.18335200000000001,
+51.52300635
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Manor House",
+"b": "Turnpike Lane",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.096456,
+51.57030935
+],
+[
+-0.10263755000000001,
+51.59003945
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Mansion House",
+"b": "Temple",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.0952186,
+51.511874649999996
+],
+[
+-0.11428695,
+51.51100515
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Marble Arch",
+"b": "Oxford Circus",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.15826935,
+51.513458
+],
+[
+-0.14131902142857142,
+51.515512771428575
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Mile End",
+"b": "Stepney Green",
+"lines": [
+"District",
+"Hammersmith & City"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.0334391,
+51.525343825
+],
+[
+-0.04672505,
+51.521699850000005
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Mile End",
+"b": "Stratford",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.0334391,
+51.525343825
+],
+[
+-0.0036663499999999996,
+51.5415265
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Monument",
+"b": "Tower Hill",
+"lines": [
+"Circle",
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.08604429999999999,
+51.5107047
+],
+[
+-0.0766276,
+51.50982355
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Moor Park",
+"b": "Northwood",
+"lines": [
+"Metropolitan"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.43213015000000005,
+51.62978139999999
+],
+[
+-0.4236589499999999,
+51.610790449999996
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Moor Park",
+"b": "Rickmansworth",
+"lines": [
+"Metropolitan"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.43213015000000005,
+51.62978139999999
+],
+[
+-0.4735806,
+51.6402193
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Moorgate",
+"b": "Old Street",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.0892405125,
+51.5185952
+],
+[
+-0.0875733,
+51.5253207
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Neasden",
+"b": "Wembley Park",
+"lines": [
+"Jubilee"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.25109576666666666,
+51.554403900000004
+],
+[
+-0.28019945714285716,
+51.56375180714286
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "North Acton",
+"b": "West Acton",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.260017,
+51.5236769
+],
+[
+-0.2804322,
+51.51833345
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "North Ealing",
+"b": "Park Royal",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.28849765,
+51.51776605
+],
+[
+-0.28407610000000005,
+51.5268025
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "North Harrow",
+"b": "Pinner",
+"lines": [
+"Metropolitan"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.36309065,
+51.58513250000001
+],
+[
+-0.381,
+51.5928137
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "North Wembley",
+"b": "South Kenton",
+"lines": [
+"Bakerloo"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.3038798,
+51.562413649999996
+],
+[
+-0.30848794999999996,
+51.570253550000004
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "North Wembley",
+"b": "Wembley Central",
+"lines": [
+"Bakerloo"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.3038798,
+51.562413649999996
+],
+[
+-0.29685005,
+51.55227995
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Northfields",
+"b": "South Ealing",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.3131616,
+51.4996703
+],
+[
+-0.30784765,
+51.500873549999994
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Northolt",
+"b": "South Ruislip",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.369455,
+51.5484212
+],
+[
+-0.3993363,
+51.55697845
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Northwick Park",
+"b": "Preston Road",
+"lines": [
+"Metropolitan"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.317482525,
+51.5784134125
+],
+[
+-0.2957691125,
+51.57227625
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Northwood",
+"b": "Northwood Hills",
+"lines": [
+"Metropolitan"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.4236589499999999,
+51.610790449999996
+],
+[
+-0.40850739999999996,
+51.600185399999994
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Northwood Hills",
+"b": "Pinner",
+"lines": [
+"Metropolitan"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.40850739999999996,
+51.600185399999994
+],
+[
+-0.381,
+51.5928137
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Notting Hill Gate",
+"b": "Queensway",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.19648244999999998,
+51.508886116666666
+],
+[
+-0.18724475,
+51.510247750000005
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Oakwood",
+"b": "Southgate",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.13184754999999998,
+51.6476083
+],
+[
+-0.12823205000000001,
+51.6319851
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Oval",
+"b": "Stockwell",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.11243195,
+51.481819550000004
+],
+[
+-0.1230208,
+51.47173865
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Oxford Circus",
+"b": "Piccadilly Circus",
+"lines": [
+"Bakerloo"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.14131902142857142,
+51.515512771428575
+],
+[
+-0.1343885125,
+51.5098602375
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Oxford Circus",
+"b": "Regent's Park",
+"lines": [
+"Bakerloo"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.14131902142857142,
+51.515512771428575
+],
+[
+-0.1466009,
+51.523652
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Oxford Circus",
+"b": "Tottenham Court Road",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.14131902142857142,
+51.515512771428575
+],
+[
+-0.13083344000000002,
+51.515898830000005
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Oxford Circus",
+"b": "Warren Street",
+"lines": [
+"Victoria"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.14131902142857142,
+51.515512771428575
+],
+[
+-0.13813965,
+51.524546362500004
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Paddington",
+"b": "Royal Oak",
+"lines": [
+"Circle",
+"Hammersmith & City"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.17676319000000001,
+51.516831769999996
+],
+[
+-0.18749844999999998,
+51.5190322
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Paddington",
+"b": "Warwick Avenue",
+"lines": [
+"Bakerloo"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.17676319000000001,
+51.516831769999996
+],
+[
+-0.18335200000000001,
+51.52300635
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Parsons Green",
+"b": "Putney Bridge",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.2013173,
+51.47519955
+],
+[
+-0.2087872,
+51.4683452
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Pimlico",
+"b": "Vauxhall",
+"lines": [
+"Victoria"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1352289,
+51.4891767
+],
+[
+-0.12490690000000002,
+51.4860392
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Pimlico",
+"b": "Victoria",
+"lines": [
+"Victoria"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1352289,
+51.4891767
+],
+[
+-0.14372243333333332,
+51.49643951666667
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Plaistow",
+"b": "Upton Park",
+"lines": [
+"District",
+"Hammersmith & City"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.01695255,
+51.53121535
+],
+[
+0.0340754,
+51.535131050000004
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Plaistow",
+"b": "West Ham",
+"lines": [
+"District",
+"Hammersmith & City"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.01695255,
+51.53121535
+],
+[
+0.005341142857142858,
+51.5281527
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Preston Road",
+"b": "Wembley Park",
+"lines": [
+"Metropolitan"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.2957691125,
+51.57227625
+],
+[
+-0.28019945714285716,
+51.56375180714286
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Ravenscourt Park",
+"b": "Stamford Brook",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.23564765,
+51.49412115
+],
+[
+-0.24613205,
+51.4949773
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Rayners Lane",
+"b": "South Harrow",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.37131224999999995,
+51.575184199999995
+],
+[
+-0.35161584999999995,
+51.5641784
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Rayners Lane",
+"b": "West Harrow",
+"lines": [
+"Metropolitan"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.37131224999999995,
+51.575184199999995
+],
+[
+-0.3530551,
+51.5796235
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Redbridge",
+"b": "Wanstead",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.0454396,
+51.57630795
+],
+[
+0.02866765,
+51.5756286
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Roding Valley",
+"b": "Woodford",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.0438871,
+51.61710255
+],
+[
+0.0339237,
+51.606639
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Royal Oak",
+"b": "Westbourne Park",
+"lines": [
+"Circle",
+"Hammersmith & City"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.18749844999999998,
+51.5190322
+],
+[
+-0.20155045,
+51.5209342
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Ruislip",
+"b": "Ruislip Manor",
+"lines": [
+"Metropolitan",
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.4213384,
+51.57140545000001
+],
+[
+-0.41172735,
+51.573419449999996
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Ruislip Gardens",
+"b": "South Ruislip",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.41048745,
+51.5606879
+],
+[
+-0.3993363,
+51.55697845
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Seven Sisters",
+"b": "Tottenham Hale",
+"lines": [
+"Victoria"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.0734891,
+51.58294475
+],
+[
+-0.0610534,
+51.5880712
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Shepherd's Bush",
+"b": "White City",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.2177773,
+51.504446849999994
+],
+[
+-0.22421634999999998,
+51.51194525
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Shepherd's Bush Market",
+"b": "Wood Lane",
+"lines": [
+"Circle",
+"Hammersmith & City"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.226265,
+51.50633175
+],
+[
+-0.2240403,
+51.5099102
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Sloane Square",
+"b": "South Kensington",
+"lines": [
+"Circle",
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.15555315,
+51.4921592
+],
+[
+-0.17330092142857143,
+51.49409046428572
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Sloane Square",
+"b": "Victoria",
+"lines": [
+"Circle",
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.15555315,
+51.4921592
+],
+[
+-0.14372243333333332,
+51.49643951666667
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Snaresbrook",
+"b": "South Woodford",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.0211022,
+51.5801526
+],
+[
+0.027461250000000003,
+51.591924799999994
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "South Harrow",
+"b": "Sudbury Hill",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.35161584999999995,
+51.5641784
+],
+[
+-0.33660455,
+51.556955349999996
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "South Woodford",
+"b": "Woodford",
+"lines": [
+"Central"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.027461250000000003,
+51.591924799999994
+],
+[
+0.0339237,
+51.606639
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Southfields",
+"b": "Wimbledon Park",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.2066163,
+51.44569285
+],
+[
+-0.1987851,
+51.433699000000004
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Southwark",
+"b": "Waterloo",
+"lines": [
+"Jubilee"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.10588606666666667,
+51.50420523333333
+],
+[
+-0.11410759411764707,
+51.503508264705886
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "St. James's Park",
+"b": "Victoria",
+"lines": [
+"Circle",
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.13461095,
+51.49926635
+],
+[
+-0.14372243333333332,
+51.49643951666667
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "St. James's Park",
+"b": "Westminster",
+"lines": [
+"Circle",
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.13461095,
+51.49926635
+],
+[
+-0.12511977272727273,
+51.50126772727273
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "St. John's Wood",
+"b": "Swiss Cottage",
+"lines": [
+"Jubilee"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.17432616666666667,
+51.53543786666666
+],
+[
+-0.17494853333333335,
+51.54361803333334
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Stamford Brook",
+"b": "Turnham Green",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.24613205,
+51.4949773
+],
+[
+-0.25451030714285716,
+51.495133
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Stepney Green",
+"b": "Whitechapel",
+"lines": [
+"District",
+"Hammersmith & City"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.04672505,
+51.521699850000005
+],
+[
+-0.0610358,
+51.5194772
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Stockwell",
+"b": "Vauxhall",
+"lines": [
+"Victoria"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1230208,
+51.47173865
+],
+[
+-0.12490690000000002,
+51.4860392
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Stonebridge Park",
+"b": "Wembley Central",
+"lines": [
+"Bakerloo"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.2762752,
+51.5441291
+],
+[
+-0.29685005,
+51.55227995
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Sudbury Hill",
+"b": "Sudbury Town",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.33660455,
+51.556955349999996
+],
+[
+-0.31556385,
+51.550719400000006
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Tooting Bec",
+"b": "Tooting Broadway",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.1594449,
+51.4357534
+],
+[
+-0.16835889999999998,
+51.4276942
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Totteridge & Whetstone",
+"b": "Woodside Park",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.17914894999999997,
+51.630717250000004
+],
+[
+-0.18556665,
+51.617805849999996
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Turnpike Lane",
+"b": "Wood Green",
+"lines": [
+"Piccadilly"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.10263755000000001,
+51.59003945
+],
+[
+-0.1098439,
+51.59738015
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Upminster",
+"b": "Upminster Bridge",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+0.25179665,
+51.559024750000006
+],
+[
+0.23458685,
+51.5582049
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Waterloo",
+"b": "Westminster",
+"lines": [
+"Jubilee"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.11410759411764707,
+51.503508264705886
+],
+[
+-0.12511977272727273,
+51.50126772727273
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "West Finchley",
+"b": "Woodside Park",
+"lines": [
+"Northern"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.18846105000000002,
+51.60917635
+],
+[
+-0.18556665,
+51.617805849999996
+]
+]
+}
+},
+{
+"type": "Feature",
+"properties": {
+"kind": "link",
+"a": "Wimbledon",
+"b": "Wimbledon Park",
+"lines": [
+"District"
+]
+},
+"geometry": {
+"type": "LineString",
+"coordinates": [
+[
+-0.20598925,
+51.4216958
+],
+[
+-0.1987851,
+51.433699000000004
+]
+]
+}
+}
+]
+}
