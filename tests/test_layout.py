@@ -153,3 +153,107 @@ def test_labels_placed_after(tmp_path):
     S.save(str(tmp_path / "p.gpkg"))
     lab = gpd.read_file(tmp_path / "p.gpkg", layer="schema_labels")
     assert len(lab) == want and "conflict" in lab.columns
+
+
+def test_compressed_hint_keeps_directions():
+    from schematify.mip import _compressed
+    W = nx.Graph([("a", "b"), ("b", "c"), ("b", "d")])
+    pos = {"a": (0, 0), "b": (1, 0), "c": (1, 40), "d": (2, 1)}
+    p = _compressed(W, pos, cap=2.0)
+    assert math.dist(p["b"], p["c"]) == pytest.approx(2.0, rel=1e-2)   # long edge shortened
+    assert math.dist(p["a"], p["b"]) == pytest.approx(1.0, rel=1e-2)   # short edges kept
+    assert p["c"][0] - p["b"][0] == pytest.approx(0.0, abs=1e-2)       # still vertical
+
+
+def test_exports_only_drawn_nodes(tmp_path):
+    import json
+    G = small_net()
+    G.nodes["t1"]["label"] = None                                   # dead end, no symbol
+    S = schematize(G, directed=True, directions=8, time_limit=10)
+    drawn = {r["id"] for r in S.data_nodes()}
+    assert "t1" not in drawn and "a" in drawn
+    assert {r["id"] for r in S.data_nodes(all_nodes=True)} >= drawn | {"t1"}
+    S.save(str(tmp_path / "s.geojson"))
+    fc = json.load(open(tmp_path / "s.geojson", encoding="utf-8"))
+    assert {f["properties"]["id"] for f in fc["features"] if f["properties"]["feature"] == "node"} == drawn
+
+
+def test_svg_structure():
+    import xml.etree.ElementTree as ET
+    G = small_net()
+    G.nodes["b"]["kind"] = "Regenbecken"
+    S = schematize(G, directed=True, directions=8, time_limit=10, colors={"main": "#123456"})
+    svg = S.to_svg(symbols={"Regenbecken": '<rect x="-5" y="-5" width="10" height="10" class="symbol"/>'})
+    ns = {"s": "http://www.w3.org/2000/svg"}
+    root = ET.fromstring(svg)
+    assert ".line-main { stroke: #123456; }" in root.find("s:defs/s:style", ns).text
+    defs = {g.get("id"): g for g in root.findall("s:defs/s:g", ns)}
+    assert defs["sym-Regenbecken"].find("s:rect", ns) is not None and "sym-station" in defs
+    uses = {u.get("id"): u for u in root.findall("s:g[@id='nodes']/s:use", ns)}
+    assert uses["n-b"].get("href") == "#sym-Regenbecken" and uses["n-a"].get("href") == "#sym-station"
+    polys = root.findall("s:g[@id='edges']/s:polyline", ns)
+    assert polys and all(p.get("class").startswith("edge line-") for p in polys)
+    assert len({p.get("id") for p in polys}) == len(polys)
+
+
+def test_default_colors_stable():
+    from schematify.schema import line_color
+    assert line_color("Mischabwasser") == line_color("Mischabwasser")
+    a = line_color("x")
+    assert line_color("x", taken={a}) != a
+
+
+def test_prune_back_to_kept_nodes():
+    from schematify import contract, prune_stubs
+    G = nx.MultiDiGraph()
+    # kept structures K1 -> K2; a long dead-end branch d2 -> d1 -> j joins between them
+    for u, v in [("K1", "j"), ("j", "K2"), ("d2", "d1"), ("d1", "j")]:
+        G.add_edge(u, v, line="x", length=500.0)
+    keep = lambda n, d: n.startswith("K")  # noqa: E731
+    R = prune_stubs(contract(G, keep=keep), keep=keep)
+    assert set(R.nodes) == {"K1", "K2"} and R.number_of_edges() == 1
+    R = prune_stubs(contract(G, keep=keep), 100, keep=keep)       # only short stubs: kept
+    assert "d2" in R
+
+
+def _star(k=6):
+    G = nx.MultiDiGraph()
+    G.add_node("hub", x=0, y=0, label="Hub")
+    for i in range(k):
+        a = math.radians(15 + 360 / k * i)
+        n = f"s{i}"
+        G.add_node(n, x=1000 * math.cos(a), y=1000 * math.sin(a), label=n)
+        G.add_edge(n, "hub", line=f"L{i}", coords=[(G.nodes[n]["x"], G.nodes[n]["y"]), (0, 0)])
+    return G
+
+
+def test_station_block_where_degree_exceeds_directions(tmp_path):
+    S = schematize(_star(6), directed=False, directions=4, time_limit=20, coords="normalized")
+    assert S.info["conflicts_left"] == 0 and S.info["block_nodes"] == 1
+    (a, b) = S.blocks["hub"]
+    assert a[1] == pytest.approx(b[1]) and abs(a[0] - b[0]) >= 1        # horizontal bar
+    ends = {pl[-1] for pl in S.paths.values()}                          # edges attach along it
+    assert len(ends) >= 2 and all(p[1] == pytest.approx(a[1]) for p in ends)
+    assert S.node_xy["hub"] == pytest.approx(((a[0] + b[0]) / 2, a[1]))
+    assert 'class="node block' in S.to_svg()
+    S.save(str(tmp_path / "s.geojson"))
+    # 8 directions: no block needed, unless asked for
+    assert not schematize(_star(6), directed=False, directions=8, time_limit=10).blocks
+    assert schematize(_star(6), directed=False, directions=8, time_limit=10, blocks=5).blocks
+
+
+def test_context_line():
+    from schematify import add_context, prune_stubs
+    G = small_net()
+    # a river running west -> east across the trunk, through the outfall 'o' (snapped)
+    nodes = add_context(G, [(-2000, 300), (-500, 0), (2500, -200)], "river", snap=50,
+                        keep_every=1)
+    assert "o" in nodes and nodes[0] != "o" and nodes[-1] != "o"
+    assert all(d.get("context") for u, v, d in G.edges(data=True) if d["line"] == "river")
+    assert set(prune_stubs(G, keep=lambda n, d: bool(d.get("label")))) >= set(nodes)
+    S = schematize(G, directed=True, directions=8, flow="down", time_limit=20,
+                   coords="normalized")
+    assert S.info["conflicts_left"] == 0
+    ctx = [r for r in S.edge_records() if r["context"]]
+    assert ctx and all(r["lines"] == ["river"] for r in ctx)
+    assert 'class="edge context line-river"' in S.to_svg()

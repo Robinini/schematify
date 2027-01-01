@@ -44,6 +44,78 @@ FLOW_PRESETS = {"down": -90.0, "up": 90.0, "right": 0.0, "left": 180.0}
 
 @dataclass
 class Options:
+    """Layout settings. Pass them as keyword arguments to :func:`schematify.schematize`.
+    Lengths are in grid units (1 = the shortest edge) unless noted.
+
+    Directions and flow
+        directions : 8 | 4 | 6 | 12 | preset | angles. A count (regular angles from 0 deg), a
+            preset (``quad``, ``octi``, ``hex``, ``hex_v``, ``dodeca``, one-way: ``y``,
+            ``y_octi``, ``comb``) or a tuple of angles in degrees (0 = east, 90 = north).
+        candidates : directions per edge nearest its geographic one; ``None`` = 3, widened to
+            5 and then all if no layout is found.
+        flow : for directed networks, ``'down'``/``'up'``/``'left'``/``'right'`` or an angle:
+            edges may only point within ``flow_spread`` degrees of it.
+        flow_spread : degrees either side of ``flow`` (default 90).
+        rotate : rotate the geography first (degrees CCW); ``'auto'`` turns the mean flow
+            direction onto ``flow``.
+        edge attribute ``dirs`` : fixed allowed angles for one edge, e.g. ``[-90]`` for a
+            vertical main stem.
+
+    Costs (objective weights; a 45 deg bend costs like 3 units of edge length)
+        w_bend : bend where a line continues through a node (per 15 deg).
+        w_pos : edge direction away from its geographic direction (per 15 deg).
+        w_len : total edge length, i.e. compactness.
+        w_context : factor on all three for context edges (edge attribute ``context=True``,
+            e.g. a river drawn next to a sewer network): they bend and shorten more freely
+            and ignore ``flow``.
+
+    Geometry
+        min_len : minimum edge length.
+        via_len : extra minimum length per collapsed pass-through node (1 keeps room for
+            metro stations; 0 for manholes that are not drawn).
+        min_dist : closest two non-adjacent edges may come before it counts as a conflict.
+        subdivide : draw each collapsed chain as 3 segments (2 free bend points).
+        split_edges : one bend point on direct edges; ``None`` = when fewer than 8 directions.
+        planarize : turn geographic crossings into crossing nodes.
+        order : ``'soft'`` (default) or ``'hard'`` cyclic order of the edges around a node.
+        presep : add separation constraints up front for edge pairs closer than this many
+            median edges (0 = all lazily, usually faster).
+        hint_cap : the solver starts from the geography with edges longer than this many
+            median edges shortened to it (0 = plain geography).
+
+    Labels
+        labels : ``False``; ``True``/``'model'`` = label boxes are part of the layout;
+            ``'place'`` = layout first, boxes placed greedily afterwards (large networks).
+            Every label gets a box either way; colliding ones are flagged, not dropped.
+        label_size / edge_label_size : fixed box (w, h) for all node / edge labels (e.g. a
+            data block); per element via the ``label_size`` attribute; else from the text.
+        label_height : text line height for sizes from text.
+        label_gap : gap between node and box, and box and other features.
+        label_side : ``'line'`` = one common side per line, ``'all'`` = one for the network.
+        w_side, w_lpos : cost of a box off its line's side / away from the perpendicular.
+        label_warm, label_warm_scale, label_all_pairs : warm start for the label model
+            (share of time, stretch of the start layout, up to how many labels all box
+            pairs are separated up front).
+
+    Station blocks
+        blocks : a node with more edges than directions (e.g. 6 edges with 4 directions)
+            becomes a block: a straight bar of attachment points, like an interchange on a
+            metro map. ``blocks=5`` makes blocks from degree 5 on even where not needed; node
+            attribute ``block=True`` forces one.
+        block_angle : direction of the bar (deg); ``None`` = across ``flow``, else horizontal.
+
+    Page
+        page : ``'A4'``, ``'A4L'`` (landscape) or ``(w, h)``: minimise the page height needed
+            at that aspect ratio, so the drawing fills one sheet at the largest scale.
+        w_page : weight per grid unit of page height.
+
+    Solver
+        time_limit : seconds for the whole solve, including lazy rounds.
+        max_rounds : lazy separation rounds at most.
+        workers : CP-SAT threads.
+        verbose : print progress.
+        stats : filled with run statistics (also returned as ``Schema.info``).
+    """
     directions: int | str | tuple = 8  # count, preset name or list of angles (deg), see Directions
     candidates: int | None = None   # nearest directions per edge; None = 3, widened if infeasible
     flow: str | float | None = None  # 'down'/'up'/'left'/'right' or angle (deg): directed
@@ -51,7 +123,11 @@ class Options:
     w_bend: float = 3.0
     w_pos: float = 2.0
     w_len: float = 1.0
+    w_context: float = 0.3          # cost factor for context edges (edge attr context=True)
     min_len: float = 1.0            # grid units
+    hint_cap: float = 8.0           # start layout: edges longer than this many median edges are
+                                    # shortened to it (directions kept), so one long collector
+                                    # does not start (and stay) stretched; 0 = plain geography
     via_len: float = 1.0            # extra min length per collapsed node (stations: 1, manholes: 0)
     min_dist: float = 0.5           # H4 conflict threshold (grid units) between edges
     subdivide: bool = True          # chains -> 3 segments with two bend points
@@ -84,6 +160,8 @@ class Options:
     # up to the page shape. 'A4' = portrait, 'A4L' = landscape, or (w, h) in any unit.
     page: str | tuple | None = None
     w_page: float = 1.0              # per grid unit of page height (1 = one unit of edge length)
+    blocks: int | None = None       # station blocks from this node degree; None = only where needed
+    block_angle: float | None = None  # bar direction (deg); None = across the flow, else 0
     time_limit: float = 60.0        # seconds, whole solve incl. lazy rounds
     max_rounds: int = 30
     workers: int = 8
@@ -118,7 +196,8 @@ def _layout_graph(G: nx.MultiDiGraph, directed: bool, subdivide: bool, planarize
     """
     W = nx.Graph()
     for n, d in G.nodes(data=True):
-        W.add_node(n, pos=_rot((d["x"], d["y"]), rotate), kind="node", label_box=(lbox or {}).get(n))
+        W.add_node(n, pos=_rot((d["x"], d["y"]), rotate), kind="node", label_box=(lbox or {}).get(n),
+                   block=bool(d.get("block")))
     paths = {}
     for i, (u, v, k, d) in enumerate(G.edges(keys=True, data=True)):
         lines = d.get("line")
@@ -143,10 +222,13 @@ def _layout_graph(G: nx.MultiDiGraph, directed: bool, subdivide: bool, planarize
         paths[(u, v, k)] = path
         src = LineString(coords) if len(coords) >= 2 else None
         for a, b in zip(path, path[1:]):
+            ctx = bool(d.get("context"))
             if W.has_edge(a, b):               # parallel edge: merge line sets
                 W[a][b]["lines"] |= lines
+                W[a][b]["context"] = W[a][b]["context"] and ctx
                 continue
-            W.add_edge(a, b, lines=set(lines), flow=(a, b) if directed else None,
+            W.add_edge(a, b, lines=set(lines), flow=(a, b) if directed and not ctx else None,
+                       context=ctx,
                        nvia=len(via) / (len(path) - 1), src=src,
                        dirs=(tuple(d["dirs"]), (a, b)) if d.get("dirs") else None)
     if planarize:
@@ -157,6 +239,69 @@ def _layout_graph(G: nx.MultiDiGraph, directed: bool, subdivide: bool, planarize
             i = (len(path) - 1) // 2
             W.edges[path[i], path[i + 1]].update(label_box=sz, label_of=(u, v, k))
     return W, paths
+
+
+def _make_blocks(W: nx.Graph, paths: dict, ds, opt, rot=0.0) -> dict:
+    """Replace high-degree nodes by station blocks: a straight bar of sub-nodes
+    ``("block", n, j)`` joined by edges with a fixed direction (``kind='bar'``), the node's
+    edges spread over the sub-nodes per side of the bar in geographic order. Changes ``W``
+    and ``paths`` in place; returns {node: [sub-nodes from one end to the other]}."""
+    lim = ds.K if opt.blocks is None else min(opt.blocks - 1, ds.K)
+    todo = [n for n, d in W.nodes(data=True)
+            if d.get("kind") == "node" and (W.degree(n) > lim or d.get("block"))]
+    if not todo:
+        return {}
+    if opt.block_angle is not None:
+        want = opt.block_angle
+    elif opt.flow is not None:
+        want = (FLOW_PRESETS.get(opt.flow, opt.flow) if isinstance(opt.flow, str) else opt.flow) + 90
+    else:
+        want = 0.0
+    ai = min(range(ds.K), key=lambda i: _angdist(ds.angles[i], want))
+    ang = math.radians(ds.angles[ai])
+    ux, uy = math.cos(ang), math.sin(ang)
+    lens = sorted(math.dist(W.nodes[a]["pos"], W.nodes[b]["pos"]) for a, b in W.edges) or [1.0]
+    sp = 0.2 * lens[len(lens) // 2]
+    cap = max((ds.K - 2) // 2, 1)                   # free slots per side at an inner sub-node
+    out = {}
+    for n in todo:
+        p = W.nodes[n]["pos"]
+        sides = {1: [], -1: []}
+        for o in W.neighbors(n):
+            q = W.nodes[o]["pos"]
+            dx, dy = q[0] - p[0], q[1] - p[1]
+            L = math.hypot(dx, dy) or 1.0
+            t = (dx * ux + dy * uy) / L                 # along the bar: +1 = towards sub-node 0
+            side = 1 if ux * dy - uy * dx >= 0 else -1
+            sides[side].append((t, o))
+        m = max(2, *(math.ceil(len(v) / cap) for v in sides.values()))
+        subs = [("block", n, j) for j in range(m)]
+        for j, sn in enumerate(subs):
+            off = ((m - 1) / 2 - j) * sp
+            W.add_node(sn, pos=(p[0] + ux * off, p[1] + uy * off), kind="block", block_of=n)
+        owner = {}
+        for side, v in sides.items():
+            v.sort(key=lambda x: -x[0])
+            for i, (_, o) in enumerate(v):
+                owner[o] = subs[min(m - 1, i * m // len(v))]
+        for o, sn in owner.items():
+            d = dict(W[n][o])
+            fx = lambda e: None if e is None else tuple(sn if x == n else x for x in e)  # noqa: E731
+            d["flow"] = fx(d.get("flow"))
+            if d.get("dirs"):
+                d["dirs"] = (d["dirs"][0], fx(d["dirs"][1]))
+            W.add_edge(sn, o, **d)
+        for a, b in zip(subs, subs[1:]):                # bar: sub-node j -> j+1 along -u
+            W.add_edge(a, b, lines=set(), flow=None, nvia=0, src=None, kind="bar", context=False,
+                       dirs=((ds.angles[ds.opp(ai)],), (a, b)))
+        W.remove_node(n)
+        for e, path in paths.items():
+            if path[0] == n:
+                path[0] = owner[path[1]]
+            if path[-1] == n:
+                path[-1] = owner[path[-2]]
+        out[n] = subs
+    return out
 
 
 def _planarize(W: nx.Graph, paths: dict):
@@ -197,7 +342,7 @@ def _planarize(W: nx.Graph, paths: dict):
         for p, q in zip(seq, seq[1:]):
             fwd = lambda o: None if o is None else ((p, q) if o == (a, b) else (q, p))  # noqa: E731
             W.add_edge(p, q, lines=set(d["lines"]), nvia=d["nvia"] / (len(seq) - 1),
-                       flow=fwd(flow), src=d.get("src"),
+                       flow=fwd(flow), src=d.get("src"), context=d.get("context", False),
                        dirs=None if d.get("dirs") is None else (d["dirs"][0], fwd(d["dirs"][1])))
         seq_of[(a, b)] = seq
         seq_of[(b, a)] = seq[::-1]
@@ -314,6 +459,30 @@ def _angdist(a, b):
 U15 = 15.0      # bend and position costs are counted in 15 deg units (45 deg = 3)
 
 
+def _compressed(W, pos, cap):
+    """Positions where every edge keeps its geographic direction but is at most ``cap`` long
+    (a number, or {edge: cap}):
+    least squares over the edge vectors (exact on trees), weakly tied to the geography."""
+    import numpy as np
+    nodes = list(W.nodes)
+    ix = {n: i for i, n in enumerate(nodes)}
+    g = np.array([pos[n][:2] for n in nodes], float)
+    eps = 1e-6                     # only fixes the translation
+    A = np.eye(len(nodes)) * eps
+    B = g * eps
+    for a, b in W.edges:
+        i, j = ix[a], ix[b]
+        d = g[j] - g[i]
+        ln = float(np.hypot(*d))
+        c = cap.get((a, b), cap.get((b, a))) if isinstance(cap, dict) else cap
+        d = d * (c / ln) if ln > c else d
+        A[i, i] += 1; A[j, j] += 1; A[i, j] -= 1; A[j, i] -= 1
+        B[j] += d; B[i] -= d
+    p = np.linalg.solve(A, B)
+    p += g.min(axis=0) - p.min(axis=0)
+    return {n: tuple(p[ix[n]]) for n in nodes}
+
+
 class _MIP:
     """CP-SAT model on an integer lattice (no big-M: enforcement literals)."""
 
@@ -336,6 +505,11 @@ class _MIP:
         xs = [p[0] for p in pos.values()]
         ys = [p[1] for p in pos.values()]
         self.origin = (min(xs), min(ys))
+        # compressed start: cap long edges at hint_cap median edges, but never below twice their
+        # own minimum length (a chain of many stations needs its length anyway)
+        med = lens[len(lens) // 2]
+        hpos = _compressed(W, pos, {e: med * max(opt.hint_cap, self.lmin[e])
+                                    for e in W.edges}) if opt.hint_cap else pos
 
         m = self.m = cp_model.CpModel()
         self.x = {n: m.NewIntVar(-U, U, f"x{i}") for i, n in enumerate(W.nodes)}
@@ -344,12 +518,13 @@ class _MIP:
             if hint_xy and n in hint_xy:
                 q, r = hint_xy[n]
             else:
-                q, r = dirs.from_cart((pos[n][0] - self.origin[0]) * self.scale,
-                                      (pos[n][1] - self.origin[1]) * self.scale)
+                q, r = dirs.from_cart((hpos[n][0] - self.origin[0]) * self.scale,
+                                      (hpos[n][1] - self.origin[1]) * self.scale)
             m.AddHint(self.x[n], max(-U, min(U, int(round(q)))))
             m.AddHint(self.y[n], max(-U, min(U, int(round(r)))))
         self.alpha, self.cost = {}, {}
         self.obj_pos, self.obj_len, self.obj_bend, self.obj_order = [], [], [], []
+        self.ctx_pos, self.ctx_len, self.ctx_bend = [], [], []          # context edges
         self.order_viol = {}
         self.sep_pairs = set()
         self._edges()
@@ -365,8 +540,11 @@ class _MIP:
         wb, wp, wl, ws, wq = (int(round(w * 10)) for w in
                               (opt.w_bend, opt.w_pos, opt.w_len, opt.w_side, opt.w_lpos))
         # bends/position in 15 deg units, length in tenths: 45 deg bend = 3 unit edges (w_bend 3, w_len 1)
+        cb, cp, cl = (int(round(w * opt.w_context * 10)) for w in (opt.w_bend, opt.w_pos, opt.w_len))
         m.Minimize(10 * wb * sum(self.obj_bend) + 10 * wp * sum(self.obj_pos)
                    + 3 * wl * sum(self.obj_len) + 10 ** 7 * sum(self.obj_order)
+                   + 10 * cb * sum(self.ctx_bend) + 10 * cp * sum(self.ctx_pos)
+                   + 3 * cl * sum(self.ctx_len)
                    + 30 * ws * sum(self.obj_side) + 30 * wq * sum(self.obj_lpos)
                    + 30 * int(round(10 * opt.w_page)) * sum(self.obj_page))
 
@@ -401,7 +579,8 @@ class _MIP:
             al = {i: m.NewBoolVar(f"a{k}_{i}") for i in cand}
             self.alpha[e], self.cost[e] = al, cand
             m.AddExactlyOne(al.values())
-            ln = m.NewIntVar(1, self.U, f"len{k}")
+            # a station block's bar stays compact: at most 2 units between attachment points
+            ln = m.NewIntVar(1, 2 if d.get("kind") == "bar" else self.U, f"len{k}")
             lc = m.NewIntVar(0, 20 * self.U, f"lc{k}")      # length in tenths of a unit
             dx, dy = self.x[b] - self.x[a], self.y[b] - self.y[a]
             for i, v in al.items():
@@ -412,8 +591,9 @@ class _MIP:
                 m.Add(ln >= max(1, math.ceil(need - 1e-9))).OnlyEnforceIf(v)
                 m.Add(lc >= int(round(10 * ds.norm[i] / ds.unit)) * ln).OnlyEnforceIf(v)
             m.AddHint(al[min(cand, key=cand.get)], 1)
-            self.obj_len.append(lc)
-            self.obj_pos.extend(c * al[i] for i, c in cand.items() if c)
+            ctx = d.get("context")
+            (self.ctx_len if ctx else self.obj_len).append(lc)
+            (self.ctx_pos if ctx else self.obj_pos).extend(c * al[i] for i, c in cand.items() if c)
 
     def leaving(self, n, e):
         """{slot index as seen leaving node n: literal} for edge e."""
@@ -450,7 +630,7 @@ class _MIP:
         m, ds = self.m, self.ds
         for n in self.W.nodes:
             nb = list(self.W.neighbors(n))
-            if len(nb) == 2:
+            if len(nb) == 2 and self.W.nodes[n].get("kind") != "block":
                 pairs = [tuple(nb)]
             else:
                 by_line = {}
@@ -472,7 +652,8 @@ class _MIP:
                             m.AddBoolOr([vi.Not(), vj.Not()])
                         else:
                             m.Add(t >= c).OnlyEnforceIf([vi, vj])
-                self.obj_bend.append(t)
+                ctx = self.W[n][p].get("context") and self.W[n][q].get("context")
+                (self.ctx_bend if ctx else self.obj_bend).append(t)
 
     def _presep(self, dist):
         """Separation constraints for geographically close, non-incident edge pairs."""
@@ -785,6 +966,8 @@ def _auto_rotation(G, opt):
     """Angle that turns the length-weighted mean flow vector onto the flow angle."""
     sx = sy = 0.0
     for u, v, d in G.edges(data=True):
+        if d.get("context"):
+            continue
         c = d.get("coords") or [(G.nodes[u]["x"], G.nodes[u]["y"]), (G.nodes[v]["x"], G.nodes[v]["y"])]
         sx += c[-1][0] - c[0][0]
         sy += c[-1][1] - c[0][1]
@@ -858,7 +1041,12 @@ def _solve(W, opt, ds, t0, t_end, hint=None, seps=()):
                     labels=mip.label_boxes(), side_changes=sum(_off_side(mip, n) for n in mip.lab),
                     objective=sv.ObjectiveValue(), bound=sv.BestObjectiveBound())
     snap = snapshot()
-    rounds, h, clean = 0, None, None
+    rounds, h, clean, best = 0, None, None, None
+
+    def score(sn, n):
+        # a round that fixes a few crossings but only finds a wild layout in the time left
+        # (10x the objective) must not replace a sane one: 2 % of the objective per conflict
+        return sn["objective"] * (1 + 0.02 * n)
     while True:
         rounds += 1
         if rounds > 1:
@@ -874,6 +1062,8 @@ def _solve(W, opt, ds, t0, t_end, hint=None, seps=()):
                   f"{len(viol)} conflicts, {len(lviol)} label conflicts, {time.time() - t0:.1f}s")
         if not (viol or lviol):
             clean = snap
+        elif best is None or score(snap, len(viol) + len(lviol)) < best[0]:
+            best = (score(snap, len(viol) + len(lviol)), snap)
         if rounds >= opt.max_rounds or time.time() > t_end:
             break
         if not (viol or lviol):
@@ -888,8 +1078,10 @@ def _solve(W, opt, ds, t0, t_end, hint=None, seps=()):
             sum(mip.add_label_sep(n, o) for n, o in lviol)
         if not added:
             break
-    if clean is not None and clean is not snap:     # a polish ran out of time with conflicts:
+    if clean is not None:                           # a polish ran out of time with conflicts:
         snap = clean                                # keep the last conflict-free drawing
+    elif best is not None:                          # else the best round (objective, conflicts)
+        snap = best[1]
     return mip, snap, rounds
 
 
@@ -914,6 +1106,9 @@ def layout(G: nx.MultiDiGraph, directed: bool = True, options: Options | None = 
     lbox = _label_sizes(G, opt)
     W, wpaths = _layout_graph(G, directed, opt.subdivide, opt.planarize, rot, split,
                               lbox if _model_labels(opt) else None)
+    blocks = _make_blocks(W, wpaths, ds, opt, rot)
+    if blocks:
+        opt.stats["block_nodes"] = len(blocks)
 
     t_end = t0 + opt.time_limit
     hint, seps = None, ()
@@ -948,7 +1143,12 @@ def layout(G: nx.MultiDiGraph, directed: bool = True, options: Options | None = 
 
     # polylines per original edge, chain nodes re-inserted evenly
     paths = {}
-    node_xy = {n: xy[n] for n in G.nodes}
+    node_xy = {n: xy[n] for n in G.nodes if n not in blocks}
+    bars = {}
+    for n, subs in blocks.items():                # a block node sits in the middle of its bar
+        a, b = xy[subs[0]], xy[subs[-1]]
+        node_xy[n] = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+        bars[n] = (a, b)
     for (u, v, k), wp in wpaths.items():
         pl = [xy[n] for n in wp]
         paths[(u, v, k)] = pl
@@ -976,7 +1176,7 @@ def layout(G: nx.MultiDiGraph, directed: bool = True, options: Options | None = 
         ht = max(p[1] for p in ex) - min(p[1] for p in ex)
         opt.stats.update(extent=(round(wd, 2), round(ht, 2)), aspect_h_w=round(ht / wd, 2) if wd else None)
     return node_xy, paths, dict(opt.stats, scale=mip.scale, origin=mip.origin,
-                                crossing_points=crossings, label_boxes=gboxes,
+                                crossing_points=crossings, label_boxes=gboxes, blocks=bars,
                                 label_conflicts=sorted(conflicts, key=str))
 
 

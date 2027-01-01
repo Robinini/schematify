@@ -11,7 +11,7 @@ import sys
 import networkx as nx
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from schematify import schematize  # noqa: E402
+from schematify import add_context, schematize  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "..", "data", "london", "london_underground.geojson")
@@ -48,24 +48,12 @@ def load(lines=None):
 
 
 def add_thames(G, tol=250.0, clip=1500.0):
-    """River Thames as a context line: no stations, a few kept shape points (Douglas-Peucker),
-    clipped to the network extent. Crossings with tube links become crossing nodes."""
-    from shapely.geometry import LineString, box
+    """River Thames as a context line: a few kept shape points, clipped to the network
+    extent. Crossings with tube links become crossing nodes."""
+    from shapely.geometry import LineString
     fc = json.load(open(THAMES, encoding="utf-8"))
     line = LineString([proj(c) for c in fc["features"][0]["geometry"]["coordinates"]])
-    xs = [d["x"] for _, d in G.nodes(data=True)]
-    ys = [d["y"] for _, d in G.nodes(data=True)]
-    line = line.intersection(box(min(xs) - clip, min(ys) - clip, max(xs) + clip, max(ys) + clip))
-    if line.geom_type != "LineString":
-        line = max(line.geoms, key=lambda g: g.length)
-    pts = list(line.simplify(tol).coords)
-    for i, p in enumerate(pts):
-        # every 3rd shape point is kept; those between collapse into chains with free bend points
-        G.add_node(f"~T{i}", x=p[0], y=p[1], label=None,
-                   kind="river" if i % 3 == 0 or i == len(pts) - 1 else "river_pt")
-    for i in range(len(pts) - 1):
-        G.add_edge(f"~T{i}", f"~T{i + 1}", line=frozenset({"Thames"}), coords=[pts[i], pts[i + 1]])
-    return len(pts)
+    return len(add_context(G, line, "Thames", simplify=tol, clip=clip))
 
 
 if __name__ == "__main__":
@@ -77,11 +65,9 @@ if __name__ == "__main__":
     ap.add_argument("--out", default=os.path.join(HERE, "..", "out"))
     a = ap.parse_args()
     G = load(a.lines.split(",") if a.lines else None)
-    keep = None
     if a.thames:
         print("Thames points:", add_thames(G))
-        keep = lambda n, d: d.get("kind") == "river"  # noqa: E731
-    S = schematize(G, directed=False, keep=keep, directions=a.directions, time_limit=a.time,
+    S = schematize(G, directed=False, directions=a.directions, time_limit=a.time,
                    colors=TFL, coords="normalized")
     print(S.info)
     tag = f"london_d{str(a.directions).replace(",", "_")}" + ("_thames" if a.thames else "") + ("_" + a.lines.replace(",", "_").replace(" ", "") if a.lines else "")

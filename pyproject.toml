@@ -13,6 +13,8 @@ dependencies = ["networkx>=3", "shapely>=2", "ortools>=9.10"]
 
 [project.optional-dependencies]
 geo = ["geopandas>=0.14", "pyproj"]
+png = ["matplotlib"]
+all = ["geopandas>=0.14", "pyproj", "matplotlib"]
 dev = ["pytest"]
 
 [tool.setuptools.packages.find]
