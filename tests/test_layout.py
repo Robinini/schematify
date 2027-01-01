@@ -257,3 +257,108 @@ def test_context_line():
     ctx = [r for r in S.edge_records() if r["context"]]
     assert ctx and all(r["lines"] == ["river"] for r in ctx)
     assert 'class="edge context line-river"' in S.to_svg()
+
+
+def test_metro_look_ticks_interchanges_radius():
+    """Stations between junctions get labels and ticks; a station on two lines gets the
+    interchange ring; radius turns bent edges into paths with arcs."""
+    import xml.etree.ElementTree as ET
+    G = nx.MultiDiGraph()
+    pts = {"A": (0, 0), "s1": (1000, 0), "s2": (2000, 300), "X": (3000, 1000),
+           "B": (3000, 2000), "C": (4000, 1000), "D": (2000, 1000)}
+    for n, (x, y) in pts.items():
+        G.add_node(n, x=x, y=y, label=n)
+    for u, v, ln in [("A", "s1", "red"), ("s1", "s2", "red"), ("s2", "X", "red"),
+                     ("X", "B", "red"), ("D", "X", "blue"), ("X", "C", "blue")]:
+        G.add_edge(u, v, line=ln, coords=[pts[u], pts[v]])
+    S = schematize(G, directed=False, directions=8, time_limit=10, labels="place",
+                   via_labels=True, via_len=2)
+    assert {"s1", "s2"} <= set(S.label_boxes)            # collapsed stations are labelled
+    root = ET.fromstring(S.to_svg(show_via="tick", interchange=True, radius=8))
+    ns = {"s": "http://www.w3.org/2000/svg"}
+    nodes = root.find("s:g[@id='nodes']", ns)
+    ticks = {t.get("id") for t in nodes.findall("s:line", ns)}
+    assert {"n-s1", "n-s2"} <= ticks
+    uses = {u.get("id"): u.get("href") for u in nodes.findall("s:use", ns)}
+    assert uses["n-X"] == "#sym-interchange" and uses["n-A"] == "#sym-station"
+    d = " ".join(p.get("d") for p in root.findall("s:g[@id='edges']/s:path", ns))
+    assert "A" in d.replace("M", "")                     # at least one arc
+
+
+def test_deterministic_repeats():
+    G = small_net()
+    a = schematize(G, directed=True, directions=8, time_limit=5, deterministic=True, seed=3)
+    b = schematize(G, directed=True, directions=8, time_limit=5, deterministic=True, seed=3)
+    assert a.node_xy == b.node_xy and a.info["work"] > 0
+
+
+def test_improve_continues_and_never_gets_worse():
+    G = small_net()
+    S = schematize(G, directed=True, directions=8, time_limit=3)
+    T = S.improve(3)
+    rank = lambda s: (s.info["conflicts_left"], s.info.get("label_conflicts_left", 0),  # noqa: E731
+                      s.info["objective"])
+    assert rank(T) <= rank(S)
+
+
+def test_parallel_lines_keep_their_side():
+    """Edges stored in opposite directions along a shared stretch still offset each line
+    to the same side."""
+    from schematify.schema import Schema
+    recs = [{"from": "a", "to": "b", "lines": ["x", "y"]},
+            {"from": "c", "to": "b", "lines": ["x", "y"]},      # stored backwards
+            {"from": "c", "to": "d", "lines": ["x", "y"]}]
+    side = Schema._sides(recs)
+    assert side[0] == 1 and side[1] == -1 and side[2] == 1
+
+
+def test_contract_keeps_station_order_when_flipping():
+    """Undirected chain stored in mixed directions: collapsed stations stay in order
+    along the merged edge's geometry."""
+    from schematify import contract
+    G = nx.MultiDiGraph()
+    xs = {"A": 0, "s1": 1, "s2": 2, "s3": 3, "B": 4}
+    for n, x in xs.items():
+        G.add_node(n, x=x, y=0)
+    for u, v in [("A", "s1"), ("s2", "s1"), ("s2", "s3"), ("B", "s3")]:   # mixed directions
+        G.add_edge(u, v, line="l", coords=[(xs[u], 0), (xs[v], 0)])
+    R = contract(G, keep=lambda n, d: n in ("A", "B"), directed=False)
+    (u, v, d), = R.edges(data=True)
+    along = [xs[n] for n in d["via"]]
+    xs_coords = [c[0] for c in d["coords"]]
+    assert along == sorted(along, reverse=xs_coords[0] > xs_coords[-1])
+    assert (xs_coords[0], xs_coords[-1]) == (xs[u], xs[v])
+
+
+@pytest.mark.parametrize("make, planar", [(lambda: nx.grid_2d_graph(3, 4), True),
+                                          (nx.petersen_graph, False)])
+def test_graph_without_coordinates(make, planar):
+    """Pure networkx graphs (no x/y, no coords) get a start drawing and are laid out;
+    the caller's graph is left alone."""
+    H = make()
+    G = nx.MultiDiGraph()
+    for u, v in H.edges:
+        G.add_edge(str(u), str(v), line="l")
+    for n in G.nodes:
+        G.nodes[n]["label"] = n
+    S = schematize(G, directed=False, directions=8, time_limit=10, keep=lambda n, d: True)
+    assert all("x" not in d for _, d in G.nodes(data=True))
+    assert S.info["start_layout"] in ("planar", "spring")
+    assert S.info["conflicts_left"] == 0
+    if planar:
+        from schematify.reduce import _crosses
+        U = nx.Graph((u, v) for u, v in S.G.edges())
+        assert not _crosses(U, {n: S.node_xy[n] for n in U})
+
+
+def test_touching_lines_do_not_cross():
+    """A station a hair off another line's track (Regent's Park on the Circle, London data)
+    must not make the two lines cross in the schematic; a real crossing still counts."""
+    from shapely.geometry import LineString
+    from schematify.mip import _really_cross
+    circle = LineString([(0, 0), (1000, 100)])
+    touch = LineString([(0, 0), (700, 70.4), (800, -900)])     # runs along, then turns away
+    cross = LineString([(300, 300), (700, -300)])
+    assert not _really_cross(touch, circle)
+    assert _really_cross(cross, circle)
+    assert _really_cross(LineString([(990, 300), (1000, 0)]), circle)   # near circle's end

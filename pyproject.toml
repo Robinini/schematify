@@ -4,12 +4,34 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "schematify"
-version = "0.0.1"
-description = "Octilinear (metro-map style) schematics of geographic networks: rivers, sewers, water supply, transit."
+version = "1.0.0"
+description = "Octilinear metro maps / tube maps / schematic network diagrams from networkx graphs, after Nöllenburg & Wolff's MIP, solved with OR-Tools CP-SAT: transit, rivers, sewers, water supply."
+authors = [{ name = "Robinini" }]
+keywords = [
+    "metro map", "tube map", "subway map", "transit map", "transit diagram", "schematic map",
+    "schematic", "schema", "schematization", "schematisation", "network schematic",
+    "octilinear", "octilinear layout", "graph drawing", "graph layout", "map layout",
+    "metro map layout", "Nöllenburg", "Wolff", "Nollenburg", "mixed-integer programming", "MIP",
+    "CP-SAT", "OR-Tools", "networkx", "GIS", "cartography", "Harry Beck", "label placement",
+    "river network", "sewer network", "water supply",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Topic :: Multimedia :: Graphics",
+]
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
 dependencies = ["networkx>=3", "shapely>=2", "ortools>=9.10"]
+
+[project.urls]
+Homepage = "https://github.com/Robinini/schematify"
 
 [project.optional-dependencies]
 geo = ["geopandas>=0.14", "pyproj"]

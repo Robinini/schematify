@@ -2,7 +2,8 @@
 
     python examples/readme_figures.py [--time 120]
 
-Writes docs/river.png, docs/london.png and docs/london_blocks.png.
+Writes two SVGs per figure into docs/: ``<name>_geo.svg`` (the geographic input, matplotlib)
+and ``<name>.svg`` (schematify's own SVG output, lines side by side).
 """
 import argparse
 import os
@@ -16,6 +17,20 @@ sys.path.insert(0, HERE)
 from schematify import schematize  # noqa: E402
 
 DOCS = os.path.join(HERE, "..", "docs")
+# metro look: ticks for stations between junctions, interchange rings, rounded bends
+METRO = dict(width=1600, show_via="tick", interchange=True, radius=10)
+STATS = ("status", "conflicts_left", "label_conflicts_left", "block_nodes", "objective",
+         "bound", "seconds")
+
+
+def solve(G, improve, **kw):
+    """schematize, then ``improve`` continuations of the same length (long runs)."""
+    S = schematize(G, **kw)
+    print("  run", {k: S.info.get(k) for k in STATS if k in S.info}, flush=True)
+    for _ in range(improve):
+        S = S.improve()
+        print("  improve", {k: S.info.get(k) for k in STATS if k in S.info}, flush=True)
+    return S
 
 
 def river():
@@ -40,41 +55,60 @@ def river():
     S = schematize(G, directed=True, directions="comb", flow="down", time_limit=20,
                    coords="normalized", keep=lambda n, d: bool(d.get("label")),
                    colors={"River": "#1f5fa8"})
-    side_by_side(G, S, os.path.join(DOCS, "river.png"),
-                 ("Geographic input", 'directions="comb", flow="down"'), figsize=(10, 5.2))
+    figure(G, S, "river", ("Geographic input", 'Schematic: directions="comb", flow="down"'),
+           figsize=(5, 5.2), svg={"width": 480})
 
 
-def london(seconds):
+def london(seconds, improve=0):
+    """Flagship: 8 directions, names at interchanges and line ends, ticks for the rest."""
     from london import TFL, load
     G = load()
-    S = schematize(G, directed=False, directions=8, time_limit=seconds, colors=TFL,
-                   coords="normalized")
-    print({k: S.info[k] for k in ("status", "conflicts_left", "seconds")})
-    side_by_side(G, S, os.path.join(DOCS, "london.png"),
-                 ("London Underground (OpenStreetMap)", "directions=8"), colors=TFL,
-                 figsize=(16, 7.5), labels=False)
+    S = solve(G, improve, directed=False, directions=8, time_limit=seconds, colors=TFL,
+              coords="normalized", labels="place", label_gap=0.3, seed=1)
+    figure(G, S, "london", ("London Underground, geographic (OpenStreetMap, edited)",
+                            "Schematic: directions=8"), labels=False, svg=METRO)
 
 
-def london_blocks(seconds):
-    """4 directions: big interchanges become station blocks; the Thames as context line."""
+def london_all(seconds, improve=0):
+    """Every station named; the ones between junctions in smaller type."""
+    from london import TFL, load
+    G = load()
+    S = solve(G, improve, directed=False, directions=8, time_limit=seconds, colors=TFL,
+              coords="normalized", labels="place", label_gap=0.3, via_labels=True,
+              via_len=1.5, via_label_height=0.22, seed=1)
+    figure(G, S, "london_all", (None, "Schematic: directions=8, every station named"),
+           svg=dict(METRO, width=2400))
+
+
+def london_blocks(seconds, improve=0):
+    """4 directions: big interchanges become station blocks; the Thames as context line.
+    No names and one line per edge, to show a plainer style."""
     from london import TFL, add_thames, load
     G = load()
     add_thames(G)
-    S = schematize(G, directed=False, directions=4, time_limit=seconds, colors=TFL,
-                   coords="normalized")
-    print({k: S.info.get(k) for k in ("status", "conflicts_left", "seconds", "block_nodes")})
-    side_by_side(G, S, os.path.join(DOCS, "london_blocks.png"),
-                 ("London Underground and the Thames",
-                  "directions=4: interchanges as blocks, Thames as context"),
-                 figsize=(16, 7.5), labels=False)
+    S = solve(G, improve, directed=False, directions=4, time_limit=seconds, colors=TFL,
+              coords="normalized", seed=1)
+    figure(G, S, "london_blocks", ("London Underground and the Thames, geographic",
+                                   "Schematic: directions=4, blocks, Thames as context"),
+           labels=False, svg=dict(width=1600, labels=False, parallel=False, radius=10))
 
 
-def side_by_side(G, S, path, titles, colors=None, figsize=(12, 6), labels=True):
+def figure(G, S, name, titles, figsize=(8, 6), labels=True, svg=None):
+    # labels: names in the geographic panel; svg: keyword arguments for S.save (to_svg)
+    """``docs/<name>_geo.svg``: the input as drawn from its coordinates (skipped when
+    ``titles[0]`` is None); ``docs/<name>.svg``: the schematic exactly as ``S.save`` writes it."""
+    out = os.path.join(DOCS, name + ".svg")
+    os.makedirs(DOCS, exist_ok=True)
+    S.save(out, **{"title": titles[1], "parallel": True, **(svg or {})})
+    print("->", out)
+    if titles[0] is None:
+        return
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    matplotlib.rcParams["svg.fonttype"] = "none"      # keep text as text
     col = S.color                          # the schematic's colours (given, else from the name)
-    fig, (a, b) = plt.subplots(1, 2, figsize=figsize)
+    fig, a = plt.subplots(figsize=figsize)
     for u, v, d in G.edges(data=True):
         lines = sorted(d["line"]) if isinstance(d["line"], (set, frozenset)) else [d["line"]]
         xs, ys = zip(*d["coords"])
@@ -87,42 +121,28 @@ def side_by_side(G, S, path, titles, colors=None, figsize=(12, 6), labels=True):
             if labels:
                 a.annotate(d["label"], (d["x"], d["y"]), xytext=(4, 2), textcoords="offset points",
                            fontsize=7)
-    for r in S.edge_records():
-        xs, ys = zip(*r["coords"])
-        ctx = r["context"]
-        b.plot(xs, ys, color=col(S.main_line(r["lines"])), lw=1.3 if ctx else 2.2,
-               alpha=0.6 if ctx else 1, solid_capstyle="round", zorder=1 if ctx else 2)
-    for (x0, y0), (x1, y1) in S.blocks.values():                 # station blocks
-        b.plot([x0, x1], [y0, y1], color="k", lw=5.5, solid_capstyle="round", zorder=5)
-        b.plot([x0, x1], [y0, y1], color="white", lw=3.7, solid_capstyle="round", zorder=6)
-    src = {str(n): d for n, d in S.source.nodes(data=True)}
-    for r in S.node_records():
-        if r["symbol"] == "via" and src.get(r["id"], {}).get("label"):
-            b.plot(r["x"], r["y"], "o", ms=1.8, mfc="white", mec="k", mew=0.5)   # station in a chain
-        if r["symbol"] == "station" and not r["block"]:
-            b.plot(r["x"], r["y"], "o", ms=3 if not labels else 5, mfc="white", mec="k", mew=0.7)
-            if labels:
-                b.annotate(r["label"], (r["x"], r["y"]), xytext=(5, 2), textcoords="offset points",
-                           fontsize=7)
-    for ax, t in zip((a, b), titles):
-        ax.set_title(t, fontsize=10)
-        ax.set_aspect("equal")
-        ax.set_axis_off()
+    a.set_title(titles[0], fontsize=10)
+    a.set_aspect("equal")
+    a.set_axis_off()
     fig.tight_layout()
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    fig.savefig(path, dpi=110)
+    os.makedirs(DOCS, exist_ok=True)
+    geo = os.path.join(DOCS, name + "_geo.svg")
+    fig.savefig(geo)
     plt.close(fig)
-    print("->", path)
+    print("->", geo)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--time", type=float, default=120, help="seconds for the London layout")
-    ap.add_argument("--only", choices=["river", "london", "blocks"])
+    ap.add_argument("--time", type=float, default=120, help="seconds per London solve")
+    ap.add_argument("--improve", type=int, default=0, help="continuations of --time each")
+    ap.add_argument("--only", choices=["river", "london", "all", "blocks"])
     a = ap.parse_args()
-    if a.only != "london":
+    if a.only in (None, "river"):
         river()
     if a.only in (None, "london"):
-        london(a.time)
+        london(a.time, a.improve)
+    if a.only in (None, "all"):
+        london_all(a.time, a.improve)
     if a.only in (None, "blocks"):
-        london_blocks(a.time)
+        london_blocks(a.time, a.improve)

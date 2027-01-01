@@ -53,7 +53,11 @@ def _pass_through(G: nx.MultiDiGraph, n, directed: bool):
 
 def _flip(e):
     u, v, k, d = e
+    # everything ordered along the edge turns round with it
     d = dict(d, coords=list(reversed(d.get("coords", []))))
+    for key in ("via", "members"):
+        if key in d:
+            d[key] = list(reversed(d[key]))
     return v, u, k, d
 
 
@@ -239,3 +243,79 @@ def add_context(G: nx.MultiDiGraph, geometry, line: str, snap: float = 0.0,
                        length=((pa[0] - pb[0]) ** 2 + (pa[1] - pb[1]) ** 2) ** 0.5)
         out += nodes
     return out
+
+
+def add_start_layout(G: nx.MultiDiGraph, seed: int = 0, scale: float = 1000.0) -> str:
+    """Give nodes without ``x``/``y`` invented positions, for networks without geometry.
+
+    Schematify lays out from positions (edge order around nodes, start directions), so a
+    pure graph first gets a drawing from networkx: a planar graph starts from
+    ``planar_layout`` (no crossings) and is relaxed with a spring layout, which is kept
+    only if it stays free of crossings; a non-planar graph gets the spring layout. Each
+    connected component is laid out on its own and placed in a row. Nodes that already
+    have ``x``/``y`` keep them (if all have, nothing changes). Deterministic for a given
+    ``seed``. Edge ``coords`` of touched nodes are dropped (straight edges). Works in
+    place; returns the method used: ``'given'``, ``'planar'``, ``'spring'`` or
+    ``'planar+spring'``.
+    """
+    missing = [n for n, d in G.nodes(data=True) if "x" not in d or "y" not in d]
+    if not missing:
+        return "given"
+    U = nx.Graph()
+    U.add_nodes_from(G.nodes)
+    U.add_edges_from((u, v) for u, v in G.edges() if u != v)
+    pos, used, x0 = {}, set(), 0.0
+    for comp in sorted(nx.connected_components(U), key=lambda c: (-len(c), str(min(c, key=str)))):
+        H = U.subgraph(comp)
+        p, how = _component_layout(H, seed)
+        xs, ys = [q[0] for q in p.values()], [q[1] for q in p.values()]
+        w = max(xs) - min(xs) or 1.0
+        h = max(ys) - min(ys) or 1.0
+        k = 1.0 / max(w, h)
+        for n, (x, y) in p.items():
+            pos[n] = (x0 + (x - min(xs)) * k, (y - min(ys)) * k)
+        x0 += w * k + 0.3
+        used.add(how)
+    # unit: median edge about `scale`
+    ls = sorted(math.dist(pos[u], pos[v]) for u, v in U.edges) or [1.0]
+    f = scale / (ls[len(ls) // 2] or 1.0)
+    touched = set(missing)
+    for n in missing:
+        G.nodes[n]["x"], G.nodes[n]["y"] = pos[n][0] * f, pos[n][1] * f
+    for u, v, d in G.edges(data=True):
+        if u in touched or v in touched:
+            d.pop("coords", None)
+    return "+".join(sorted(used, key=["planar", "spring"].index)) if len(used) > 1 else used.pop()
+
+
+def _component_layout(H, seed):
+    """Positions for one connected component and how they were made."""
+    if H.number_of_nodes() <= 2:
+        return {n: (float(i), 0.0) for i, n in enumerate(sorted(H.nodes, key=str))}, "planar"
+    planar, _ = nx.check_planarity(H)
+    start = nx.planar_layout(H) if planar else None
+    try:
+        sp = nx.spring_layout(H, pos=start, seed=seed, iterations=200)
+    except ImportError:                    # very large graphs need scipy for the spring layout
+        sp = None
+    if planar:
+        if sp is not None and not _crosses(H, sp):
+            return sp, "spring"
+        return start, "planar"
+    if sp is None:
+        sp = nx.circular_layout(H)
+    return sp, "spring"
+
+
+def _crosses(H, pos):
+    """Do two non-adjacent edges of H cross in this drawing?"""
+    from shapely.geometry import LineString
+    from shapely.strtree import STRtree
+    edges = list(H.edges)
+    geoms = [LineString([pos[u], pos[v]]) for u, v in edges]
+    tree = STRtree(geoms)
+    for i, g in enumerate(geoms):
+        for j in tree.query(g, predicate="intersects"):
+            if j > i and not set(edges[i]) & set(edges[j]):
+                return True
+    return False

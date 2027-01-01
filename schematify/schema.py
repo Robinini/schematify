@@ -7,9 +7,10 @@ import math
 import os
 
 import networkx as nx
+from shapely.geometry import LineString, box as _sbox
 
 from .mip import Options, layout
-from .reduce import contract
+from .reduce import add_start_layout, contract
 
 # default line colours: distinct, mid-saturated, readable on white
 PALETTE = ["#1f77b4", "#d62728", "#2ca02c", "#9467bd", "#ff7f0e", "#8c564b", "#e377c2",
@@ -106,7 +107,8 @@ class Schema:
             else:
                 d, owner, kind = self.G.nodes[n], str(n), "node"
             yield {"owner": owner, "of": kind, "text": d.get("label"), "position": b[4],
-                   "ha": _HA[b[4]], "conflict": n in bad, "block": bool(d.get("label_size")), "box": b[:4]}
+                   "ha": _HA[b[4]], "conflict": n in bad, "block": bool(d.get("label_size")),
+                   "via": kind == "node" and n not in self.main, "box": b[:4]}
 
     def edge_records(self):
         for (u, v, k), pl in self.paths.items():
@@ -127,7 +129,63 @@ class Schema:
         return self._ids.get(sid, sid)
 
     def _drawn(self, r, parallel):
-        return r["lines"] if parallel else [self.main_line(r["lines"])]
+        """Lines drawn on an edge: all of them side by side, in one order for the whole map
+        (first in ``colors``, then by name), or only the main line."""
+        if not parallel:
+            return [self.main_line(r["lines"])]
+        order = list(self.colors)
+        return sorted(r["lines"], key=lambda ln: (order.index(ln) if ln in order else len(order), ln))
+
+    @staticmethod
+    def _sides(edges):
+        """+1/-1 per edge record: the direction its lines are offset in, so that a line
+        keeps its side from edge to edge. Edges are oriented along the lines they share,
+        spreading from edge to edge (most shared lines first) instead of following the
+        direction the edges happen to be stored in."""
+        import heapq
+        at = {}
+        for i, r in enumerate(edges):
+            for n in (r["from"], r["to"]):
+                at.setdefault(n, []).append(i)
+        orient = {}
+        for s0 in range(len(edges)):
+            if s0 in orient:
+                continue
+            orient[s0] = 1
+            heap = [(0, s0)]
+            while heap:
+                _, i = heapq.heappop(heap)
+                r = edges[i]
+                head, tail = (r["to"], r["from"]) if orient[i] == 1 else (r["from"], r["to"])
+                for n, leave in ((head, True), (tail, False)):
+                    for k in at[n]:
+                        shared = len(set(edges[k]["lines"]) & set(r["lines"]))
+                        if k in orient or not shared:
+                            continue
+                        # continue through n: leaving n after arriving (head), or the reverse
+                        orient[k] = 1 if (edges[k]["from"] == n) == leave else -1
+                        heapq.heappush(heap, (-shared, k))
+        return orient
+
+    def improve(self, time_limit=None, **changes):
+        """Continue the solve from this drawing for ``time_limit`` more seconds (default:
+        the original limit) and return the better of the two schemas: fewer conflicts
+        (lines, then labels), then the lower objective. Chain it for long runs, e.g.
+        ``S = S.improve(600).improve(600)``; with ``deterministic=True`` the result is
+        repeatable too. ``changes`` override options that keep the network the same (e.g.
+        ``workers``, ``seed``, ``max_rounds``); options that change the model (directions,
+        weights) still run, but the earlier drawing is then only a rough start."""
+        args = dict(self._args, **changes)
+        if time_limit is not None:
+            args["time_limit"] = time_limit
+        new = schematize(start=self, **args)
+        new.info["improved_from"] = self.info.get("objective")
+
+        def rank(S):
+            i = S.info
+            return (i.get("conflicts_left", 0), i.get("label_conflicts_left", 0),
+                    i.get("objective", math.inf))
+        return new if rank(new) <= rank(self) else self
 
     def color(self, line):
         """Colour of a line: from ``colors``, else :func:`line_color` (hash of the name; lines
@@ -243,7 +301,7 @@ class Schema:
 
     # rendering ------------------------------------------------------------------
     def to_svg(self, width=1000, labels=True, line_width=4.0, title=None, show_via=False, boxes=False,
-               parallel=False, symbols=None, css=""):
+               parallel=False, symbols=None, css="", radius=0.0, interchange=False):
         """The schema as an SVG string, built to be restyled by hand or by CSS.
 
         Structure: ``<defs>`` holds a ``<style>`` block and one symbol per node kind
@@ -260,12 +318,19 @@ class Schema:
         labels : draw labels (in the label boxes of the layout, else next to the station).
         line_width : px.
         title : optional heading.
-        show_via : also mark collapsed pass-through nodes (symbol ``via``).
+        show_via : also mark collapsed pass-through nodes (symbol ``via``): ``True``/``"dot"``
+            a small ring, ``"tick"`` a short stroke in the line's colour on the label side
+            (as on metro maps; use with ``via_labels=True`` in the layout).
         boxes : outline label boxes: ``True`` all, ``"blocks"`` only fixed-size data blocks.
         parallel : draw the lines sharing an edge side by side instead of once in the main line.
         symbols : {kind or node ``symbol`` attr: SVG markup around 0,0} to replace the default
             ring, e.g. ``{"storage_tank": '<rect x="-5" y="-5" width="10" height="10" class="symbol"/>'}``.
         css : extra CSS rules appended to the style block.
+        interchange : draw stations served by several lines with the larger ``interchange``
+            symbol (ring sized to cover lines drawn side by side).
+        radius : px; round the bends of the lines with this radius (0 = sharp corners).
+            The radius shrinks where segments are too short for it; lines drawn side by
+            side get concentric arcs. Edges are then ``<path>`` instead of ``<polyline>``.
         """
         symbols = dict(symbols or {})
         boxed = set(self.label_boxes)
@@ -295,17 +360,54 @@ class Schema:
             else:
                 key = r["kind"] if r["kind"] is not None else "station"
             nodes.append((r, str(key)))
-        keys = sorted({k for _, k in nodes})
+        served = {}                                   # node id -> (lines, most lines side by side)
+        for r in self.edge_records():
+            if r["context"]:
+                continue
+            for n in (r["from"], r["to"]):
+                ls, k = served.get(n, (set(), 1))
+                served[n] = (ls | set(r["lines"]), max(k, len(self._drawn(r, parallel))))
+        if interchange:
+            nodes = [(r, "interchange" if k == "station" and r["kind"] is None and not r["block"]
+                      and len(served.get(r["id"], ((),))[0]) > 1 else k) for r, k in nodes]
+        edges = sorted(self.edge_records(), key=lambda r: not r["context"])   # context below
+        side = self._sides(edges) if parallel else {}
+        side_of = {id(r["coords"]): side.get(i, 1) for i, r in enumerate(edges)}
+        ticks = {}                          # via id -> (point, unit tangent, lines, side)
+        if show_via == "tick" and "via" not in symbols:
+            from shapely.geometry import Point
+            for (u, v, kk), pl in self.paths.items():
+                via = self.G.edges[u, v, kk].get("via", [])
+                if not via or len(pl) < 2 or self.G.edges[u, v, kk].get("context"):
+                    continue                          # no ticks on context lines (rivers ...)
+                sharp = [T(p) for p in pl]
+                ls0 = LineString(sharp)
+                # on the drawn (rounded) centre line, next to where the layout put the station
+                ls = LineString(_round_points(sharp, radius)) if radius > 0 else ls0
+                r = {"lines": self._lines(self.G.edges[u, v, kk])}
+                for j, n in enumerate(via, 1):
+                    if not (self.G.nodes[n].get("label") if n in self.G else None):
+                        continue                      # only named points (stations) get a tick
+                    f = ls.project(ls0.interpolate(j / (len(via) + 1) * ls0.length))
+                    a, b = ls.interpolate(max(f - 0.5, 0)), ls.interpolate(min(f + 0.5, ls.length))
+                    L = math.hypot(b.x - a.x, b.y - a.y) or 1.0
+                    q = ls.interpolate(f)
+                    ticks[str(n)] = ((q.x, q.y), ((b.x - a.x) / L, (b.y - a.y) / L),
+                                     self._drawn(r, parallel), side_of.get(id(pl), 1))
+        if show_via == "tick" and "via" not in symbols:   # unnamed / context points: nothing
+            nodes = [(r, k) for r, k in nodes if k != "via" or r["id"] in ticks]
+        keys = sorted({k for _, k in nodes if not (k == "via" and ticks)})
         ring = f'<circle r="{1.1 * lw:.1f}" class="symbol"/>'
         dot = f'<circle r="{0.6 * lw:.1f}" class="symbol via"/>'
+        big = f'<circle r="{1.6 * lw:.1f}" class="symbol interchange"/>'
 
-        edges = sorted(self.edge_records(), key=lambda r: not r["context"])   # context below
         lines = sorted({ln for r in edges for ln in self._drawn(r, parallel)})
         lrecs = list(self.label_records()) if labels else []
         lfs = _font_sizes(lrecs, lambda r: (T(r["box"][2:4])[0] - T(r["box"][:2])[0],
                                             T(r["box"][:2])[1] - T(r["box"][2:4])[1]))
-        fs_text = next((f for r, f in zip(lrecs, lfs) if not r["block"]), 9)
+        fs_text = next((f for r, f in zip(lrecs, lfs) if not r["block"] and not r["via"]), 9)
         fs_block = next((f for r, f in zip(lrecs, lfs) if r["block"]), 9)
+        fs_via = next((f for r, f in zip(lrecs, lfs) if r["via"] and not r["block"]), fs_text)
 
         style = [f"svg {{ font-family: Helvetica, Arial, sans-serif; }}",
                  ".background { fill: white; }",
@@ -316,17 +418,20 @@ class Schema:
                  *(f".line-{_css(ln)} {{ stroke: {self.color(ln)}; }}" for ln in lines),
                  ".symbol { fill: white; stroke: black; stroke-width: 1.2; }",
                  ".symbol.via { stroke-width: 0.8; }",
+                 f".symbol.interchange {{ stroke-width: {0.5 * lw:.1f}; vector-effect: non-scaling-stroke; }}",
+                 f".tick {{ fill: none; stroke-width: {0.8 * lw:.1f}; stroke-linecap: butt; }}",
                  f".block-outline {{ stroke: black; stroke-width: {2.6 * lw:.1f}; stroke-linecap: round; }}",
                  f".block-fill {{ stroke: white; stroke-width: {2.6 * lw - 2.4:.1f}; stroke-linecap: round; }}",
                  f".label {{ font-size: {fs_text:.1f}px; }}",
                  f".label-block {{ font-size: {fs_block:.1f}px; }}",
+                 f".label-via {{ font-size: {fs_via:.1f}px; }}",
                  ".label-box { fill: none; stroke: #999; stroke-width: 0.6; }",
                  ".label.conflict text { fill: #b00; }"]
         out = [f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
                f'width="{width:.0f}" height="{height:.0f}" viewBox="0 0 {width:.0f} {height:.0f}">',
                "<defs>", "<style>", *style, *([css] if css else []), "</style>"]
         for k in keys:
-            body = symbols.get(k, dot if k == "via" else ring)
+            body = symbols.get(k, dot if k == "via" else big if k == "interchange" else ring)
             out.append(f'<g id="sym-{_css(k)}" class="symbol-def">{body}</g>')
         out += ["</defs>", '<rect class="background" width="100%" height="100%"/>']
         if title:
@@ -334,22 +439,27 @@ class Schema:
 
         seen = {}
         out.append('<g id="edges">')
-        for r in edges:
+        for i, r in enumerate(edges):
             pts = [T(p) for p in r["coords"]]
             drawn = self._drawn(r, parallel)
             k = len(drawn)
             base = _uid(f"e-{r['from']}-{r['to']}", seen)
             for j, ln in enumerate(drawn):
-                opts = _offset(pts, (j - (k - 1) / 2) * lw) if k > 1 else pts
-                d = " ".join(f"{x:.1f},{y:.1f}" for x, y in opts)
+                opts = _offset(pts, side.get(i, 1) * (j - (k - 1) / 2) * lw) if k > 1 else pts
                 eid = base if k == 1 else f"{base}-{_css(ln)}"
                 ctx = " context" if r["context"] else ""
-                out.append(f'<polyline id="{esc(eid)}" class="edge{ctx} line-{_css(ln)}" '
-                           f'data-from="{esc(r["from"])}" data-to="{esc(r["to"])}" '
-                           f'data-lines="{esc(",".join(r["lines"]))}" points="{d}"/>')
+                head = (f'id="{esc(eid)}" class="edge{ctx} line-{_css(ln)}" '
+                        f'data-from="{esc(r["from"])}" data-to="{esc(r["to"])}" '
+                        f'data-lines="{esc(",".join(r["lines"]))}"')
+                if radius > 0 and len(opts) > 2:
+                    out.append(f'<path {head} d="{_rounded(pts, opts, radius)}"/>')
+                else:
+                    d = " ".join(f"{x:.1f},{y:.1f}" for x, y in opts)
+                    out.append(f'<polyline {head} points="{d}"/>')
         out.append("</g>")
 
         out.append('<g id="nodes">')
+        tips = {}                                     # via id -> (tick shape, outward normal)
         free = []                                     # labels without a reserved box
         for r, key in nodes:
             x, y = T((r["x"], r["y"]))
@@ -358,11 +468,33 @@ class Schema:
             attrs += f' data-label="{esc(r["label"])}"' if r["label"] else ""
             nid = esc(_uid("n-" + r["id"], seen))
             bar = self.blocks.get(self._node_of(r["id"])) if r["block"] else None
-            if bar:                                   # station block: a bar over its attachment points
+            if key == "via" and r["id"] in ticks:     # tick on the label side of the line
+                (px, py), (tx, ty), drawn, sd = ticks[r["id"]]
+                nx_, ny_, sgn = -ty, tx, 1
+                b = self.label_boxes.get(self._node_of(r["id"]))
+                if b:
+                    (cx, cy) = T(((b[0] + b[2]) / 2, (b[1] + b[3]) / 2))
+                    if (cx - px) * nx_ + (cy - py) * ny_ < 0:
+                        nx_, ny_, sgn = -nx_, -ny_, -1
+                off = len(drawn) * lw / 2
+                # lines side by side: the tick continues the outermost one on its side
+                k = len(drawn)
+                ln = max(enumerate(drawn), key=lambda t: sgn * sd * (t[0] - (k - 1) / 2))[1]
+                x1, y1 = px + nx_ * (off - lw / 2), py + ny_ * (off - lw / 2)
+                x2, y2 = px + nx_ * (off + 0.9 * lw), py + ny_ * (off + 0.9 * lw)
+                tips[r["id"]] = (LineString([(x1, y1), (x2, y2)]).buffer(0.8 * lw / 2), nx_, ny_)
+                out.append(f'<line id="{nid}" class="node via tick line-{_css(ln)}"{attrs} '
+                           f'x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}"/>')
+            elif bar:                                 # station block: a bar over its attachment points
                 (ax, ay), (bx, by) = T(bar[0]), T(bar[1])
                 seg = f'x1="{ax:.1f}" y1="{ay:.1f}" x2="{bx:.1f}" y2="{by:.1f}"'
                 out.append(f'<g id="{nid}" class="node block kind-{_css(key)}"{attrs}>'
                            f'<line class="block-outline" {seg}/><line class="block-fill" {seg}/></g>')
+            elif key == "interchange":                # ring grows with the lines side by side
+                f = max(1.0, (served.get(r["id"], ((), 1))[1] / 2 + 0.6) / 1.6)
+                out.append(f'<use id="{nid}" href="{ref}" xlink:href="{ref}" '
+                           f'transform="translate({x:.1f} {y:.1f}) scale({f:.2f})" '
+                           f'class="node kind-{_css(key)}"{attrs}/>')
             else:
                 out.append(f'<use id="{nid}" href="{ref}" xlink:href="{ref}" '
                            f'x="{x:.1f}" y="{y:.1f}" class="node kind-{_css(key)}"{attrs}/>')
@@ -377,7 +509,14 @@ class Schema:
                        f'x="{x + rad + 2:.1f}" y="{y - rad - 1:.1f}">{esc(r["label"])}</text>')
         for r in lrecs:
             (bx0, by1), (bx1, by0) = T(r["box"][:2]), T(r["box"][2:])
+            if r["owner"] in tips:                    # clear of the tick (px vs grid units)
+                shape, nx_, ny_ = tips[r["owner"]]
+                for _ in range(int(4 * lw)):
+                    if shape.distance(_sbox(bx0, by0, bx1, by1)) >= 1.5:
+                        break
+                    bx0, bx1, by0, by1 = bx0 + nx_, bx1 + nx_, by0 + ny_, by1 + ny_
             cls = "label label-" + r["of"] + (" label-block" if r["block"] else "") + \
+                (" label-via" if r["via"] and not r["block"] else "") + \
                 (" conflict" if r["conflict"] else "")
             out.append(f'<g id="{esc(_uid("l-" + r["owner"], seen))}" class="{cls}" '
                        f'data-owner="{esc(r["owner"])}">')
@@ -485,8 +624,9 @@ def _font_sizes(recs, size):
         w, h = size(r)
         rows = str(r["text"]).split("\n")
         f = min(0.8 * h / max(len(rows), 4 if r["block"] else 1), 0.95 * w / (0.56 * max(map(len, rows))))
-        fit[r["block"]] = min(fit.get(r["block"], f), f)
-    return [fit[r["block"]] for r in recs]
+        k = "block" if r["block"] else "via" if r.get("via") else "text"
+        fit[k] = min(fit.get(k, f), f)
+    return [fit["block" if r["block"] else "via" if r.get("via") else "text"] for r in recs]
 
 
 # text alignment per box position (E, NE, N, NW, W, SW, S, SE): flush towards the node
@@ -550,6 +690,70 @@ def _uid(base, seen) -> str:
     return base if seen[base] == 1 else f"{base}-{seen[base]}"
 
 
+def _round_points(pts, radius, step=2.0):
+    """The polyline as drawn with rounded bends (arcs sampled about every ``step`` px)."""
+    out = [pts[0]]
+    for c in _corners(pts, pts, radius):
+        if c is None:
+            continue
+        p, p0, p1, r, cross = c
+        ux, uy = p[0] - p0[0], p[1] - p0[1]
+        L = math.hypot(ux, uy)
+        nx_, ny_ = (-uy / L, ux / L) if cross > 0 else (uy / L, -ux / L)   # towards the centre
+        cx, cy = p0[0] + nx_ * r, p0[1] + ny_ * r
+        a0 = math.atan2(p0[1] - cy, p0[0] - cx)
+        a1 = math.atan2(p1[1] - cy, p1[0] - cx)
+        da = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
+        n = max(2, int(abs(da) * r / step))
+        out += [(cx + r * math.cos(a0 + da * t / n), cy + r * math.sin(a0 + da * t / n))
+                for t in range(n + 1)]
+    out.append(pts[-1])
+    return out
+
+
+def _corners(centre, pts, radius):
+    """Per inner vertex of ``pts``: None (sharp) or (vertex, arc start, arc end, radius,
+    turn sign); ``centre`` as in :func:`_rounded`."""
+    def unit(a, b):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        L = math.hypot(dx, dy)
+        return (dx / L, dy / L, L) if L else (0.0, 0.0, 0.0)
+    for i in range(1, len(pts) - 1):
+        a, p, b = pts[i - 1], pts[i], pts[i + 1]
+        ux, uy, la = unit(a, p)
+        vx, vy, lb = unit(p, b)
+        cross, dot = ux * vy - uy * vx, ux * vx + uy * vy
+        turn = math.atan2(abs(cross), dot)
+        if turn < 1e-3 or not la or not lb:
+            yield None
+            continue
+        c = centre[i]
+        inner = (p[0] - c[0]) * (vx - ux) + (p[1] - c[1]) * (vy - uy) > 0
+        r = radius + (-1 if inner else 1) * math.hypot(p[0] - c[0], p[1] - c[1])
+        t = min(max(r, 0.0) * math.tan(turn / 2), la / 2, lb / 2)
+        if t <= 0:
+            yield None
+            continue
+        yield (p, (p[0] - ux * t, p[1] - uy * t), (p[0] + vx * t, p[1] + vy * t),
+               t / math.tan(turn / 2), cross)
+
+
+def _rounded(centre, pts, radius):
+    """SVG path data for polyline ``pts`` with arcs at the bends. ``centre`` is the
+    unshifted line: a parallel copy on the inside of a bend gets a smaller radius and one
+    on the outside a larger one, so the arcs stay concentric."""
+    d = [f"M{pts[0][0]:.1f},{pts[0][1]:.1f}"]
+    for c, p in zip(_corners(centre, pts, radius), pts[1:-1]):
+        if c is None:
+            d.append(f"L{p[0]:.1f},{p[1]:.1f}")
+            continue
+        _, p0, p1, r, cross = c
+        d.append(f"L{p0[0]:.1f},{p0[1]:.1f}A{r:.1f},{r:.1f} 0 0 {1 if cross > 0 else 0} "
+                 f"{p1[0]:.1f},{p1[1]:.1f}")
+    d.append(f"L{pts[-1][0]:.1f},{pts[-1][1]:.1f}")
+    return "".join(d)
+
+
 def _offset(pts, off):
     """Offset a polyline sideways by ``off`` (simple per-vertex miter)."""
     if len(pts) < 2 or not off:
@@ -565,13 +769,14 @@ def _offset(pts, off):
 
 
 def schematize(G: nx.MultiDiGraph, directed=True, keep=None, crs=None, coords="original",
-               colors=None, **opts) -> Schema:
+               colors=None, start=None, **opts) -> Schema:
     """Reduce, lay out and return a :class:`Schema` (coordinates plus attributes).
 
     Parameters
     ----------
     G : networkx ``MultiDiGraph``.
-        Nodes: ``x``, ``y`` (projected coordinates); optional ``label`` (drawn as a station),
+        Nodes: ``x``, ``y`` (projected coordinates; without them a start drawing is
+        invented, see :func:`~schematify.reduce.add_start_layout`); optional ``label`` (drawn as a station),
         ``kind`` (symbol and CSS class in the SVG), ``symbol`` (``'none'`` hides it, any
         other name picks an SVG symbol), ``label_size``.
         Edges: ``line`` (line key: edges only merge and share a colour within a line; a
@@ -584,15 +789,26 @@ def schematize(G: nx.MultiDiGraph, directed=True, keep=None, crs=None, coords="o
     coords : ``'original'`` = fitted into the source extent (overlay in a GIS),
         ``'normalized'`` = grid units.
     colors : {line: colour}; missing lines get a stable colour from their name.
+    start : a :class:`Schema` from an earlier run of the same network and options: the
+        solver continues from its drawing (see :meth:`Schema.improve`).
     **opts : :class:`~schematify.mip.Options` (``directions``, ``flow``, ``labels``,
-        ``page``, ``time_limit`` ...).
+        ``page``, ``time_limit``, ``seed``, ``deterministic`` ...).
 
     Returns a :class:`Schema`; ``S.info`` holds the run statistics (status, conflicts left,
     extent, ...), ``S.save(path)`` writes by extension.
     """
+    start_layout = "given"
+    if any("x" not in d or "y" not in d for _, d in G.nodes(data=True)):
+        G = G.copy()                                  # no geometry: invent a start drawing
+        start_layout = add_start_layout(G, seed=opts.get("seed", 0))
     R = contract(G, keep=keep, directed=directed)
+    R.graph["via_attrs"] = {n: dict(G.nodes[n]) for _, _, d in R.edges(data=True)
+                            for n in d.get("via", ()) if n in G}
     options = Options(**opts)
-    node_xy, paths, info = layout(R, directed=directed, options=options)
+    node_xy, paths, info = layout(R, directed=directed, options=options,
+                                  start=start._start if start is not None else None)
+    resume = info.pop("start", None)
+    info["start_layout"] = start_layout
     main = set(R.nodes)
     # nodes of G that were contracted carry their original attributes
     for n in list(node_xy):
@@ -600,4 +816,7 @@ def schematize(G: nx.MultiDiGraph, directed=True, keep=None, crs=None, coords="o
             R.add_node(n, **G.nodes[n])
     S = Schema(R, node_xy, paths, info, crs=crs, coords=coords, colors=colors, main=main)
     S.source = G
+    S._start = resume
+    S._args = dict(G=G, directed=directed, keep=keep, crs=crs, coords=coords,
+                   colors=dict(colors or {}), **opts)
     return S

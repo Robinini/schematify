@@ -34,10 +34,10 @@ from __future__ import annotations
 
 import math
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import networkx as nx
-from shapely.geometry import LineString
+from shapely.geometry import LineString, Point
 
 FLOW_PRESETS = {"down": -90.0, "up": 90.0, "right": 0.0, "left": 180.0}
 
@@ -92,6 +92,10 @@ class Options:
         label_height : text line height for sizes from text.
         label_gap : gap between node and box, and box and other features.
         label_side : ``'line'`` = one common side per line, ``'all'`` = one for the network.
+        via_labels : also label collapsed pass-through nodes that have a ``label`` (e.g. the
+            stations along a line between two junctions); placed greedily after the layout.
+        via_label_height : text line height for those labels (None = ``label_height``),
+            e.g. smaller names for minor stations.
         w_side, w_lpos : cost of a box off its line's side / away from the perpendicular.
         label_warm, label_warm_scale, label_all_pairs : warm start for the label model
             (share of time, stretch of the start layout, up to how many labels all box
@@ -110,9 +114,16 @@ class Options:
         w_page : weight per grid unit of page height.
 
     Solver
-        time_limit : seconds for the whole solve, including lazy rounds.
+        time_limit : seconds for the whole solve, including lazy rounds. With
+            ``deterministic=True`` these are CP-SAT work units ("deterministic seconds",
+            roughly seconds on a fast machine, independent of load).
         max_rounds : lazy separation rounds at most.
         workers : CP-SAT threads.
+        seed : CP-SAT random seed. Another seed gives another, equally valid variant.
+        deterministic : same input, options, seed and workers give the same map on every
+            run, with the same OR-Tools version (interleaved search, limits in work units
+            instead of wall time).
+            Usually somewhat slower to reach the same quality.
         verbose : print progress.
         stats : filled with run statistics (also returned as ``Schema.info``).
     """
@@ -152,6 +163,8 @@ class Options:
     edge_label_size: tuple | None = None  # same for edge labels (edge attr 'label' / 'label_size')
     label_height: float = 0.35       # text line height (grid units) for sizes from text
     label_gap: float = 0.15          # gap node -> box and box -> other features (grid units)
+    via_labels: bool = False         # also label collapsed labelled nodes (greedy, after the layout)
+    via_label_height: float | None = None  # their text height; None = label_height
     label_side: str = "line"         # common label side per 'line' (river, sewer type) or 'all'
     w_side: float = 4.0              # label off its line's common side (per node; 45-deg bend = 3)
     w_lpos: float = 1.0              # label away from the perpendicular of its line (per 45 deg)
@@ -165,6 +178,8 @@ class Options:
     time_limit: float = 60.0        # seconds, whole solve incl. lazy rounds
     max_rounds: int = 30
     workers: int = 8
+    seed: int = 0                   # CP-SAT random seed (another seed, another variant)
+    deterministic: bool = False     # repeatable: interleaved search, limits in work units
     verbose: bool = False
     stats: dict = field(default_factory=dict)
 
@@ -241,6 +256,24 @@ def _layout_graph(G: nx.MultiDiGraph, directed: bool, subdivide: bool, planarize
     return W, paths
 
 
+_TIE = math.radians(0.5)   # edges leaving a node closer than this are ordered by where they go
+
+
+def _later(W: nx.Graph, n, o) -> float:
+    """How far (radians, counter-clockwise positive) the geographic line of edge n-o turns
+    away from the edge's own direction by its far end. Orders edges leaving ``n`` at the same
+    angle: the one turning clockwise later lies clockwise."""
+    p, q = W.nodes[n]["pos"], W.nodes[o]["pos"]
+    src = W[n][o].get("src")
+    if src is None:
+        return 0.0
+    s0, s1 = src.coords[0], src.coords[-1]
+    far = s1 if math.dist(p, s0) <= math.dist(p, s1) else s0
+    if math.dist(p, far) < 1e-9:
+        return 0.0
+    return (_angle(p, far) - _angle(p, q) + math.pi) % (2 * math.pi) - math.pi
+
+
 def _make_blocks(W: nx.Graph, paths: dict, ds, opt, rot=0.0) -> dict:
     """Replace high-degree nodes by station blocks: a straight bar of sub-nodes
     ``("block", n, j)`` joined by edges with a fixed direction (``kind='bar'``), the node's
@@ -282,6 +315,18 @@ def _make_blocks(W: nx.Graph, paths: dict, ds, opt, rot=0.0) -> dict:
         owner = {}
         for side, v in sides.items():
             v.sort(key=lambda x: -x[0])
+            # same direction (lines sharing a track for a while): the one turning towards the
+            # sub-node-0 end later goes nearer that end, so the two need not cross
+            for _ in range(len(v)):
+                done = True
+                for k in range(len(v) - 1):
+                    (ta, a), (tb, b) = v[k], v[k + 1]
+                    if ta - tb < 1e-4 and \
+                            side * (_later(W, n, a) - _later(W, n, b)) > _TIE:
+                        v[k], v[k + 1] = v[k + 1], v[k]
+                        done = False
+                if done:
+                    break
             for i, (_, o) in enumerate(v):
                 owner[o] = subs[min(m - 1, i * m // len(v))]
         for o, sn in owner.items():
@@ -304,6 +349,32 @@ def _make_blocks(W: nx.Graph, paths: dict, ds, opt, rot=0.0) -> dict:
     return out
 
 
+def _really_cross(si: LineString, sj: LineString, rel: float = 0.01) -> bool:
+    """Does line ``si`` pass from one side of ``sj`` to the other?
+
+    Only the parts of ``si`` clearly away from ``sj`` (more than ``rel`` times the shorter
+    length) count; a crossing is two such parts in a row on opposite sides. Lines that merely
+    touch or run along each other for a while (a station a few metres off the other line's
+    track) do not cross, whatever the floating-point intersection says."""
+    tol = max(rel * min(si.length, sj.length), 1e-9)
+    away = si.difference(sj.buffer(tol))
+    sides = []
+    for part in getattr(away, "geoms", [away]):
+        if part.is_empty or part.length <= 0:
+            continue
+        # the end of the part next to sj: where si leaves sj, so it lies beside sj, not beyond
+        m = min((Point(part.coords[0]), Point(part.coords[-1])), key=sj.distance)
+        t = sj.project(m)
+        d = min(tol, sj.length / 2)
+        t = min(max(t, d), sj.length - d)
+        a, b = sj.interpolate(t - d), sj.interpolate(t + d)
+        cr = (b.x - a.x) * (m.y - a.y) - (b.y - a.y) * (m.x - a.x)
+        if cr:
+            sides.append((si.project(m), cr > 0))
+    sides.sort()
+    return any(p[1] != q[1] for p, q in zip(sides, sides[1:]))
+
+
 def _planarize(W: nx.Graph, paths: dict):
     """Insert a node at every proper crossing of two straight W edges."""
     from shapely.strtree import STRtree
@@ -322,10 +393,7 @@ def _planarize(W: nx.Graph, paths: dict):
                 continue
             si, sj = W.edges[edges[i]].get("src"), W.edges[edges[j]].get("src")
             if si is not None and sj is not None and si is not sj:
-                real = si.intersection(sj)
-                ends = {tuple(map(float, c)) for g in (si, sj) for c in (g.coords[0], g.coords[-1])}
-                pts = [q for q in getattr(real, "geoms", [real]) if not q.is_empty]
-                if not any(q.geom_type == "Point" and (q.x, q.y) not in ends for q in pts):
+                if not _really_cross(si, sj):
                     continue                     # artefact of the straight approximation
             c = ("x", nx_)
             nx_ += 1
@@ -526,7 +594,7 @@ class _MIP:
         self.obj_pos, self.obj_len, self.obj_bend, self.obj_order = [], [], [], []
         self.ctx_pos, self.ctx_len, self.ctx_bend = [], [], []          # context edges
         self.order_viol = {}
-        self.sep_pairs = set()
+        self.sep_pairs = {}            # key -> pair, in the order added (repeatable runs)
         self._edges()
         self._order()
         self._bends()
@@ -611,7 +679,7 @@ class _MIP:
             nb = list(self.W.neighbors(n))
             if len(nb) < 2:
                 continue
-            nb.sort(key=lambda o: _angle(self.pos[n], self.pos[o]))
+            nb = self._around(n, nb)
             dirs = [sum(i * v for i, v in self.leaving(n, self._key(n, o)).items()) for o in nb]
             beta = [m.NewBoolVar("") for _ in nb]
             for k in range(len(nb)):
@@ -625,6 +693,25 @@ class _MIP:
                 self.order_viol[n] = v
                 self.obj_order.append(v)
 
+    def _around(self, n, nb):
+        """Neighbours of ``n`` counter-clockwise by the angle of their edge. Edges leaving at
+        the same angle (lines sharing a track for a while) are ordered by where their lines
+        go (:func:`_later`), so the one turning away clockwise later comes first."""
+        p = self.pos[n]
+        first = {o: _angle(p, self.pos[o]) for o in nb}
+        nb = sorted(nb, key=lambda o: first[o])
+        for _ in range(len(nb)):                      # bubble ties into order
+            done = True
+            for k in range(len(nb) - 1):
+                a, b = nb[k], nb[k + 1]
+                if first[b] - first[a] < _TIE and \
+                        _later(self.W, n, a) - _later(self.W, n, b) > _TIE:
+                    nb[k], nb[k + 1] = b, a
+                    done = False
+            if done:
+                break
+        return nb
+
     # bends -------------------------------------------------------------------
     def _bends(self):
         m, ds = self.m, self.ds
@@ -635,9 +722,10 @@ class _MIP:
             else:
                 by_line = {}
                 for o in nb:
-                    for ln in self.W[n][o]["lines"]:
+                    for ln in sorted(self.W[n][o]["lines"], key=str):
                         by_line.setdefault(ln, []).append(o)
-                pairs = {tuple(sorted(v, key=str)) for v in by_line.values() if len(v) == 2}
+                pairs = sorted({tuple(sorted(v, key=str)) for v in by_line.values() if len(v) == 2},
+                               key=str)
             crossing = self.W.nodes[n].get("kind") == "crossing"
             for p, q in pairs:
                 lp = self.leaving(n, self._key(n, p))
@@ -761,7 +849,7 @@ class _MIP:
                 for o in nx.single_source_shortest_path_length(W, h0, cutoff=hops):
                     near.setdefault(o, set()).add(k0)
         for k0, lb in self.lab.items():
-            for k1 in set().union(*(near.get(h0, set()) for h0 in lb["home"])):
+            for k1 in sorted(set().union(*(near.get(h0, set()) for h0 in lb["home"])), key=str):
                 if str(k1) > str(k0):
                     self.add_label_sep(k0, ("l", k1))
 
@@ -809,7 +897,7 @@ class _MIP:
         key = ("L",) + tuple(sorted([("l", n), other], key=str))
         if key in self.sep_pairs:
             return False
-        self.sep_pairs.add(key)
+        self.sep_pairs[key] = None
         S, m = self.LS, self.m
         P = self._lab_pts(n)
         Q = self._lab_pts(other[1]) if other[0] == "l" else \
@@ -859,7 +947,7 @@ class _MIP:
         key = frozenset((e, f))
         if key in self.sep_pairs:
             return False
-        self.sep_pairs.add(key)
+        self.sep_pairs[key] = (e, f)
         m = self.m
         g = [m.NewBoolVar("") for _ in self.AXES]
         for (ax, ay), gk in zip(self.AXES, g):
@@ -876,10 +964,17 @@ class _MIP:
             for var, val in hint:
                 self.m.AddHint(var, val)
         s = self.solver = self.cp.CpSolver()
-        s.parameters.max_time_in_seconds = max(time_limit, 1.0)
-        s.parameters.num_workers = self.opt.workers
-        s.parameters.log_search_progress = self.opt.verbose
+        p = s.parameters
+        p.num_workers = self.opt.workers
+        p.random_seed = self.opt.seed
+        p.log_search_progress = self.opt.verbose
+        if self.opt.deterministic:                   # repeatable: no wall clock anywhere
+            p.interleave_search = True
+            p.max_deterministic_time = max(time_limit, 1.0)
+        else:
+            p.max_time_in_seconds = max(time_limit, 1.0)
         st = s.Solve(self.m)
+        self.opt.stats["work"] = self.opt.stats.get("work", 0.0) + s.deterministic_time
         return s.StatusName(st), st in (self.cp.OPTIMAL, self.cp.FEASIBLE)
 
     def current_hint(self):
@@ -982,17 +1077,23 @@ def _model_labels(opt):
     return opt.labels is True or opt.labels == "model"
 
 
+def _now(opt):
+    """Clock for the budget: wall time, or CP-SAT work done so far when deterministic."""
+    return opt.stats.get("work", 0.0) if opt.deterministic else time.time()
+
+
 def _budget(opt, t0, t_end=None):
     """Time for a lazy round: half of what is left."""
     end = t_end if t_end is not None else t0 + opt.time_limit
-    return max(2.0, (end - time.time()) / 2)
+    return max(2.0, (end - _now(opt)) / 2)
 
 
-def _solve(W, opt, ds, t0, t_end, hint=None, seps=()):
+def _solve(W, opt, ds, t0, t_end, hint=None, seps=(), step=None):
     """Candidate ladder + lazy separation rounds until ``t_end``.
 
     ``hint``: {'xy': lattice coords per W node, 'alpha': {(edge, dir): 0/1}} from an earlier
-    solve (warm start); ``seps``: separation pairs known from it (added up front).
+    solve (warm start); ``seps``: separation pairs known from it (added up front);
+    ``step``: (candidates, order) to use directly, e.g. where an earlier run ended.
     Returns (mip, snap, rounds)."""
     # candidate ladder with the hard order constraint (prunes well, usually fast): few directions
     # per edge first, widen when infeasible / nothing found. If no step finds a layout, fall back
@@ -1001,6 +1102,8 @@ def _solve(W, opt, ds, t0, t_end, hint=None, seps=()):
     ladder = [opt.candidates] if opt.candidates else sorted({min(3, K), min(5, K), K})
     hard = opt.order == "hard"
     steps = [(c, "hard") for c in ladder] + ([] if hard else [(ladder[-1], "soft")])
+    if step:
+        steps = [tuple(step)]
     mip, ok, status = None, False, "UNKNOWN"
 
     def hint_list(mip):
@@ -1020,7 +1123,7 @@ def _solve(W, opt, ds, t0, t_end, hint=None, seps=()):
         mip = _MIP(W, o, ds)
         for e, f in seps:
             mip.add_separation(e, f)
-        left = t_end - time.time()
+        left = t_end - _now(opt)
         frac = 1 if last else (6 if cand == ladder[0] and len(ladder) > 1 else 3)
         status, ok = mip.solve(max(2.0, left / frac), hint_list(mip))
         if opt.verbose:
@@ -1059,17 +1162,17 @@ def _solve(W, opt, ds, t0, t_end, hint=None, seps=()):
         lviol = mip.label_violations(snap["xy"], snap["labels"])
         if opt.verbose:
             print(f"round {rounds}: {snap['status']}, obj {snap['objective']:.0f}, "
-                  f"{len(viol)} conflicts, {len(lviol)} label conflicts, {time.time() - t0:.1f}s")
+                  f"{len(viol)} conflicts, {len(lviol)} label conflicts, {_now(opt) - t0:.1f}s")
         if not (viol or lviol):
             clean = snap
         elif best is None or score(snap, len(viol) + len(lviol)) < best[0]:
             best = (score(snap, len(viol) + len(lviol)), snap)
-        if rounds >= opt.max_rounds or time.time() > t_end:
+        if rounds >= opt.max_rounds or _now(opt) > t_end:
             break
         if not (viol or lviol):
             # conflict-free: improve it with half the time left (a short first solve is often
             # far from optimal, e.g. long edges after a stretched warm start), check again
-            if snap["status"] == "OPTIMAL" or t_end - time.time() < 3:
+            if snap["status"] == "OPTIMAL" or t_end - _now(opt) < 3:
                 break
             h = mip.current_hint()
             continue
@@ -1085,15 +1188,21 @@ def _solve(W, opt, ds, t0, t_end, hint=None, seps=()):
     return mip, snap, rounds
 
 
-def layout(G: nx.MultiDiGraph, directed: bool = True, options: Options | None = None):
+def layout(G: nx.MultiDiGraph, directed: bool = True, options: Options | None = None,
+           start: dict | None = None):
     """Compute schematic coordinates for a (reduced) network.
+
+    ``start``: ``info["start"]`` of an earlier run on the same network and options; the
+    solver continues from that drawing and its separations instead of from the geography.
 
     Returns (node_xy, edge_paths, info): ``node_xy`` maps every node of ``G`` and every
     re-inserted chain node to grid coordinates; ``edge_paths`` maps each edge
     (u, v, key) of ``G`` to its polyline in grid units, oriented u -> v.
     """
     opt = options or Options()
-    t0 = time.time()
+    wall0 = time.time()
+    opt.stats["work"] = 0.0
+    t0 = _now(opt)
     ds = Directions(opt.directions)
     if ds.oneway and not directed:
         raise ValueError(f"one-way direction set {ds.base} needs a directed network")
@@ -1111,8 +1220,10 @@ def layout(G: nx.MultiDiGraph, directed: bool = True, options: Options | None = 
         opt.stats["block_nodes"] = len(blocks)
 
     t_end = t0 + opt.time_limit
-    hint, seps = None, ()
-    if _model_labels(opt) and lbox and opt.label_warm:
+    hint, seps, step = None, (), None
+    if start:                                         # continue an earlier run
+        hint, seps, step = start["hint"], list(start["seps"]), start["step"]
+    elif _model_labels(opt) and lbox and opt.label_warm:
         # stage 1: the drawing without label space (fast, untangled), stage 2 starts from it.
         # Without this, the label model often settles on a stretched, degenerate first layout.
         o1 = Options(**{**opt.__dict__, "labels": False, "stats": opt.stats})
@@ -1126,16 +1237,16 @@ def layout(G: nx.MultiDiGraph, directed: bool = True, options: Options | None = 
         hint = dict(xy={n: (int(round(f * q)), int(round(f * r))) for n, (q, r) in s1["lattice"].items()},
                     alpha=s1["alpha"])
         opt.stats["warm_scale"] = f
-        seps = [tuple(p) for p in m1.sep_pairs if isinstance(p, frozenset)]
-        opt.stats.update(warm_rounds=r1, warm_seconds=round(time.time() - t0, 2),
+        seps = [p for k, p in m1.sep_pairs.items() if isinstance(k, frozenset)]
+        opt.stats.update(warm_rounds=r1, warm_seconds=round(time.time() - wall0, 2),
                          warm_objective=s1["objective"])
-    mip, snap, rounds = _solve(W, opt, ds, t0, t_end, hint, seps)
+    mip, snap, rounds = _solve(W, opt, ds, t0, t_end, hint, seps, step)
     xy = snap["xy"]
     viol = _violations(W, xy, opt.min_dist)
     labels = snap["labels"]
     if labels:
         opt.stats.update(label_side_changes=snap["side_changes"])
-    opt.stats.update(rounds=rounds, status=snap["status"], seconds=round(time.time() - t0, 2),
+    opt.stats.update(rounds=rounds, status=snap["status"], seconds=round(time.time() - wall0, 2), work=round(opt.stats["work"], 2),
                      conflicts_left=len(viol), separations=len(mip.sep_pairs),
                      order_broken=len(snap["broken"]), order_broken_at=[n for n in snap["broken"] if n in G],
                      nodes=W.number_of_nodes(), edges=W.number_of_edges(),
@@ -1149,6 +1260,7 @@ def layout(G: nx.MultiDiGraph, directed: bool = True, options: Options | None = 
         a, b = xy[subs[0]], xy[subs[-1]]
         node_xy[n] = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
         bars[n] = (a, b)
+    vtan = {}                                         # collapsed node -> (tangent, line)
     for (u, v, k), wp in wpaths.items():
         pl = [xy[n] for n in wp]
         paths[(u, v, k)] = pl
@@ -1156,17 +1268,26 @@ def layout(G: nx.MultiDiGraph, directed: bool = True, options: Options | None = 
         if via:
             ls = LineString(pl)
             for j, n in enumerate(via, 1):
-                node_xy[n] = tuple(ls.interpolate(j / (len(via) + 1), normalized=True).coords[0])
+                f = j / (len(via) + 1) * ls.length
+                node_xy[n] = tuple(ls.interpolate(f).coords[0])
+                a, b = ls.interpolate(max(f - 1e-3, 0)), ls.interpolate(min(f + 1e-3, ls.length))
+                vtan[n] = ((b.x - a.x, b.y - a.y), G.edges[u, v, k].get("line"))
     crossings = [xy[n] for n, d in W.nodes(data=True) if d["kind"] == "crossing"]
 
     # label boxes per G node / ('edge', u, v, k): from the model, the rest placed greedily
     gboxes = {_glabel(W, n): b for n, b in labels.items() if _glabel(W, n) is not None}
     want = {(("edge",) + k[1:] if isinstance(k, tuple) and len(k) == 4 and k[0] == "E" else k): sz
             for k, sz in lbox.items()}
+    vattrs = G.graph.get("via_attrs", {})
+    if opt.labels and opt.via_labels:
+        vopt = replace(opt, label_height=opt.via_label_height or opt.label_height)
+        want.update({n: _size(vattrs[n], vopt, opt.label_size) for n in vtan
+                     if vattrs.get(n, {}).get("label") or vattrs.get(n, {}).get("label_size")})
+    vtan = {n: t for n, t in vtan.items() if opt.labels and opt.via_labels and n in want}
     placed = _place_labels(G, node_xy, paths, {k: sz for k, sz in want.items() if k not in gboxes},
-                           gboxes, opt.label_gap)
+                           gboxes, opt.label_gap, vtan)
     gboxes.update(placed)
-    conflicts = _label_conflicts(G, node_xy, paths, gboxes)
+    conflicts = _label_conflicts(G, node_xy, paths, gboxes, vtan)
     if want:
         opt.stats.update(labels=len(gboxes), labels_placed_after=len(placed),
                          label_conflicts_left=len(conflicts))
@@ -1177,11 +1298,17 @@ def layout(G: nx.MultiDiGraph, directed: bool = True, options: Options | None = 
         opt.stats.update(extent=(round(wd, 2), round(ht, 2)), aspect_h_w=round(ht / wd, 2) if wd else None)
     return node_xy, paths, dict(opt.stats, scale=mip.scale, origin=mip.origin,
                                 crossing_points=crossings, label_boxes=gboxes, blocks=bars,
-                                label_conflicts=sorted(conflicts, key=str))
+                                label_conflicts=sorted(conflicts, key=str),
+                                start=dict(step=(opt.stats["candidates"], opt.stats["order"]),
+                                           hint=dict(xy=snap["lattice"], alpha=snap["alpha"]),
+                                           seps=[p for k, p in mip.sep_pairs.items()
+                                                 if isinstance(k, frozenset)]))
 
 
-def _anchor(G, node_xy, paths, key):
+def _anchor(G, node_xy, paths, key, vtan=None):
     """Anchor point and local line direction (unit vector) of a label."""
+    if vtan and key in vtan:                          # collapsed node on an edge
+        return node_xy[key], vtan[key][0], vtan[key][1]
     if isinstance(key, tuple) and len(key) == 4 and key[0] == "edge":
         pl = paths[key[1:]]
         ls = LineString(pl)
@@ -1200,7 +1327,7 @@ def _anchor(G, node_xy, paths, key):
     return p, t, line
 
 
-def _place_labels(G, node_xy, paths, sizes, fixed, gap):
+def _place_labels(G, node_xy, paths, sizes, fixed, gap, vtan=None):
     """Greedy boxes (8 positions as in the model) for labels the model did not place:
     fewest line / box / station hits, then perpendicular to the line, then the side the
     line's earlier labels took. Collisions are allowed (flagged later), never dropped."""
@@ -1211,13 +1338,15 @@ def _place_labels(G, node_xy, paths, sizes, fixed, gap):
     segs = [LineString(pl[i:i + 2]) for pl in paths.values() for i in range(len(pl) - 1)]
     st = STRtree(segs) if segs else None
     pts = [Point(node_xy[n]).buffer(0.15) for n, d in G.nodes(data=True) if d.get("label") and n in node_xy]
+    pts += [Point(node_xy[n]).buffer(0.15) for n in (vtan or ())]
     pt = STRtree(pts) if pts else None
     boxes = [sbox(*b[:4]) for b in fixed.values()]
     side = {}
     out = {}
-    keys = sorted(sizes, key=lambda k: (-_anchor(G, node_xy, paths, k)[0][1], str(k)))
-    for key in keys:
-        (ax, ay), (tx, ty), line = _anchor(G, node_xy, paths, key)
+    vt = vtan or {}
+    keys = sorted(sizes, key=lambda k: (k in vt, -_anchor(G, node_xy, paths, k, vt)[0][1], str(k)))
+    for key in keys:                                  # junction stations first, then the chains
+        (ax, ay), (tx, ty), line = _anchor(G, node_xy, paths, key, vt)
         tl = math.hypot(tx, ty) or 1.0
         tx, ty = tx / tl, ty / tl
         w, h = sizes[key]
@@ -1245,7 +1374,7 @@ def _place_labels(G, node_xy, paths, sizes, fixed, gap):
     return out
 
 
-def _label_conflicts(G, node_xy, paths, boxes):
+def _label_conflicts(G, node_xy, paths, boxes, vtan=None):
     """Labels whose box touches a line, a station or another box."""
     from shapely.geometry import Point, box as sbox
     from shapely.strtree import STRtree
@@ -1254,6 +1383,7 @@ def _label_conflicts(G, node_xy, paths, boxes):
     segs = [LineString(pl[i:i + 2]) for pl in paths.values() for i in range(len(pl) - 1)]
     st = STRtree(segs) if segs else None
     pts = [Point(node_xy[n]).buffer(0.1) for n, d in G.nodes(data=True) if d.get("label") and n in node_xy]
+    pts += [Point(node_xy[n]).buffer(0.1) for n in (vtan or ())]
     names = list(boxes)
     bg = [sbox(*boxes[n][:4]).buffer(-1e-6) for n in names]
     bt = STRtree(bg)

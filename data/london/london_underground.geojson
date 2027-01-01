@@ -1,6 +1,7 @@
 {
 "type": "FeatureCollection",
 "attribution": "(c) OpenStreetMap contributors, ODbL 1.0",
+"note": "Derived from OpenStreetMap and edited for the schematify demo (see fetch_london.py).",
 "features": [
 {
 "type": "Feature",
@@ -9006,54 +9007,6 @@
 [
 -0.10263755000000001,
 51.59003945
-]
-]
-}
-},
-{
-"type": "Feature",
-"properties": {
-"kind": "link",
-"a": "Mansion House",
-"b": "Temple",
-"lines": [
-"District"
-]
-},
-"geometry": {
-"type": "LineString",
-"coordinates": [
-[
--0.0952186,
-51.511874649999996
-],
-[
--0.11428695,
-51.51100515
-]
-]
-}
-},
-{
-"type": "Feature",
-"properties": {
-"kind": "link",
-"a": "Marble Arch",
-"b": "Oxford Circus",
-"lines": [
-"Central"
-]
-},
-"geometry": {
-"type": "LineString",
-"coordinates": [
-[
--0.15826935,
-51.513458
-],
-[
--0.14131902142857142,
-51.515512771428575
 ]
 ]
 }

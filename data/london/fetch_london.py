@@ -7,6 +7,8 @@ Writes ``london_underground.geojson`` next to this script: Point features for st
 with the list of lines using them. Coordinates WGS84.
 
 Data (c) OpenStreetMap contributors, ODbL 1.0 - https://www.openstreetmap.org/copyright
+Edited for the schematify demo: one point per station, straight links, and the links in
+SKIP_LINKS dropped (routes that skip a station in OpenStreetMap).
 """
 import collections
 import json
@@ -29,6 +31,11 @@ out body;
 """
 STOP_ROLES = {"stop", "stop_entry_only", "stop_exit_only"}
 HERE = os.path.dirname(os.path.abspath(__file__))
+# Links that only exist because an OSM route relation lacks a stop; each one would
+# draw a triangle around the skipped station. (The Northern line triangle
+# Camden Town - Euston - Mornington Crescent is real: two branches.)
+SKIP_LINKS = {("Marble Arch", "Oxford Circus"),   # Central, skips Bond Street
+              ("Mansion House", "Temple")}        # District, skips Blackfriars
 
 
 def station_name(tags):
@@ -64,7 +71,8 @@ def main():
                 if not seq or seq[-1] != s:
                     seq.append(s)
         for a, b in zip(seq, seq[1:]):
-            links[tuple(sorted((a, b)))].add(line)
+            if tuple(sorted((a, b))) not in SKIP_LINKS:
+                links[tuple(sorted((a, b)))].add(line)
 
     xy = {s: (sum(p[0] for p in v) / len(v), sum(p[1] for p in v) / len(v))
           for s, v in pts.items()}
@@ -78,6 +86,8 @@ def main():
     with open(out, "w", encoding="utf-8") as f:
         json.dump({"type": "FeatureCollection",
                    "attribution": "(c) OpenStreetMap contributors, ODbL 1.0",
+                   "note": "Derived from OpenStreetMap and edited for the schematify demo "
+                           "(see fetch_london.py).",
                    "features": feats}, f, ensure_ascii=False, indent=0)
     lines = sorted({l for ls in links.values() for l in ls})
     print(f"{len(xy)} stations, {len(links)} links, {len(rels)} route relations")

@@ -1,0 +1,651 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1186" viewBox="0 0 1600 1186">
+<defs>
+<style>
+svg { font-family: Helvetica, Arial, sans-serif; }
+.background { fill: white; }
+.title { font-size: 16px; font-weight: bold; }
+.edge { fill: none; stroke-width: 4.0; stroke-linejoin: round; stroke-linecap: round; }
+.edge.context { stroke-width: 2.4; opacity: 0.6; }
+.line-Bakerloo { stroke: #B36305; }
+.line-Central { stroke: #E32017; }
+.line-Circle { stroke: #FFD300; }
+.line-District { stroke: #00782A; }
+.line-Hammersmith___City { stroke: #F3A9BB; }
+.line-Jubilee { stroke: #A0A5A9; }
+.line-Metropolitan { stroke: #9B0056; }
+.line-Northern { stroke: #000000; }
+.line-Piccadilly { stroke: #003688; }
+.line-Victoria { stroke: #0098D4; }
+.symbol { fill: white; stroke: black; stroke-width: 1.2; }
+.symbol.via { stroke-width: 0.8; }
+.symbol.interchange { stroke-width: 2.0; vector-effect: non-scaling-stroke; }
+.tick { fill: none; stroke-width: 3.2; stroke-linecap: butt; }
+.block-outline { stroke: black; stroke-width: 10.4; stroke-linecap: round; }
+.block-fill { stroke: white; stroke-width: 8.0; stroke-linecap: round; }
+.label { font-size: 6.1px; }
+.label-block { font-size: 9.0px; }
+.label-via { font-size: 6.1px; }
+.label-box { fill: none; stroke: #999; stroke-width: 0.6; }
+.label.conflict text { fill: #b00; }
+</style>
+<g id="sym-interchange" class="symbol-def"><circle r="6.4" class="symbol interchange"/></g>
+<g id="sym-station" class="symbol-def"><circle r="4.4" class="symbol"/></g>
+</defs>
+<rect class="background" width="100%" height="100%"/>
+<text class="title" x="12" y="22">Schematic: directions=8</text>
+<g id="edges">
+<polyline id="e-Acton_Town-Ealing_Common-District" class="edge line-District" data-from="Acton Town" data-to="Ealing Common" data-lines="District,Piccadilly" points="353.2,670.9 330.8,648.5"/>
+<polyline id="e-Acton_Town-Ealing_Common-Piccadilly" class="edge line-Piccadilly" data-from="Acton Town" data-to="Ealing Common" data-lines="District,Piccadilly" points="356.0,668.0 333.6,645.7"/>
+<polyline id="e-Acton_Town-Turnham_Green" class="edge line-Piccadilly" data-from="Acton Town" data-to="Turnham Green" data-lines="Piccadilly" points="354.6,669.5 421.7,669.5"/>
+<path id="e-Acton_Town-Turnham_Green-2" class="edge line-District" data-from="Acton Town" data-to="Turnham Green" data-lines="District" d="M354.6,669.5L374.0,688.9A10.0,10.0 0 0 0 381.1,691.8L395.2,691.8A10.0,10.0 0 0 0 402.2,688.9L421.7,669.5"/>
+<path id="e-Acton_Town-Heathrow_Terminals_2___3" class="edge line-Piccadilly" data-from="Acton Town" data-to="Heathrow Terminals 2 &amp; 3" data-lines="Piccadilly" d="M354.6,669.5L287.5,669.5L220.3,669.5L153.2,669.5"/>
+<path id="e-Ealing_Common-Rayners_Lane" class="edge line-Piccadilly" data-from="Ealing Common" data-to="Rayners Lane" data-lines="Piccadilly" d="M332.2,647.1L332.2,557.6L332.2,535.2L332.2,490.5L332.2,356.2"/>
+<polyline id="e-Aldgate-Liverpool_Street-Circle" class="edge line-Circle" data-from="Aldgate" data-to="Liverpool Street" data-lines="Circle,Metropolitan" points="1027.8,647.1 1027.8,624.7"/>
+<polyline id="e-Aldgate-Liverpool_Street-Metropolitan" class="edge line-Metropolitan" data-from="Aldgate" data-to="Liverpool Street" data-lines="Circle,Metropolitan" points="1023.8,647.1 1023.8,624.7"/>
+<polyline id="e-Aldgate-Tower_Hill" class="edge line-Circle" data-from="Aldgate" data-to="Tower Hill" data-lines="Circle" points="1025.8,647.1 1025.8,669.5"/>
+<polyline id="e-Liverpool_Street-Moorgate-Circle" class="edge line-Circle" data-from="Liverpool Street" data-to="Moorgate" data-lines="Circle,Hammersmith &amp; City,Metropolitan" points="1025.8,620.7 1003.4,620.7"/>
+<polyline id="e-Liverpool_Street-Moorgate-Hammersmith___City" class="edge line-Hammersmith___City" data-from="Liverpool Street" data-to="Moorgate" data-lines="Circle,Hammersmith &amp; City,Metropolitan" points="1025.8,624.7 1003.4,624.7"/>
+<polyline id="e-Liverpool_Street-Moorgate-Metropolitan" class="edge line-Metropolitan" data-from="Liverpool Street" data-to="Moorgate" data-lines="Circle,Hammersmith &amp; City,Metropolitan" points="1025.8,628.7 1003.4,628.7"/>
+<path id="e-Liverpool_Street-Mile_End" class="edge line-Central" data-from="Liverpool Street" data-to="Mile End" data-lines="Central" d="M1025.8,624.7L1045.2,605.3A10.0,10.0 0 0 1 1052.3,602.3L1070.5,602.3L1137.6,602.3"/>
+<polyline id="e-Aldgate_East-Liverpool_Street" class="edge line-Hammersmith___City" data-from="Aldgate East" data-to="Liverpool Street" data-lines="Hammersmith &amp; City" points="1070.5,624.7 1025.8,624.7"/>
+<polyline id="e-Aldgate_East-Tower_Hill" class="edge line-District" data-from="Aldgate East" data-to="Tower Hill" data-lines="District" points="1070.5,624.7 1025.8,669.5"/>
+<path id="e-King_s_Cross_St_Pancras-Moorgate-Circle" class="edge line-Circle" data-from="King&#x27;s Cross St Pancras" data-to="Moorgate" data-lines="Circle,Hammersmith &amp; City,Metropolitan" d="M939.1,577.1L961.4,599.5A14.0,14.0 0 0 1 961.5,599.5L981.0,619.3A6.0,6.0 0 0 0 985.4,621.1L1003.4,620.7"/>
+<path id="e-King_s_Cross_St_Pancras-Moorgate-Hammersmith___City" class="edge line-Hammersmith___City" data-from="King&#x27;s Cross St Pancras" data-to="Moorgate" data-lines="Circle,Hammersmith &amp; City,Metropolitan" d="M936.3,580.0L958.6,602.3L978.1,621.8A10.0,10.0 0 0 0 985.2,624.7L1003.4,624.7"/>
+<path id="e-King_s_Cross_St_Pancras-Moorgate-Metropolitan" class="edge line-Metropolitan" data-from="King&#x27;s Cross St Pancras" data-to="Moorgate" data-lines="Circle,Hammersmith &amp; City,Metropolitan" d="M933.4,582.8L955.8,605.1A14.0,14.0 0 0 0 955.8,605.2L975.2,624.4A14.0,14.0 0 0 0 984.8,628.4L1003.4,628.7"/>
+<path id="e-King_s_Cross_St_Pancras-Finsbury_Park" class="edge line-Piccadilly" data-from="King&#x27;s Cross St Pancras" data-to="Finsbury Park" data-lines="Piccadilly" d="M936.3,580.0L936.3,557.6L936.3,539.4A10.0,10.0 0 0 1 939.2,532.3L958.6,512.9"/>
+<path id="e-King_s_Cross_St_Pancras-Holborn" class="edge line-Piccadilly" data-from="King&#x27;s Cross St Pancras" data-to="Holborn" data-lines="Piccadilly" d="M936.3,580.0L936.3,602.3L936.3,624.7L936.3,647.1"/>
+<path id="e-Finsbury_Park-King_s_Cross_St_Pancras" class="edge line-Victoria" data-from="Finsbury Park" data-to="King&#x27;s Cross St Pancras" data-lines="Victoria" d="M958.6,512.9L958.6,535.2L958.6,553.5A10.0,10.0 0 0 1 955.7,560.5L936.3,580.0"/>
+<path id="e-Finsbury_Park-Walthamstow_Central" class="edge line-Victoria" data-from="Finsbury Park" data-to="Walthamstow Central" data-lines="Victoria" d="M958.6,512.9L981.0,490.5L1003.4,468.1L1025.8,445.7"/>
+<path id="e-Finsbury_Park-Oakwood" class="edge line-Piccadilly" data-from="Finsbury Park" data-to="Oakwood" data-lines="Piccadilly" d="M958.6,512.9L958.6,468.1L958.6,423.4L958.6,378.6"/>
+<polyline id="e-Baker_Street-Bond_Street" class="edge line-Jubilee" data-from="Baker Street" data-to="Bond Street" data-lines="Jubilee" points="757.3,535.2 757.3,647.1"/>
+<polyline id="e-Baker_Street-Edgware_Road-Circle" class="edge line-Circle" data-from="Baker Street" data-to="Edgware Road" data-lines="Circle,Hammersmith &amp; City" points="755.9,533.8 733.5,556.2"/>
+<polyline id="e-Baker_Street-Edgware_Road-Hammersmith___City" class="edge line-Hammersmith___City" data-from="Baker Street" data-to="Edgware Road" data-lines="Circle,Hammersmith &amp; City" points="758.7,536.6 736.3,559.0"/>
+<path id="e-Baker_Street-Edgware_Road-2" class="edge line-Bakerloo" data-from="Baker Street" data-to="Edgware Road" data-lines="Bakerloo" d="M757.3,535.2L734.9,535.2L723.7,535.2A4.6,4.6 0 0 0 720.4,543.1L734.9,557.6"/>
+<polyline id="e-Baker_Street-Finchley_Road" class="edge line-Metropolitan" data-from="Baker Street" data-to="Finchley Road" data-lines="Metropolitan" points="757.3,535.2 757.3,468.1"/>
+<path id="e-Baker_Street-Oxford_Circus" class="edge line-Bakerloo" data-from="Baker Street" data-to="Oxford Circus" data-lines="Bakerloo" d="M757.3,535.2L779.7,557.6L799.1,577.0A10.0,10.0 0 0 1 802.0,584.1L802.0,647.1"/>
+<path id="e-Baker_Street-King_s_Cross_St_Pancras-Circle" class="edge line-Circle" data-from="Baker Street" data-to="King&#x27;s Cross St Pancras" data-lines="Circle,Hammersmith &amp; City,Metropolitan" d="M757.3,531.2L842.3,531.4A14.0,14.0 0 0 1 852.1,535.5L894.1,576.9A14.0,14.0 0 0 1 894.6,577.4L909.5,593.6A6.0,6.0 0 0 0 918.3,593.6L933.4,577.1"/>
+<path id="e-Baker_Street-King_s_Cross_St_Pancras-Hammersmith___City" class="edge line-Hammersmith___City" data-from="Baker Street" data-to="King&#x27;s Cross St Pancras" data-lines="Circle,Hammersmith &amp; City,Metropolitan" d="M757.3,535.2L842.6,535.2A10.0,10.0 0 0 1 849.7,538.2L891.5,580.0L906.8,595.3A10.0,10.0 0 0 0 921.0,595.3L936.3,580.0"/>
+<path id="e-Baker_Street-King_s_Cross_St_Pancras-Metropolitan" class="edge line-Metropolitan" data-from="Baker Street" data-to="King&#x27;s Cross St Pancras" data-lines="Circle,Hammersmith &amp; City,Metropolitan" d="M757.3,539.2L843.0,539.0A6.0,6.0 0 0 1 847.3,540.8L888.5,582.6A14.0,14.0 0 0 0 888.9,583.0L904.3,597.4A14.0,14.0 0 0 0 923.4,597.4L939.1,582.8"/>
+<polyline id="e-Bond_Street-Green_Park" class="edge line-Jubilee" data-from="Bond Street" data-to="Green Park" data-lines="Jubilee" points="757.3,647.1 757.3,691.8"/>
+<polyline id="e-Bond_Street-Oxford_Circus" class="edge line-Central" data-from="Bond Street" data-to="Oxford Circus" data-lines="Central" points="757.3,647.1 802.0,647.1"/>
+<polyline id="e-Edgware_Road-Paddington-Bakerloo" class="edge line-Bakerloo" data-from="Edgware Road" data-to="Paddington" data-lines="Bakerloo,Circle,District,Hammersmith &amp; City" points="730.7,553.4 708.3,575.7"/>
+<polyline id="e-Edgware_Road-Paddington-Circle" class="edge line-Circle" data-from="Edgware Road" data-to="Paddington" data-lines="Bakerloo,Circle,District,Hammersmith &amp; City" points="733.5,556.2 711.1,578.6"/>
+<polyline id="e-Edgware_Road-Paddington-District" class="edge line-District" data-from="Edgware Road" data-to="Paddington" data-lines="Bakerloo,Circle,District,Hammersmith &amp; City" points="736.3,559.0 714.0,581.4"/>
+<polyline id="e-Edgware_Road-Paddington-Hammersmith___City" class="edge line-Hammersmith___City" data-from="Edgware Road" data-to="Paddington" data-lines="Bakerloo,Circle,District,Hammersmith &amp; City" points="739.2,561.8 716.8,584.2"/>
+<polyline id="e-Finchley_Road-Wembley_Park" class="edge line-Metropolitan" data-from="Finchley Road" data-to="Wembley Park" data-lines="Metropolitan" points="757.3,468.1 667.8,378.6"/>
+<path id="e-Finchley_Road-Wembley_Park-2" class="edge line-Jubilee" data-from="Finchley Road" data-to="Wembley Park" data-lines="Jubilee" d="M757.3,468.1L716.7,468.1A10.0,10.0 0 0 1 709.6,465.2L670.7,426.3A10.0,10.0 0 0 1 667.8,419.2L667.8,378.6"/>
+<path id="e-Finchley_Road-Baker_Street" class="edge line-Jubilee" data-from="Finchley Road" data-to="Baker Street" data-lines="Jubilee" d="M757.3,468.1L737.8,487.6A10.0,10.0 0 0 0 734.9,494.6L734.9,508.7A10.0,10.0 0 0 0 737.8,515.8L757.3,535.2"/>
+<polyline id="e-Bank-Liverpool_Street" class="edge line-Central" data-from="Bank" data-to="Liverpool Street" data-lines="Central" points="1003.4,647.1 1025.8,624.7"/>
+<path id="e-Bank-London_Bridge" class="edge line-Northern" data-from="Bank" data-to="London Bridge" data-lines="Northern" d="M1003.4,647.1L1003.4,691.8L1003.4,759.0"/>
+<polyline id="e-Bank-Moorgate" class="edge line-Northern" data-from="Bank" data-to="Moorgate" data-lines="Northern" points="1003.4,647.1 1003.4,624.7"/>
+<path id="e-Bank-Holborn" class="edge line-Central" data-from="Bank" data-to="Holborn" data-lines="Central" d="M1003.4,647.1L981.0,647.1L958.6,647.1L936.3,647.1"/>
+<path id="e-London_Bridge-Waterloo" class="edge line-Jubilee" data-from="London Bridge" data-to="Waterloo" data-lines="Jubilee" d="M1003.4,759.0L981.0,759.0L891.5,759.0L869.1,759.0"/>
+<path id="e-Moorgate-King_s_Cross_St_Pancras" class="edge line-Northern" data-from="Moorgate" data-to="King&#x27;s Cross St Pancras" data-lines="Northern" d="M1003.4,624.7L1003.4,606.5A10.0,10.0 0 0 0 1000.5,599.4L983.9,582.9A10.0,10.0 0 0 0 976.9,580.0L936.3,580.0"/>
+<polyline id="e-Barons_Court-Earl_s_Court" class="edge line-Piccadilly" data-from="Barons Court" data-to="Earl&#x27;s Court" data-lines="Piccadilly" points="578.3,759.0 645.4,759.0"/>
+<path id="e-Barons_Court-Earl_s_Court-2" class="edge line-District" data-from="Barons Court" data-to="Earl&#x27;s Court" data-lines="District" d="M578.3,759.0L597.7,778.4A10.0,10.0 0 0 0 604.8,781.3L618.9,781.3A10.0,10.0 0 0 0 626.0,778.4L645.4,759.0"/>
+<polyline id="e-Barons_Court-Hammersmith-District" class="edge line-District" data-from="Barons Court" data-to="Hammersmith" data-lines="District,Piccadilly" points="576.9,760.4 487.4,670.9"/>
+<polyline id="e-Barons_Court-Hammersmith-Piccadilly" class="edge line-Piccadilly" data-from="Barons Court" data-to="Hammersmith" data-lines="District,Piccadilly" points="579.7,757.5 490.2,668.0"/>
+<polyline id="e-Earl_s_Court-Gloucester_Road-District" class="edge line-District" data-from="Earl&#x27;s Court" data-to="Gloucester Road" data-lines="District,Piccadilly" points="645.4,761.0 667.8,761.0"/>
+<polyline id="e-Earl_s_Court-Gloucester_Road-Piccadilly" class="edge line-Piccadilly" data-from="Earl&#x27;s Court" data-to="Gloucester Road" data-lines="District,Piccadilly" points="645.4,757.0 667.8,757.0"/>
+<polyline id="e-Earl_s_Court-High_Street_Kensington" class="edge line-District" data-from="Earl&#x27;s Court" data-to="High Street Kensington" data-lines="District" points="645.4,759.0 645.4,736.6"/>
+<polyline id="e-Earl_s_Court-Kensington__Olympia_" class="edge line-District" data-from="Earl&#x27;s Court" data-to="Kensington (Olympia)" data-lines="District" points="645.4,759.0 623.0,736.6"/>
+<polyline id="e-Hammersmith-Turnham_Green" class="edge line-Piccadilly" data-from="Hammersmith" data-to="Turnham Green" data-lines="Piccadilly" points="488.8,669.5 421.7,669.5"/>
+<path id="e-Hammersmith-Turnham_Green-2" class="edge line-District" data-from="Hammersmith" data-to="Turnham Green" data-lines="District" d="M488.8,669.5L469.4,650.0A10.0,10.0 0 0 0 462.3,647.1L448.2,647.1A10.0,10.0 0 0 0 441.1,650.0L421.7,669.5"/>
+<path id="e-Notting_Hill_Gate-Paddington-Circle" class="edge line-Circle" data-from="Notting Hill Gate" data-to="Paddington" data-lines="Circle,District" d="M644.0,645.7L666.4,623.3L688.7,600.9L711.1,578.6"/>
+<path id="e-Notting_Hill_Gate-Paddington-District" class="edge line-District" data-from="Notting Hill Gate" data-to="Paddington" data-lines="Circle,District" d="M646.8,648.5L669.2,626.1L691.6,603.8L714.0,581.4"/>
+<path id="e-Notting_Hill_Gate-North_Acton" class="edge line-Central" data-from="Notting Hill Gate" data-to="North Acton" data-lines="Central" d="M645.4,647.1L560.1,647.1A10.0,10.0 0 0 1 553.0,644.2L533.6,624.7L511.2,602.3L466.4,557.6"/>
+<path id="e-Notting_Hill_Gate-Bond_Street" class="edge line-Central" data-from="Notting Hill Gate" data-to="Bond Street" data-lines="Central" d="M645.4,647.1L667.8,647.1L690.2,647.1L757.3,647.1"/>
+<path id="e-Paddington-Kenton" class="edge line-Bakerloo" data-from="Paddington" data-to="Kenton" data-lines="Bakerloo" d="M712.5,580.0L623.0,490.5L533.6,401.0L488.8,356.2L444.1,311.5"/>
+<path id="e-Paddington-Hammersmith-Circle" class="edge line-Circle" data-from="Paddington" data-to="Hammersmith" data-lines="Circle,Hammersmith &amp; City" d="M712.5,578.0L645.4,578.0A12.0,12.0 0 0 0 645.4,578.0L582.5,578.1A12.0,12.0 0 0 0 574.1,581.6L532.2,623.3A12.0,12.0 0 0 0 532.1,623.3L487.4,668.0"/>
+<path id="e-Paddington-Hammersmith-Hammersmith___City" class="edge line-Hammersmith___City" data-from="Paddington" data-to="Hammersmith" data-lines="Circle,Hammersmith &amp; City" d="M712.5,582.0L645.4,582.0A12.0,12.0 0 0 1 645.4,582.0L582.4,581.8A8.0,8.0 0 0 0 576.7,584.2L535.0,626.1A12.0,12.0 0 0 1 535.0,626.1L490.2,670.9"/>
+<path id="e-Mile_End-Leytonstone" class="edge line-Central" data-from="Mile End" data-to="Leytonstone" data-lines="Central" d="M1137.6,602.3L1160.0,580.0L1182.4,557.6L1204.7,535.2"/>
+<path id="e-Mile_End-Aldgate_East-District" class="edge line-District" data-from="Mile End" data-to="Aldgate East" data-lines="District,Hammersmith &amp; City" d="M1136.2,600.9L1116.7,620.5A8.0,8.0 0 0 1 1111.0,622.9L1092.9,622.7A12.0,12.0 0 0 0 1092.8,622.7L1070.5,622.7"/>
+<path id="e-Mile_End-Aldgate_East-Hammersmith___City" class="edge line-Hammersmith___City" data-from="Mile End" data-to="Aldgate East" data-lines="District,Hammersmith &amp; City" d="M1139.0,603.8L1119.6,623.1A12.0,12.0 0 0 1 1111.3,626.5L1092.9,626.7A12.0,12.0 0 0 1 1092.8,626.7L1070.5,626.7"/>
+<polyline id="e-Green_Park-Oxford_Circus" class="edge line-Victoria" data-from="Green Park" data-to="Oxford Circus" data-lines="Victoria" points="757.3,691.8 802.0,647.1"/>
+<polyline id="e-Green_Park-Piccadilly_Circus" class="edge line-Piccadilly" data-from="Green Park" data-to="Piccadilly Circus" data-lines="Piccadilly" points="757.3,691.8 802.0,691.8"/>
+<polyline id="e-Green_Park-Victoria" class="edge line-Victoria" data-from="Green Park" data-to="Victoria" data-lines="Victoria" points="757.3,691.8 757.3,759.0"/>
+<polyline id="e-Green_Park-Westminster" class="edge line-Jubilee" data-from="Green Park" data-to="Westminster" data-lines="Jubilee" points="757.3,691.8 824.4,759.0"/>
+<path id="e-Green_Park-South_Kensington" class="edge line-Piccadilly" data-from="Green Park" data-to="South Kensington" data-lines="Piccadilly" d="M757.3,691.8L734.9,714.2L712.5,736.6L690.2,759.0"/>
+<polyline id="e-Oxford_Circus-Piccadilly_Circus" class="edge line-Bakerloo" data-from="Oxford Circus" data-to="Piccadilly Circus" data-lines="Bakerloo" points="802.0,647.1 802.0,691.8"/>
+<polyline id="e-Oxford_Circus-Tottenham_Court_Road" class="edge line-Central" data-from="Oxford Circus" data-to="Tottenham Court Road" data-lines="Central" points="802.0,647.1 869.1,647.1"/>
+<polyline id="e-Oxford_Circus-Warren_Street" class="edge line-Victoria" data-from="Oxford Circus" data-to="Warren Street" data-lines="Victoria" points="802.0,647.1 869.1,580.0"/>
+<polyline id="e-Brixton-Stockwell" class="edge line-Victoria" data-from="Brixton" data-to="Stockwell" data-lines="Victoria" points="891.5,893.2 869.1,870.8"/>
+<path id="e-Stockwell-South_Wimbledon" class="edge line-Northern" data-from="Stockwell" data-to="South Wimbledon" data-lines="Northern" d="M869.1,870.8L869.1,937.9L869.1,1005.1L869.1,1072.2"/>
+<path id="e-Stockwell-Victoria" class="edge line-Victoria" data-from="Stockwell" data-to="Victoria" data-lines="Victoria" d="M869.1,870.8L824.4,826.1L802.0,803.7L779.7,781.3L757.3,759.0"/>
+<path id="e-West_Ham-Mile_End-District" class="edge line-District" data-from="West Ham" data-to="Mile End" data-lines="District,Hammersmith &amp; City" d="M1204.7,600.3L1182.4,600.3L1160.0,600.3L1137.6,600.3"/>
+<path id="e-West_Ham-Mile_End-Hammersmith___City" class="edge line-Hammersmith___City" data-from="West Ham" data-to="Mile End" data-lines="District,Hammersmith &amp; City" d="M1204.7,604.3L1182.4,604.3L1160.0,604.3L1137.6,604.3"/>
+<path id="e-West_Ham-London_Bridge" class="edge line-Jubilee" data-from="West Ham" data-to="London Bridge" data-lines="Jubilee" d="M1204.7,602.3L1160.0,647.1L1051.1,756.0A10.0,10.0 0 0 1 1044.0,759.0L1003.4,759.0"/>
+<path id="e-West_Ham-Barking-District" class="edge line-District" data-from="West Ham" data-to="Barking" data-lines="District,Hammersmith &amp; City" d="M1204.7,600.3L1227.1,600.3L1249.5,600.3L1271.9,600.3"/>
+<path id="e-West_Ham-Barking-Hammersmith___City" class="edge line-Hammersmith___City" data-from="West Ham" data-to="Barking" data-lines="District,Hammersmith &amp; City" d="M1204.7,604.3L1227.1,604.3L1249.5,604.3L1271.9,604.3"/>
+<path id="e-Burnt_Oak-Camden_Town" class="edge line-Northern" data-from="Burnt Oak" data-to="Camden Town" data-lines="Northern" d="M712.5,311.5L779.7,378.6L846.8,445.7L913.9,512.9"/>
+<polyline id="e-Camden_Town-Euston" class="edge line-Northern" data-from="Camden Town" data-to="Euston" data-lines="Northern" points="913.9,512.9 913.9,580.0"/>
+<path id="e-Camden_Town-Euston-2" class="edge line-Northern" data-from="Camden Town" data-to="Euston" data-lines="Northern" d="M913.9,512.9L894.4,532.3A10.0,10.0 0 0 0 891.5,539.4L891.5,553.5A10.0,10.0 0 0 0 894.4,560.5L913.9,580.0"/>
+<polyline id="e-Euston-King_s_Cross_St_Pancras-Northern" class="edge line-Northern" data-from="Euston" data-to="King&#x27;s Cross St Pancras" data-lines="Northern,Victoria" points="913.9,582.0 936.3,582.0"/>
+<polyline id="e-Euston-King_s_Cross_St_Pancras-Victoria" class="edge line-Victoria" data-from="Euston" data-to="King&#x27;s Cross St Pancras" data-lines="Northern,Victoria" points="913.9,578.0 936.3,578.0"/>
+<path id="e-Euston-Warren_Street-Northern" class="edge line-Northern" data-from="Euston" data-to="Warren Street" data-lines="Northern,Victoria" d="M913.9,582.0L891.5,582.0L869.1,582.0"/>
+<path id="e-Euston-Warren_Street-Victoria" class="edge line-Victoria" data-from="Euston" data-to="Warren Street" data-lines="Northern,Victoria" d="M913.9,578.0L891.5,578.0L869.1,578.0"/>
+<path id="e-Canons_Park-Wembley_Park" class="edge line-Jubilee" data-from="Canons Park" data-to="Wembley Park" data-lines="Jubilee" d="M667.8,311.5L667.8,333.9L667.8,356.2L667.8,378.6"/>
+<polyline id="e-Holborn-Tottenham_Court_Road" class="edge line-Central" data-from="Holborn" data-to="Tottenham Court Road" data-lines="Central" points="936.3,647.1 869.1,647.1"/>
+<path id="e-Holborn-Leicester_Square" class="edge line-Piccadilly" data-from="Holborn" data-to="Leicester Square" data-lines="Piccadilly" d="M936.3,647.1L913.9,669.5L894.4,688.9A10.0,10.0 0 0 1 887.4,691.8L824.4,691.8"/>
+<polyline id="e-Charing_Cross-Embankment-Bakerloo" class="edge line-Bakerloo" data-from="Charing Cross" data-to="Embankment" data-lines="Bakerloo,Northern" points="825.8,712.8 848.2,735.2"/>
+<polyline id="e-Charing_Cross-Embankment-Northern" class="edge line-Northern" data-from="Charing Cross" data-to="Embankment" data-lines="Bakerloo,Northern" points="823.0,715.6 845.4,738.0"/>
+<polyline id="e-Charing_Cross-Leicester_Square" class="edge line-Northern" data-from="Charing Cross" data-to="Leicester Square" data-lines="Northern" points="824.4,714.2 824.4,691.8"/>
+<polyline id="e-Charing_Cross-Piccadilly_Circus" class="edge line-Bakerloo" data-from="Charing Cross" data-to="Piccadilly Circus" data-lines="Bakerloo" points="824.4,714.2 802.0,691.8"/>
+<polyline id="e-Embankment-Waterloo-Bakerloo" class="edge line-Bakerloo" data-from="Embankment" data-to="Waterloo" data-lines="Bakerloo,Northern" points="848.2,735.2 870.6,757.5"/>
+<polyline id="e-Embankment-Waterloo-Northern" class="edge line-Northern" data-from="Embankment" data-to="Waterloo" data-lines="Bakerloo,Northern" points="845.4,738.0 867.7,760.4"/>
+<polyline id="e-Embankment-Westminster-Circle" class="edge line-Circle" data-from="Embankment" data-to="Westminster" data-lines="Circle,District" points="848.2,738.0 825.8,760.4"/>
+<polyline id="e-Embankment-Westminster-District" class="edge line-District" data-from="Embankment" data-to="Westminster" data-lines="Circle,District" points="845.4,735.2 823.0,757.5"/>
+<path id="e-Embankment-Tower_Hill-Circle" class="edge line-Circle" data-from="Embankment" data-to="Tower Hill" data-lines="Circle,District" d="M846.8,738.6L891.5,738.6A12.0,12.0 0 0 0 891.5,738.6L954.4,738.4A12.0,12.0 0 0 0 962.9,735.0L1004.8,693.3A12.0,12.0 0 0 0 1004.8,693.2L1027.2,670.9"/>
+<path id="e-Embankment-Tower_Hill-District" class="edge line-District" data-from="Embankment" data-to="Tower Hill" data-lines="Circle,District" d="M846.8,734.6L891.5,734.6A12.0,12.0 0 0 1 891.5,734.6L954.6,734.7A8.0,8.0 0 0 0 960.2,732.4L1002.0,690.4A12.0,12.0 0 0 1 1002.0,690.4L1024.3,668.0"/>
+<polyline id="e-Leicester_Square-Piccadilly_Circus" class="edge line-Piccadilly" data-from="Leicester Square" data-to="Piccadilly Circus" data-lines="Piccadilly" points="824.4,691.8 802.0,691.8"/>
+<polyline id="e-Leicester_Square-Tottenham_Court_Road" class="edge line-Northern" data-from="Leicester Square" data-to="Tottenham Court Road" data-lines="Northern" points="824.4,691.8 869.1,647.1"/>
+<path id="e-Moor_Park-Chalfont___Latimer" class="edge line-Metropolitan" data-from="Moor Park" data-to="Chalfont &amp; Latimer" data-lines="Metropolitan" d="M265.1,222.0L242.7,199.6L220.3,177.3L198.0,154.9"/>
+<path id="e-Moor_Park-Watford" class="edge line-Metropolitan" data-from="Moor Park" data-to="Watford" data-lines="Metropolitan" d="M265.1,222.0L265.1,199.6L265.1,177.3L265.1,154.9"/>
+<path id="e-Moor_Park-Harrow-on-the-Hill" class="edge line-Metropolitan" data-from="Moor Park" data-to="Harrow-on-the-Hill" data-lines="Metropolitan" d="M265.1,222.0L309.8,266.8L354.6,311.5L399.3,356.2"/>
+<path id="e-Theydon_Bois-Woodford" class="edge line-Central" data-from="Theydon Bois" data-to="Woodford" data-lines="Central" d="M1271.9,378.6L1249.5,401.0L1227.1,423.4L1204.7,445.7"/>
+<polyline id="e-Ealing_Broadway-Ealing_Common" class="edge line-District" data-from="Ealing Broadway" data-to="Ealing Common" data-lines="District" points="309.8,624.7 332.2,647.1"/>
+<polyline id="e-Gloucester_Road-High_Street_Kensington" class="edge line-Circle" data-from="Gloucester Road" data-to="High Street Kensington" data-lines="Circle" points="667.8,759.0 645.4,736.6"/>
+<polyline id="e-Gloucester_Road-South_Kensington-Circle" class="edge line-Circle" data-from="Gloucester Road" data-to="South Kensington" data-lines="Circle,District,Piccadilly" points="667.8,763.0 690.2,763.0"/>
+<polyline id="e-Gloucester_Road-South_Kensington-District" class="edge line-District" data-from="Gloucester Road" data-to="South Kensington" data-lines="Circle,District,Piccadilly" points="667.8,759.0 690.2,759.0"/>
+<polyline id="e-Gloucester_Road-South_Kensington-Piccadilly" class="edge line-Piccadilly" data-from="Gloucester Road" data-to="South Kensington" data-lines="Circle,District,Piccadilly" points="667.8,755.0 690.2,755.0"/>
+<polyline id="e-High_Street_Kensington-Notting_Hill_Gate-Circle" class="edge line-Circle" data-from="High Street Kensington" data-to="Notting Hill Gate" data-lines="Circle,District" points="643.4,736.6 643.4,647.1"/>
+<polyline id="e-High_Street_Kensington-Notting_Hill_Gate-District" class="edge line-District" data-from="High Street Kensington" data-to="Notting Hill Gate" data-lines="Circle,District" points="647.4,736.6 647.4,647.1"/>
+<polyline id="e-North_Acton-West_Acton" class="edge line-Central" data-from="North Acton" data-to="West Acton" data-lines="Central" points="466.4,557.6 444.1,580.0"/>
+<path id="e-Rayners_Lane-Harrow-on-the-Hill" class="edge line-Metropolitan" data-from="Rayners Lane" data-to="Harrow-on-the-Hill" data-lines="Metropolitan" d="M332.2,356.2L354.6,356.2L376.9,356.2L399.3,356.2"/>
+<path id="e-Kennington-Nine_Elms" class="edge line-Northern" data-from="Kennington" data-to="Nine Elms" data-lines="Northern" d="M869.1,803.7L802.0,803.7L779.7,803.7"/>
+<polyline id="e-Kennington-Waterloo" class="edge line-Northern" data-from="Kennington" data-to="Waterloo" data-lines="Northern" points="869.1,803.7 869.1,759.0"/>
+<path id="e-Kennington-London_Bridge" class="edge line-Northern" data-from="Kennington" data-to="London Bridge" data-lines="Northern" d="M869.1,803.7L954.5,803.7A10.0,10.0 0 0 0 961.6,800.8L981.0,781.3L1003.4,759.0"/>
+<path id="e-Kennington-Stockwell" class="edge line-Northern" data-from="Kennington" data-to="Stockwell" data-lines="Northern" d="M869.1,803.7L869.1,826.1L869.1,848.4L869.1,870.8"/>
+<polyline id="e-Waterloo-Westminster" class="edge line-Jubilee" data-from="Waterloo" data-to="Westminster" data-lines="Jubilee" points="869.1,759.0 824.4,759.0"/>
+<path id="e-South_Kensington-Victoria-Circle" class="edge line-Circle" data-from="South Kensington" data-to="Victoria" data-lines="Circle,District" d="M690.2,761.0L712.5,761.0L734.9,761.0L757.3,761.0"/>
+<path id="e-South_Kensington-Victoria-District" class="edge line-District" data-from="South Kensington" data-to="Victoria" data-lines="Circle,District" d="M690.2,757.0L712.5,757.0L734.9,757.0L757.3,757.0"/>
+<path id="e-Tottenham_Court_Road-Warren_Street" class="edge line-Northern" data-from="Tottenham Court Road" data-to="Warren Street" data-lines="Northern" d="M869.1,647.1L869.1,624.7L869.1,602.3L869.1,580.0"/>
+<path id="e-Victoria-Westminster-Circle" class="edge line-Circle" data-from="Victoria" data-to="Westminster" data-lines="Circle,District" d="M757.3,761.0L779.7,761.0L802.0,761.0L824.4,761.0"/>
+<path id="e-Victoria-Westminster-District" class="edge line-District" data-from="Victoria" data-to="Westminster" data-lines="Circle,District" d="M757.3,757.0L779.7,757.0L802.0,757.0L824.4,757.0"/>
+<path id="e-Harrow-on-the-Hill-Wembley_Park" class="edge line-Metropolitan" data-from="Harrow-on-the-Hill" data-to="Wembley Park" data-lines="Metropolitan" d="M399.3,356.2L421.7,356.2L488.8,356.2L641.3,356.2A10.0,10.0 0 0 1 648.3,359.2L667.8,378.6"/>
+<path id="e-Hillingdon-Rayners_Lane-Metropolitan" class="edge line-Metropolitan" data-from="Hillingdon" data-to="Rayners Lane" data-lines="Metropolitan,Piccadilly" d="M198.0,358.2L242.7,358.2L287.5,358.2L332.2,358.2"/>
+<path id="e-Hillingdon-Rayners_Lane-Piccadilly" class="edge line-Piccadilly" data-from="Hillingdon" data-to="Rayners Lane" data-lines="Metropolitan,Piccadilly" d="M198.0,354.2L242.7,354.2L287.5,354.2L332.2,354.2"/>
+<path id="e-Richmond-Turnham_Green" class="edge line-District" data-from="Richmond" data-to="Turnham Green" data-lines="District" d="M421.7,736.6L421.7,714.2L421.7,691.8L421.7,669.5"/>
+<polyline id="e-Lambeth_North-Waterloo" class="edge line-Bakerloo" data-from="Lambeth North" data-to="Waterloo" data-lines="Bakerloo" points="891.5,781.3 869.1,759.0"/>
+<path id="e-Leytonstone-Woodford" class="edge line-Central" data-from="Leytonstone" data-to="Woodford" data-lines="Central" d="M1204.7,535.2L1284.2,535.2A10.0,10.0 0 0 0 1294.2,525.2L1294.2,455.7A10.0,10.0 0 0 0 1284.2,445.7L1204.7,445.7"/>
+<path id="e-Leytonstone-Woodford-2" class="edge line-Central" data-from="Leytonstone" data-to="Woodford" data-lines="Central" d="M1204.7,535.2L1204.7,512.9L1204.7,490.5L1204.7,445.7"/>
+<path id="e-Ruislip_Gardens-North_Acton" class="edge line-Central" data-from="Ruislip Gardens" data-to="North Acton" data-lines="Central" d="M220.3,557.6L265.1,557.6L309.8,557.6L332.2,557.6L466.4,557.6"/>
+<path id="e-Totteridge___Whetstone-Camden_Town" class="edge line-Northern" data-from="Totteridge &amp; Whetstone" data-to="Camden Town" data-lines="Northern" d="M913.9,311.5L913.9,378.6L913.9,445.7L913.9,512.9"/>
+<path id="e-Upminster-Barking" class="edge line-District" data-from="Upminster" data-to="Barking" data-lines="District" d="M1473.2,602.3L1406.1,602.3L1339.0,602.3L1271.9,602.3"/>
+<path id="e-Wimbledon-Earl_s_Court" class="edge line-District" data-from="Wimbledon" data-to="Earl&#x27;s Court" data-lines="District" d="M645.4,960.3L645.4,893.2L645.4,826.1L645.4,759.0"/>
+</g>
+<g id="nodes">
+<use id="n-Acton_Town" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(354.6 669.5) scale(1.00)" class="node kind-interchange" data-label="Acton Town"/>
+<use id="n-Ealing_Common" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(332.2 647.1) scale(1.00)" class="node kind-interchange" data-label="Ealing Common"/>
+<use id="n-Turnham_Green" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(421.7 669.5) scale(1.00)" class="node kind-interchange" data-label="Turnham Green"/>
+<use id="n-Aldgate" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(1025.8 647.1) scale(1.00)" class="node kind-interchange" data-label="Aldgate"/>
+<use id="n-Liverpool_Street" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(1025.8 624.7) scale(1.31)" class="node kind-interchange" data-label="Liverpool Street"/>
+<use id="n-Tower_Hill" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(1025.8 669.5) scale(1.00)" class="node kind-interchange" data-label="Tower Hill"/>
+<use id="n-Aldgate_East" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(1070.5 624.7) scale(1.00)" class="node kind-interchange" data-label="Aldgate East"/>
+<use id="n-King_s_Cross_St_Pancras" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(936.3 580.0) scale(1.31)" class="node kind-interchange" data-label="King&#x27;s Cross St Pancras"/>
+<use id="n-Finsbury_Park" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(958.6 512.9) scale(1.00)" class="node kind-interchange" data-label="Finsbury Park"/>
+<use id="n-Baker_Street" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(757.3 535.2) scale(1.31)" class="node kind-interchange" data-label="Baker Street"/>
+<use id="n-Bond_Street" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(757.3 647.1) scale(1.00)" class="node kind-interchange" data-label="Bond Street"/>
+<use id="n-Edgware_Road" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(734.9 557.6) scale(1.62)" class="node kind-interchange" data-label="Edgware Road"/>
+<use id="n-Finchley_Road" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(757.3 468.1) scale(1.00)" class="node kind-interchange" data-label="Finchley Road"/>
+<use id="n-Bank" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(1003.4 647.1) scale(1.00)" class="node kind-interchange" data-label="Bank"/>
+<use id="n-London_Bridge" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(1003.4 759.0) scale(1.00)" class="node kind-interchange" data-label="London Bridge"/>
+<use id="n-Moorgate" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(1003.4 624.7) scale(1.31)" class="node kind-interchange" data-label="Moorgate"/>
+<use id="n-Barking" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(1271.9 602.3) scale(1.00)" class="node kind-interchange" data-label="Barking"/>
+<use id="n-Barons_Court" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(578.3 759.0) scale(1.00)" class="node kind-interchange" data-label="Barons Court"/>
+<use id="n-Earl_s_Court" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(645.4 759.0) scale(1.00)" class="node kind-interchange" data-label="Earl&#x27;s Court"/>
+<use id="n-Hammersmith" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(488.8 669.5) scale(1.00)" class="node kind-interchange" data-label="Hammersmith"/>
+<use id="n-Notting_Hill_Gate" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(645.4 647.1) scale(1.00)" class="node kind-interchange" data-label="Notting Hill Gate"/>
+<use id="n-Paddington" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(712.5 580.0) scale(1.62)" class="node kind-interchange" data-label="Paddington"/>
+<use id="n-Mile_End" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(1137.6 602.3) scale(1.00)" class="node kind-interchange" data-label="Mile End"/>
+<use id="n-Walthamstow_Central" href="#sym-station" xlink:href="#sym-station" x="1025.8" y="445.7" class="node kind-station" data-label="Walthamstow Central"/>
+<use id="n-Green_Park" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(757.3 691.8) scale(1.00)" class="node kind-interchange" data-label="Green Park"/>
+<use id="n-Oxford_Circus" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(802.0 647.1) scale(1.00)" class="node kind-interchange" data-label="Oxford Circus"/>
+<use id="n-Brixton" href="#sym-station" xlink:href="#sym-station" x="891.5" y="893.2" class="node kind-station" data-label="Brixton"/>
+<use id="n-Stockwell" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(869.1 870.8) scale(1.00)" class="node kind-interchange" data-label="Stockwell"/>
+<use id="n-West_Ham" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(1204.7 602.3) scale(1.00)" class="node kind-interchange" data-label="West Ham"/>
+<use id="n-Woodford" href="#sym-station" xlink:href="#sym-station" x="1204.7" y="445.7" class="node kind-station" data-label="Woodford"/>
+<use id="n-Burnt_Oak" href="#sym-station" xlink:href="#sym-station" x="712.5" y="311.5" class="node kind-station" data-label="Burnt Oak"/>
+<use id="n-Camden_Town" href="#sym-station" xlink:href="#sym-station" x="913.9" y="512.9" class="node kind-station" data-label="Camden Town"/>
+<use id="n-Euston" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(913.9 580.0) scale(1.00)" class="node kind-interchange" data-label="Euston"/>
+<use id="n-Canons_Park" href="#sym-station" xlink:href="#sym-station" x="667.8" y="311.5" class="node kind-station" data-label="Canons Park"/>
+<use id="n-Chalfont___Latimer" href="#sym-station" xlink:href="#sym-station" x="198.0" y="154.9" class="node kind-station" data-label="Chalfont &amp; Latimer"/>
+<use id="n-Holborn" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(936.3 647.1) scale(1.00)" class="node kind-interchange" data-label="Holborn"/>
+<use id="n-Charing_Cross" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(824.4 714.2) scale(1.00)" class="node kind-interchange" data-label="Charing Cross"/>
+<use id="n-Embankment" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(846.8 736.6) scale(1.00)" class="node kind-interchange" data-label="Embankment"/>
+<use id="n-Leicester_Square" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(824.4 691.8) scale(1.00)" class="node kind-interchange" data-label="Leicester Square"/>
+<use id="n-Piccadilly_Circus" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(802.0 691.8) scale(1.00)" class="node kind-interchange" data-label="Piccadilly Circus"/>
+<use id="n-South_Wimbledon" href="#sym-station" xlink:href="#sym-station" x="869.1" y="1072.2" class="node kind-station" data-label="South Wimbledon"/>
+<use id="n-Moor_Park" href="#sym-station" xlink:href="#sym-station" x="265.1" y="222.0" class="node kind-station" data-label="Moor Park"/>
+<use id="n-Watford" href="#sym-station" xlink:href="#sym-station" x="265.1" y="154.9" class="node kind-station" data-label="Watford"/>
+<use id="n-Theydon_Bois" href="#sym-station" xlink:href="#sym-station" x="1271.9" y="378.6" class="node kind-station" data-label="Theydon Bois"/>
+<use id="n-Ealing_Broadway" href="#sym-station" xlink:href="#sym-station" x="309.8" y="624.7" class="node kind-station" data-label="Ealing Broadway"/>
+<use id="n-Gloucester_Road" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(667.8 759.0) scale(1.31)" class="node kind-interchange" data-label="Gloucester Road"/>
+<use id="n-High_Street_Kensington" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(645.4 736.6) scale(1.00)" class="node kind-interchange" data-label="High Street Kensington"/>
+<use id="n-Kensington__Olympia_" href="#sym-station" xlink:href="#sym-station" x="623.0" y="736.6" class="node kind-station" data-label="Kensington (Olympia)"/>
+<use id="n-North_Acton" href="#sym-station" xlink:href="#sym-station" x="466.4" y="557.6" class="node kind-station" data-label="North Acton"/>
+<use id="n-Rayners_Lane" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(332.2 356.2) scale(1.00)" class="node kind-interchange" data-label="Rayners Lane"/>
+<use id="n-Kennington" href="#sym-station" xlink:href="#sym-station" x="869.1" y="803.7" class="node kind-station" data-label="Kennington"/>
+<use id="n-Waterloo" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(869.1 759.0) scale(1.00)" class="node kind-interchange" data-label="Waterloo"/>
+<use id="n-Westminster" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(824.4 759.0) scale(1.00)" class="node kind-interchange" data-label="Westminster"/>
+<use id="n-Warren_Street" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(869.1 580.0) scale(1.00)" class="node kind-interchange" data-label="Warren Street"/>
+<use id="n-Wembley_Park" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(667.8 378.6) scale(1.00)" class="node kind-interchange" data-label="Wembley Park"/>
+<use id="n-South_Kensington" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(690.2 759.0) scale(1.31)" class="node kind-interchange" data-label="South Kensington"/>
+<use id="n-Tottenham_Court_Road" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(869.1 647.1) scale(1.00)" class="node kind-interchange" data-label="Tottenham Court Road"/>
+<use id="n-Victoria" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(757.3 759.0) scale(1.00)" class="node kind-interchange" data-label="Victoria"/>
+<use id="n-Harrow-on-the-Hill" href="#sym-station" xlink:href="#sym-station" x="399.3" y="356.2" class="node kind-station" data-label="Harrow-on-the-Hill"/>
+<use id="n-Heathrow_Terminals_2___3" href="#sym-station" xlink:href="#sym-station" x="153.2" y="669.5" class="node kind-station" data-label="Heathrow Terminals 2 &amp; 3"/>
+<use id="n-Hillingdon" href="#sym-interchange" xlink:href="#sym-interchange" transform="translate(198.0 356.2) scale(1.00)" class="node kind-interchange" data-label="Hillingdon"/>
+<use id="n-Nine_Elms" href="#sym-station" xlink:href="#sym-station" x="779.7" y="803.7" class="node kind-station" data-label="Nine Elms"/>
+<use id="n-Kenton" href="#sym-station" xlink:href="#sym-station" x="444.1" y="311.5" class="node kind-station" data-label="Kenton"/>
+<use id="n-Richmond" href="#sym-station" xlink:href="#sym-station" x="421.7" y="736.6" class="node kind-station" data-label="Richmond"/>
+<use id="n-Lambeth_North" href="#sym-station" xlink:href="#sym-station" x="891.5" y="781.3" class="node kind-station" data-label="Lambeth North"/>
+<use id="n-Leytonstone" href="#sym-station" xlink:href="#sym-station" x="1204.7" y="535.2" class="node kind-station" data-label="Leytonstone"/>
+<use id="n-West_Acton" href="#sym-station" xlink:href="#sym-station" x="444.1" y="580.0" class="node kind-station" data-label="West Acton"/>
+<use id="n-Oakwood" href="#sym-station" xlink:href="#sym-station" x="958.6" y="378.6" class="node kind-station" data-label="Oakwood"/>
+<use id="n-Ruislip_Gardens" href="#sym-station" xlink:href="#sym-station" x="220.3" y="557.6" class="node kind-station" data-label="Ruislip Gardens"/>
+<use id="n-Totteridge___Whetstone" href="#sym-station" xlink:href="#sym-station" x="913.9" y="311.5" class="node kind-station" data-label="Totteridge &amp; Whetstone"/>
+<use id="n-Upminster" href="#sym-station" xlink:href="#sym-station" x="1473.2" y="602.3" class="node kind-station" data-label="Upminster"/>
+<use id="n-Wimbledon" href="#sym-station" xlink:href="#sym-station" x="645.4" y="960.3" class="node kind-station" data-label="Wimbledon"/>
+<line id="n-Chiswick_Park" class="node via tick line-District" data-label="Chiswick Park" x1="388.1" y1="691.8" x2="388.1" y2="697.4"/>
+<line id="n-South_Ealing" class="node via tick line-Piccadilly" data-label="South Ealing" x1="332.2" y1="669.5" x2="332.2" y2="663.9"/>
+<line id="n-Northfields" class="node via tick line-Piccadilly" data-label="Northfields" x1="309.8" y1="669.5" x2="309.8" y2="663.9"/>
+<line id="n-Boston_Manor" class="node via tick line-Piccadilly" data-label="Boston Manor" x1="287.5" y1="669.5" x2="287.5" y2="663.9"/>
+<line id="n-Osterley" class="node via tick line-Piccadilly" data-label="Osterley" x1="265.1" y1="669.5" x2="265.1" y2="663.9"/>
+<line id="n-Hounslow_East" class="node via tick line-Piccadilly" data-label="Hounslow East" x1="242.7" y1="669.5" x2="242.7" y2="663.9"/>
+<line id="n-Hounslow_Central" class="node via tick line-Piccadilly" data-label="Hounslow Central" x1="220.3" y1="669.5" x2="220.3" y2="663.9"/>
+<line id="n-Hounslow_West" class="node via tick line-Piccadilly" data-label="Hounslow West" x1="198.0" y1="669.5" x2="198.0" y2="663.9"/>
+<line id="n-Hatton_Cross" class="node via tick line-Piccadilly" data-label="Hatton Cross" x1="175.6" y1="669.5" x2="175.6" y2="663.9"/>
+<line id="n-North_Ealing" class="node via tick line-Piccadilly" data-label="North Ealing" x1="332.2" y1="605.5" x2="337.8" y2="605.5"/>
+<line id="n-Park_Royal" class="node via tick line-Piccadilly" data-label="Park Royal" x1="332.2" y1="564.0" x2="337.8" y2="564.0"/>
+<line id="n-Alperton" class="node via tick line-Piccadilly" data-label="Alperton" x1="332.2" y1="522.4" x2="337.8" y2="522.4"/>
+<line id="n-Sudbury_Town" class="node via tick line-Piccadilly" data-label="Sudbury Town" x1="332.2" y1="480.9" x2="337.8" y2="480.9"/>
+<line id="n-Sudbury_Hill" class="node via tick line-Piccadilly" data-label="Sudbury Hill" x1="332.2" y1="439.3" x2="337.8" y2="439.3"/>
+<line id="n-South_Harrow" class="node via tick line-Piccadilly" data-label="South Harrow" x1="332.2" y1="397.8" x2="337.8" y2="397.8"/>
+<line id="n-Bethnal_Green" class="node via tick line-Central" data-label="Bethnal Green" x1="1077.1" y1="602.3" x2="1077.1" y2="607.9"/>
+<line id="n-Farringdon" class="node via tick line-Metropolitan" data-label="Farringdon" x1="953.6" y1="603.0" x2="949.7" y2="606.9"/>
+<line id="n-Barbican" class="node via tick line-Metropolitan" data-label="Barbican" x1="973.8" y1="623.2" x2="969.9" y2="627.1"/>
+<line id="n-Caledonian_Road" class="node via tick line-Piccadilly" data-label="Caledonian Road" x1="936.3" y1="560.9" x2="941.9" y2="560.9"/>
+<line id="n-Holloway_Road" class="node via tick line-Piccadilly" data-label="Holloway Road" x1="936.3" y1="541.8" x2="941.9" y2="541.8"/>
+<line id="n-Arsenal" class="node via tick line-Piccadilly" data-label="Arsenal" x1="945.1" y1="526.4" x2="949.1" y2="530.3"/>
+<line id="n-Russell_Square" class="node via tick line-Piccadilly" data-label="Russell Square" x1="936.3" y1="613.5" x2="930.7" y2="613.5"/>
+<line id="n-Highbury___Islington" class="node via tick line-Victoria" data-label="Highbury &amp; Islington" x1="958.6" y1="551.0" x2="953.0" y2="551.0"/>
+<line id="n-Seven_Sisters" class="node via tick line-Victoria" data-label="Seven Sisters" x1="975.4" y1="496.1" x2="979.4" y2="500.0"/>
+<line id="n-Tottenham_Hale" class="node via tick line-Victoria" data-label="Tottenham Hale" x1="992.2" y1="479.3" x2="996.2" y2="483.3"/>
+<line id="n-Blackhorse_Road" class="node via tick line-Victoria" data-label="Blackhorse Road" x1="1009.0" y1="462.5" x2="1012.9" y2="466.5"/>
+<line id="n-Manor_House" class="node via tick line-Piccadilly" data-label="Manor House" x1="958.6" y1="493.7" x2="964.2" y2="493.7"/>
+<line id="n-Turnpike_Lane" class="node via tick line-Piccadilly" data-label="Turnpike Lane" x1="958.6" y1="474.5" x2="964.2" y2="474.5"/>
+<line id="n-Wood_Green" class="node via tick line-Piccadilly" data-label="Wood Green" x1="958.6" y1="455.3" x2="964.2" y2="455.3"/>
+<line id="n-Bounds_Green" class="node via tick line-Piccadilly" data-label="Bounds Green" x1="958.6" y1="436.1" x2="964.2" y2="436.1"/>
+<line id="n-Arnos_Grove" class="node via tick line-Piccadilly" data-label="Arnos Grove" x1="958.6" y1="417.0" x2="964.2" y2="417.0"/>
+<line id="n-Southgate" class="node via tick line-Piccadilly" data-label="Southgate" x1="958.6" y1="397.8" x2="964.2" y2="397.8"/>
+<line id="n-Marylebone" class="node via tick line-Bakerloo" data-label="Marylebone" x1="720.4" y1="536.8" x2="716.8" y2="532.5"/>
+<line id="n-Regent_s_Park" class="node via tick line-Bakerloo" data-label="Regent&#x27;s Park" x1="801.7" y1="581.9" x2="796.2" y2="582.8"/>
+<line id="n-Great_Portland_Street" class="node via tick line-Metropolitan" data-label="Great Portland Street" x1="829.3" y1="539.2" x2="829.3" y2="544.8"/>
+<line id="n-Euston_Square" class="node via tick line-Metropolitan" data-label="Euston Square" x1="882.5" y1="576.6" x2="878.6" y2="580.6"/>
+<line id="n-West_Hampstead" class="node via tick line-Jubilee" data-label="West Hampstead" x1="731.8" y1="468.1" x2="731.8" y2="462.5"/>
+<line id="n-Kilburn" class="node via tick line-Jubilee" data-label="Kilburn" x1="708.2" y1="463.7" x2="712.1" y2="459.8"/>
+<line id="n-Willesden_Green" class="node via tick line-Jubilee" data-label="Willesden Green" x1="690.2" y1="445.7" x2="694.1" y2="441.8"/>
+<line id="n-Dollis_Hill" class="node via tick line-Jubilee" data-label="Dollis Hill" x1="672.2" y1="427.7" x2="676.1" y2="423.8"/>
+<line id="n-Neasden" class="node via tick line-Jubilee" data-label="Neasden" x1="667.8" y1="404.1" x2="673.4" y2="404.1"/>
+<line id="n-Swiss_Cottage" class="node via tick line-Jubilee" data-label="Swiss Cottage" x1="737.2" y1="488.4" x2="732.8" y2="485.0"/>
+<line id="n-St__John_s_Wood" class="node via tick line-Jubilee" data-label="St. John&#x27;s Wood" x1="737.2" y1="515.0" x2="732.8" y2="518.4"/>
+<line id="n-St__Paul_s" class="node via tick line-Central" data-label="St. Paul&#x27;s" x1="981.0" y1="647.1" x2="981.0" y2="641.5"/>
+<line id="n-Chancery_Lane" class="node via tick line-Central" data-label="Chancery Lane" x1="958.6" y1="647.1" x2="958.6" y2="641.5"/>
+<line id="n-Southwark" class="node via tick line-Jubilee" data-label="Southwark" x1="936.3" y1="759.0" x2="936.3" y2="753.4"/>
+<line id="n-Old_Street" class="node via tick line-Northern" data-label="Old Street" x1="995.9" y1="594.9" x2="999.9" y2="590.9"/>
+<line id="n-Angel" class="node via tick line-Northern" data-label="Angel" x1="969.2" y1="580.0" x2="969.2" y2="574.4"/>
+<line id="n-West_Kensington" class="node via tick line-District" data-label="West Kensington" x1="611.9" y1="781.3" x2="611.9" y2="786.9"/>
+<line id="n-Ravenscourt_Park" class="node via tick line-District" data-label="Ravenscourt Park" x1="468.5" y1="649.4" x2="471.9" y2="644.9"/>
+<line id="n-Stamford_Brook" class="node via tick line-District" data-label="Stamford Brook" x1="442.0" y1="649.4" x2="438.6" y2="644.9"/>
+<line id="n-Bayswater" class="node via tick line-District" data-label="Bayswater" x1="680.4" y1="614.9" x2="684.4" y2="618.9"/>
+<line id="n-Holland_Park" class="node via tick line-Central" data-label="Holland Park" x1="602.2" y1="647.1" x2="602.2" y2="641.5"/>
+<line id="n-Shepherd_s_Bush" class="node via tick line-Central" data-label="Shepherd&#x27;s Bush" x1="559.0" y1="646.9" x2="559.7" y2="641.4"/>
+<line id="n-White_City" class="node via tick line-Central" data-label="White City" x1="527.5" y1="618.7" x2="531.5" y2="614.7"/>
+<line id="n-East_Acton" class="node via tick line-Central" data-label="East Acton" x1="497.0" y1="588.2" x2="500.9" y2="584.2"/>
+<line id="n-Queensway" class="node via tick line-Central" data-label="Queensway" x1="673.4" y1="647.1" x2="673.4" y2="652.7"/>
+<line id="n-Lancaster_Gate" class="node via tick line-Central" data-label="Lancaster Gate" x1="701.3" y1="647.1" x2="701.3" y2="652.7"/>
+<line id="n-Marble_Arch" class="node via tick line-Central" data-label="Marble Arch" x1="729.3" y1="647.1" x2="729.3" y2="652.7"/>
+<line id="n-Warwick_Avenue" class="node via tick line-Bakerloo" data-label="Warwick Avenue" x1="690.2" y1="557.6" x2="694.1" y2="553.6"/>
+<line id="n-Maida_Vale" class="node via tick line-Bakerloo" data-label="Maida Vale" x1="667.8" y1="535.2" x2="671.8" y2="531.3"/>
+<line id="n-Kilburn_Park" class="node via tick line-Bakerloo" data-label="Kilburn Park" x1="645.4" y1="512.9" x2="649.4" y2="508.9"/>
+<line id="n-Queen_s_Park" class="node via tick line-Bakerloo" data-label="Queen&#x27;s Park" x1="623.0" y1="490.5" x2="627.0" y2="486.5"/>
+<line id="n-Kensal_Green" class="node via tick line-Bakerloo" data-label="Kensal Green" x1="600.7" y1="468.1" x2="604.6" y2="464.1"/>
+<line id="n-Willesden_Junction" class="node via tick line-Bakerloo" data-label="Willesden Junction" x1="578.3" y1="445.7" x2="582.3" y2="441.8"/>
+<line id="n-Harlesden" class="node via tick line-Bakerloo" data-label="Harlesden" x1="555.9" y1="423.4" x2="559.9" y2="419.4"/>
+<line id="n-Stonebridge_Park" class="node via tick line-Bakerloo" data-label="Stonebridge Park" x1="533.6" y1="401.0" x2="537.5" y2="397.0"/>
+<line id="n-Wembley_Central" class="node via tick line-Bakerloo" data-label="Wembley Central" x1="511.2" y1="378.6" x2="515.1" y2="374.7"/>
+<line id="n-North_Wembley" class="node via tick line-Bakerloo" data-label="North Wembley" x1="488.8" y1="356.2" x2="492.8" y2="352.3"/>
+<line id="n-South_Kenton" class="node via tick line-Bakerloo" data-label="South Kenton" x1="466.4" y1="333.9" x2="470.4" y2="329.9"/>
+<line id="n-Royal_Oak" class="node via tick line-Circle" data-label="Royal Oak" x1="679.9" y1="578.0" x2="679.9" y2="572.4"/>
+<line id="n-Westbourne_Park" class="node via tick line-Circle" data-label="Westbourne Park" x1="647.3" y1="578.0" x2="647.3" y2="572.4"/>
+<line id="n-Ladbroke_Grove" class="node via tick line-Circle" data-label="Ladbroke Grove" x1="614.7" y1="578.0" x2="614.7" y2="572.4"/>
+<line id="n-Latimer_Road" class="node via tick line-Circle" data-label="Latimer Road" x1="581.9" y1="578.0" x2="581.3" y2="572.5"/>
+<line id="n-Wood_Lane" class="node via tick line-Circle" data-label="Wood Lane" x1="556.5" y1="598.9" x2="552.6" y2="594.9"/>
+<line id="n-Shepherd_s_Bush_Market" class="node via tick line-Circle" data-label="Shepherd&#x27;s Bush Market" x1="533.5" y1="621.9" x2="529.5" y2="618.0"/>
+<line id="n-Goldhawk_Road" class="node via tick line-Circle" data-label="Goldhawk Road" x1="510.4" y1="645.0" x2="506.5" y2="641.0"/>
+<line id="n-Stratford" class="node via tick line-Central" data-label="Stratford" x1="1160.0" y1="580.0" x2="1164.0" y2="583.9"/>
+<line id="n-Leyton" class="node via tick line-Central" data-label="Leyton" x1="1182.4" y1="557.6" x2="1186.3" y2="561.6"/>
+<line id="n-Stepney_Green" class="node via tick line-District" data-label="Stepney Green" x1="1118.2" y1="618.9" x2="1114.2" y2="615.0"/>
+<line id="n-Whitechapel" class="node via tick line-District" data-label="Whitechapel" x1="1096.0" y1="622.7" x2="1096.0" y2="617.1"/>
+<line id="n-Hyde_Park_Corner" class="node via tick line-Piccadilly" data-label="Hyde Park Corner" x1="734.9" y1="714.2" x2="730.9" y2="710.2"/>
+<line id="n-Knightsbridge" class="node via tick line-Piccadilly" data-label="Knightsbridge" x1="712.5" y1="736.6" x2="708.6" y2="732.6"/>
+<line id="n-Clapham_North" class="node via tick line-Northern" data-label="Clapham North" x1="869.1" y1="896.0" x2="863.5" y2="896.0"/>
+<line id="n-Clapham_Common" class="node via tick line-Northern" data-label="Clapham Common" x1="869.1" y1="921.2" x2="863.5" y2="921.2"/>
+<line id="n-Clapham_South" class="node via tick line-Northern" data-label="Clapham South" x1="869.1" y1="946.3" x2="863.5" y2="946.3"/>
+<line id="n-Balham" class="node via tick line-Northern" data-label="Balham" x1="869.1" y1="971.5" x2="863.5" y2="971.5"/>
+<line id="n-Tooting_Bec" class="node via tick line-Northern" data-label="Tooting Bec" x1="869.1" y1="996.7" x2="863.5" y2="996.7"/>
+<line id="n-Tooting_Broadway" class="node via tick line-Northern" data-label="Tooting Broadway" x1="869.1" y1="1021.8" x2="863.5" y2="1021.8"/>
+<line id="n-Colliers_Wood" class="node via tick line-Northern" data-label="Colliers Wood" x1="869.1" y1="1047.0" x2="863.5" y2="1047.0"/>
+<line id="n-Vauxhall" class="node via tick line-Victoria" data-label="Vauxhall" x1="831.9" y1="833.5" x2="835.8" y2="829.6"/>
+<line id="n-Pimlico" class="node via tick line-Victoria" data-label="Pimlico" x1="794.6" y1="796.2" x2="798.5" y2="792.3"/>
+<line id="n-Bromley-By-Bow" class="node via tick line-District" data-label="Bromley-By-Bow" x1="1182.4" y1="600.3" x2="1182.4" y2="594.7"/>
+<line id="n-Bow_Road" class="node via tick line-District" data-label="Bow Road" x1="1160.0" y1="600.3" x2="1160.0" y2="594.7"/>
+<line id="n-Canning_Town" class="node via tick line-Jubilee" data-label="Canning Town" x1="1173.4" y1="633.7" x2="1169.4" y2="629.8"/>
+<line id="n-North_Greenwich" class="node via tick line-Jubilee" data-label="North Greenwich" x1="1142.0" y1="665.1" x2="1138.0" y2="661.1"/>
+<line id="n-Canary_Wharf" class="node via tick line-Jubilee" data-label="Canary Wharf" x1="1110.6" y1="696.5" x2="1106.7" y2="692.5"/>
+<line id="n-Canada_Water" class="node via tick line-Jubilee" data-label="Canada Water" x1="1079.2" y1="727.8" x2="1075.3" y2="723.9"/>
+<line id="n-Bermondsey" class="node via tick line-Jubilee" data-label="Bermondsey" x1="1047.5" y1="758.2" x2="1045.3" y2="753.1"/>
+<line id="n-Plaistow" class="node via tick line-Hammersmith___City" data-label="Plaistow" x1="1221.5" y1="604.3" x2="1221.5" y2="609.9"/>
+<line id="n-Upton_Park" class="node via tick line-Hammersmith___City" data-label="Upton Park" x1="1238.3" y1="604.3" x2="1238.3" y2="609.9"/>
+<line id="n-East_Ham" class="node via tick line-Hammersmith___City" data-label="East Ham" x1="1255.1" y1="604.3" x2="1255.1" y2="609.9"/>
+<line id="n-Colindale" class="node via tick line-Northern" data-label="Colindale" x1="737.7" y1="336.7" x2="733.7" y2="340.6"/>
+<line id="n-Hendon_Central" class="node via tick line-Northern" data-label="Hendon Central" x1="762.9" y1="361.8" x2="758.9" y2="365.8"/>
+<line id="n-Brent_Cross" class="node via tick line-Northern" data-label="Brent Cross" x1="788.0" y1="387.0" x2="784.1" y2="391.0"/>
+<line id="n-Golders_Green" class="node via tick line-Northern" data-label="Golders Green" x1="813.2" y1="412.2" x2="809.3" y2="416.1"/>
+<line id="n-Hampstead" class="node via tick line-Northern" data-label="Hampstead" x1="838.4" y1="437.3" x2="834.4" y2="441.3"/>
+<line id="n-Belsize_Park" class="node via tick line-Northern" data-label="Belsize Park" x1="863.6" y1="462.5" x2="859.6" y2="466.5"/>
+<line id="n-Chalk_Farm" class="node via tick line-Northern" data-label="Chalk Farm" x1="888.7" y1="487.7" x2="884.8" y2="491.6"/>
+<line id="n-Mornington_Crescent" class="node via tick line-Northern" data-label="Mornington Crescent" x1="891.5" y1="546.4" x2="885.9" y2="546.4"/>
+<line id="n-Queensbury" class="node via tick line-Jubilee" data-label="Queensbury" x1="667.8" y1="333.9" x2="662.2" y2="333.9"/>
+<line id="n-Kingsbury" class="node via tick line-Jubilee" data-label="Kingsbury" x1="667.8" y1="356.2" x2="662.2" y2="356.2"/>
+<line id="n-Covent_Garden" class="node via tick line-Piccadilly" data-label="Covent Garden" x1="889.6" y1="691.5" x2="888.7" y2="686.0"/>
+<line id="n-Temple" class="node via tick line-Circle" data-label="Temple" x1="881.2" y1="738.6" x2="881.2" y2="744.2"/>
+<line id="n-Blackfriars" class="node via tick line-Circle" data-label="Blackfriars" x1="915.7" y1="738.6" x2="915.7" y2="744.2"/>
+<line id="n-Mansion_House" class="node via tick line-Circle" data-label="Mansion House" x1="950.2" y1="738.6" x2="950.2" y2="744.2"/>
+<line id="n-Cannon_Street" class="node via tick line-Circle" data-label="Cannon Street" x1="978.4" y1="719.6" x2="982.4" y2="723.6"/>
+<line id="n-Monument" class="node via tick line-Circle" data-label="Monument" x1="1002.8" y1="695.2" x2="1006.8" y2="699.2"/>
+<line id="n-Rickmansworth" class="node via tick line-Metropolitan" data-label="Rickmansworth" x1="242.7" y1="199.6" x2="246.7" y2="195.7"/>
+<line id="n-Chorleywood" class="node via tick line-Metropolitan" data-label="Chorleywood" x1="220.3" y1="177.3" x2="224.3" y2="173.3"/>
+<line id="n-Croxley" class="node via tick line-Metropolitan" data-label="Croxley" x1="265.1" y1="188.4" x2="270.7" y2="188.4"/>
+<line id="n-Northwood" class="node via tick line-Metropolitan" data-label="Northwood" x1="291.9" y1="248.9" x2="288.0" y2="252.8"/>
+<line id="n-Northwood_Hills" class="node via tick line-Metropolitan" data-label="Northwood Hills" x1="318.8" y1="275.7" x2="314.8" y2="279.7"/>
+<line id="n-Pinner" class="node via tick line-Metropolitan" data-label="Pinner" x1="345.6" y1="302.5" x2="341.7" y2="306.5"/>
+<line id="n-North_Harrow" class="node via tick line-Metropolitan" data-label="North Harrow" x1="372.5" y1="329.4" x2="368.5" y2="333.4"/>
+<line id="n-Debden" class="node via tick line-Central" data-label="Debden" x1="1255.1" y1="395.4" x2="1251.1" y2="391.4"/>
+<line id="n-Loughton" class="node via tick line-Central" data-label="Loughton" x1="1238.3" y1="412.2" x2="1234.3" y2="408.2"/>
+<line id="n-Buckhurst_Hill" class="node via tick line-Central" data-label="Buckhurst Hill" x1="1221.5" y1="429.0" x2="1217.6" y2="425.0"/>
+<line id="n-West_Harrow" class="node via tick line-Metropolitan" data-label="West Harrow" x1="365.8" y1="356.2" x2="365.8" y2="361.8"/>
+<line id="n-Elephant___Castle" class="node via tick line-Northern" data-label="Elephant &amp; Castle" x1="920.1" y1="803.7" x2="920.1" y2="809.3"/>
+<line id="n-Borough" class="node via tick line-Northern" data-label="Borough" x1="967.4" y1="795.0" x2="971.3" y2="798.9"/>
+<line id="n-Oval" class="node via tick line-Northern" data-label="Oval" x1="869.1" y1="837.3" x2="863.5" y2="837.3"/>
+<line id="n-Sloane_Square" class="node via tick line-Circle" data-label="Sloane Square" x1="723.7" y1="761.0" x2="723.7" y2="766.6"/>
+<line id="n-Goodge_Street" class="node via tick line-Northern" data-label="Goodge Street" x1="869.1" y1="613.5" x2="874.7" y2="613.5"/>
+<line id="n-St__James_s_Park" class="node via tick line-Circle" data-label="St. James&#x27;s Park" x1="790.8" y1="761.0" x2="790.8" y2="766.6"/>
+<line id="n-Northwick_Park" class="node via tick line-Metropolitan" data-label="Northwick Park" x1="491.9" y1="356.2" x2="491.9" y2="361.8"/>
+<line id="n-Preston_Road" class="node via tick line-Metropolitan" data-label="Preston Road" x1="584.5" y1="356.2" x2="584.5" y2="361.8"/>
+<line id="n-Ickenham" class="node via tick line-Metropolitan" data-label="Ickenham" x1="224.8" y1="358.2" x2="224.8" y2="363.8"/>
+<line id="n-Ruislip" class="node via tick line-Metropolitan" data-label="Ruislip" x1="251.7" y1="358.2" x2="251.7" y2="363.8"/>
+<line id="n-Ruislip_Manor" class="node via tick line-Metropolitan" data-label="Ruislip Manor" x1="278.5" y1="358.2" x2="278.5" y2="363.8"/>
+<line id="n-Eastcote" class="node via tick line-Metropolitan" data-label="Eastcote" x1="305.4" y1="358.2" x2="305.4" y2="363.8"/>
+<line id="n-Kew_Gardens" class="node via tick line-District" data-label="Kew Gardens" x1="421.7" y1="714.2" x2="427.3" y2="714.2"/>
+<line id="n-Gunnersbury" class="node via tick line-District" data-label="Gunnersbury" x1="421.7" y1="691.8" x2="427.3" y2="691.8"/>
+<line id="n-Wanstead" class="node via tick line-Central" data-label="Wanstead" x1="1229.1" y1="535.2" x2="1229.1" y2="540.8"/>
+<line id="n-Redbridge" class="node via tick line-Central" data-label="Redbridge" x1="1253.6" y1="535.2" x2="1253.6" y2="540.8"/>
+<line id="n-Gants_Hill" class="node via tick line-Central" data-label="Gants Hill" x1="1278.0" y1="535.2" x2="1278.0" y2="540.8"/>
+<line id="n-Newbury_Park" class="node via tick line-Central" data-label="Newbury Park" x1="1294.0" y1="527.1" x2="1299.6" y2="527.8"/>
+<line id="n-Barkingside" class="node via tick line-Central" data-label="Barkingside" x1="1294.2" y1="502.7" x2="1299.8" y2="502.7"/>
+<line id="n-Fairlop" class="node via tick line-Central" data-label="Fairlop" x1="1294.2" y1="478.3" x2="1299.8" y2="478.3"/>
+<line id="n-Hainault" class="node via tick line-Central" data-label="Hainault" x1="1294.0" y1="453.9" x2="1299.6" y2="453.1"/>
+<line id="n-Grange_Hill" class="node via tick line-Central" data-label="Grange Hill" x1="1278.0" y1="445.7" x2="1278.0" y2="440.1"/>
+<line id="n-Chigwell" class="node via tick line-Central" data-label="Chigwell" x1="1253.6" y1="445.7" x2="1253.6" y2="440.1"/>
+<line id="n-Roding_Valley" class="node via tick line-Central" data-label="Roding Valley" x1="1229.1" y1="445.7" x2="1229.1" y2="440.1"/>
+<line id="n-Snaresbrook" class="node via tick line-Central" data-label="Snaresbrook" x1="1204.7" y1="505.4" x2="1210.3" y2="505.4"/>
+<line id="n-South_Woodford" class="node via tick line-Central" data-label="South Woodford" x1="1204.7" y1="475.6" x2="1210.3" y2="475.6"/>
+<line id="n-South_Ruislip" class="node via tick line-Central" data-label="South Ruislip" x1="261.4" y1="557.6" x2="261.4" y2="563.2"/>
+<line id="n-Northolt" class="node via tick line-Central" data-label="Northolt" x1="302.4" y1="557.6" x2="302.4" y2="563.2"/>
+<line id="n-Greenford" class="node via tick line-Central" data-label="Greenford" x1="343.4" y1="557.6" x2="343.4" y2="563.2"/>
+<line id="n-Perivale" class="node via tick line-Central" data-label="Perivale" x1="384.4" y1="557.6" x2="384.4" y2="563.2"/>
+<line id="n-Hanger_Lane" class="node via tick line-Central" data-label="Hanger Lane" x1="425.4" y1="557.6" x2="425.4" y2="563.2"/>
+<line id="n-Woodside_Park" class="node via tick line-Northern" data-label="Woodside Park" x1="913.9" y1="333.9" x2="908.3" y2="333.9"/>
+<line id="n-West_Finchley" class="node via tick line-Northern" data-label="West Finchley" x1="913.9" y1="356.2" x2="908.3" y2="356.2"/>
+<line id="n-Finchley_Central" class="node via tick line-Northern" data-label="Finchley Central" x1="913.9" y1="378.6" x2="908.3" y2="378.6"/>
+<line id="n-East_Finchley" class="node via tick line-Northern" data-label="East Finchley" x1="913.9" y1="401.0" x2="908.3" y2="401.0"/>
+<line id="n-Highgate" class="node via tick line-Northern" data-label="Highgate" x1="913.9" y1="423.4" x2="908.3" y2="423.4"/>
+<line id="n-Archway" class="node via tick line-Northern" data-label="Archway" x1="913.9" y1="445.7" x2="908.3" y2="445.7"/>
+<line id="n-Tufnell_Park" class="node via tick line-Northern" data-label="Tufnell Park" x1="913.9" y1="468.1" x2="908.3" y2="468.1"/>
+<line id="n-Kentish_Town" class="node via tick line-Northern" data-label="Kentish Town" x1="913.9" y1="490.5" x2="908.3" y2="490.5"/>
+<line id="n-Upminster_Bridge" class="node via tick line-District" data-label="Upminster Bridge" x1="1448.0" y1="602.3" x2="1448.0" y2="596.7"/>
+<line id="n-Hornchurch" class="node via tick line-District" data-label="Hornchurch" x1="1422.9" y1="602.3" x2="1422.9" y2="596.7"/>
+<line id="n-Elm_Park" class="node via tick line-District" data-label="Elm Park" x1="1397.7" y1="602.3" x2="1397.7" y2="596.7"/>
+<line id="n-Dagenham_East" class="node via tick line-District" data-label="Dagenham East" x1="1372.5" y1="602.3" x2="1372.5" y2="596.7"/>
+<line id="n-Dagenham_Heathway" class="node via tick line-District" data-label="Dagenham Heathway" x1="1347.4" y1="602.3" x2="1347.4" y2="596.7"/>
+<line id="n-Becontree" class="node via tick line-District" data-label="Becontree" x1="1322.2" y1="602.3" x2="1322.2" y2="596.7"/>
+<line id="n-Upney" class="node via tick line-District" data-label="Upney" x1="1297.0" y1="602.3" x2="1297.0" y2="596.7"/>
+<line id="n-Wimbledon_Park" class="node via tick line-District" data-label="Wimbledon Park" x1="645.4" y1="935.1" x2="651.0" y2="935.1"/>
+<line id="n-Southfields" class="node via tick line-District" data-label="Southfields" x1="645.4" y1="910.0" x2="651.0" y2="910.0"/>
+<line id="n-East_Putney" class="node via tick line-District" data-label="East Putney" x1="645.4" y1="884.8" x2="651.0" y2="884.8"/>
+<line id="n-Putney_Bridge" class="node via tick line-District" data-label="Putney Bridge" x1="645.4" y1="859.6" x2="651.0" y2="859.6"/>
+<line id="n-Parsons_Green" class="node via tick line-District" data-label="Parsons Green" x1="645.4" y1="834.5" x2="651.0" y2="834.5"/>
+<line id="n-Fulham_Broadway" class="node via tick line-District" data-label="Fulham Broadway" x1="645.4" y1="809.3" x2="651.0" y2="809.3"/>
+<line id="n-West_Brompton" class="node via tick line-District" data-label="West Brompton" x1="645.4" y1="784.1" x2="651.0" y2="784.1"/>
+</g>
+<g id="labels">
+<g id="l-Chalfont___Latimer" class="label label-node" data-owner="Chalfont &amp; Latimer">
+<text x="204.7" y="146.5" text-anchor="start">Chalfont &amp; Latimer</text>
+</g>
+<g id="l-Watford" class="label label-node" data-owner="Watford">
+<text x="271.8" y="157.1" text-anchor="start">Watford</text>
+</g>
+<g id="l-Moor_Park" class="label label-node" data-owner="Moor Park">
+<text x="271.8" y="213.6" text-anchor="start">Moor Park</text>
+</g>
+<g id="l-Burnt_Oak" class="label label-node" data-owner="Burnt Oak">
+<text x="719.2" y="303.1" text-anchor="start">Burnt Oak</text>
+</g>
+<g id="l-Canons_Park" class="label label-node" data-owner="Canons Park">
+<text x="661.1" y="313.7" text-anchor="end">Canons Park</text>
+</g>
+<g id="l-Kenton" class="label label-node" data-owner="Kenton">
+<text x="450.8" y="303.1" text-anchor="start">Kenton</text>
+</g>
+<g id="l-Totteridge___Whetstone" class="label label-node" data-owner="Totteridge &amp; Whetstone">
+<text x="920.6" y="313.7" text-anchor="start">Totteridge &amp; Whetstone</text>
+</g>
+<g id="l-Harrow-on-the-Hill" class="label label-node" data-owner="Harrow-on-the-Hill">
+<text x="399.3" y="369.1" text-anchor="middle">Harrow-on-the-Hill</text>
+</g>
+<g id="l-Hillingdon" class="label label-node" data-owner="Hillingdon">
+<text x="198.0" y="347.8" text-anchor="middle">Hillingdon</text>
+</g>
+<g id="l-Rayners_Lane" class="label label-node" data-owner="Rayners Lane">
+<text x="325.5" y="369.1" text-anchor="end">Rayners Lane</text>
+</g>
+<g id="l-Oakwood" class="label label-node" data-owner="Oakwood">
+<text x="965.3" y="380.8" text-anchor="start">Oakwood</text>
+</g>
+<g id="l-Theydon_Bois" class="label label-node" data-owner="Theydon Bois">
+<text x="1265.1" y="370.2" text-anchor="end">Theydon Bois</text>
+</g>
+<g id="l-Wembley_Park" class="label label-node" data-owner="Wembley Park">
+<text x="674.5" y="370.2" text-anchor="start">Wembley Park</text>
+</g>
+<g id="l-Walthamstow_Central" class="label label-node" data-owner="Walthamstow Central">
+<text x="1032.5" y="458.6" text-anchor="start">Walthamstow Central</text>
+</g>
+<g id="l-Woodford" class="label label-node" data-owner="Woodford">
+<text x="1198.0" y="437.3" text-anchor="end">Woodford</text>
+</g>
+<g id="l-Finchley_Road" class="label label-node" data-owner="Finchley Road">
+<text x="764.0" y="459.7" text-anchor="start">Finchley Road</text>
+</g>
+<g id="l-Camden_Town" class="label label-node" data-owner="Camden Town">
+<text x="907.2" y="515.0" text-anchor="end">Camden Town</text>
+</g>
+<g id="l-Finsbury_Park" class="label label-node" data-owner="Finsbury Park">
+<text x="965.3" y="515.0" text-anchor="start">Finsbury Park</text>
+</g>
+<g id="l-Baker_Street" class="label label-node" data-owner="Baker Street">
+<text x="764.0" y="526.8" text-anchor="start">Baker Street</text>
+</g>
+<g id="l-Leytonstone" class="label label-node" data-owner="Leytonstone">
+<text x="1211.4" y="548.0" text-anchor="start">Leytonstone</text>
+</g>
+<g id="l-Edgware_Road" class="label label-node conflict" data-owner="Edgware Road">
+<text x="728.2" y="549.2" text-anchor="end">Edgware Road</text>
+</g>
+<g id="l-North_Acton" class="label label-node" data-owner="North Acton">
+<text x="459.7" y="549.2" text-anchor="end">North Acton</text>
+</g>
+<g id="l-Ruislip_Gardens" class="label label-node" data-owner="Ruislip Gardens">
+<text x="220.3" y="570.4" text-anchor="middle">Ruislip Gardens</text>
+</g>
+<g id="l-Euston" class="label label-node conflict" data-owner="Euston">
+<text x="920.6" y="571.5" text-anchor="start">Euston</text>
+</g>
+<g id="l-King_s_Cross_St_Pancras" class="label label-node conflict" data-owner="King&#x27;s Cross St Pancras">
+<text x="943.0" y="571.5" text-anchor="start">King&#x27;s Cross St Pancras</text>
+</g>
+<g id="l-Paddington" class="label label-node" data-owner="Paddington">
+<text x="719.2" y="582.2" text-anchor="start">Paddington</text>
+</g>
+<g id="l-Warren_Street" class="label label-node" data-owner="Warren Street">
+<text x="862.4" y="571.5" text-anchor="end">Warren Street</text>
+</g>
+<g id="l-West_Acton" class="label label-node" data-owner="West Acton">
+<text x="437.4" y="571.5" text-anchor="end">West Acton</text>
+</g>
+<g id="l-Barking" class="label label-node" data-owner="Barking">
+<text x="1271.9" y="593.9" text-anchor="middle">Barking</text>
+</g>
+<g id="l-Mile_End" class="label label-node" data-owner="Mile End">
+<text x="1144.3" y="615.2" text-anchor="start">Mile End</text>
+</g>
+<g id="l-Upminster" class="label label-node" data-owner="Upminster">
+<text x="1473.2" y="593.9" text-anchor="middle">Upminster</text>
+</g>
+<g id="l-West_Ham" class="label label-node" data-owner="West Ham">
+<text x="1204.7" y="593.9" text-anchor="middle">West Ham</text>
+</g>
+<g id="l-Aldgate_East" class="label label-node" data-owner="Aldgate East">
+<text x="1070.5" y="616.3" text-anchor="middle">Aldgate East</text>
+</g>
+<g id="l-Ealing_Broadway" class="label label-node" data-owner="Ealing Broadway">
+<text x="303.1" y="637.5" text-anchor="end">Ealing Broadway</text>
+</g>
+<g id="l-Liverpool_Street" class="label label-node conflict" data-owner="Liverpool Street">
+<text x="1032.5" y="637.5" text-anchor="start">Liverpool Street</text>
+</g>
+<g id="l-Moorgate" class="label label-node" data-owner="Moorgate">
+<text x="996.7" y="637.5" text-anchor="end">Moorgate</text>
+</g>
+<g id="l-Aldgate" class="label label-node conflict" data-owner="Aldgate">
+<text x="1032.5" y="649.3" text-anchor="start">Aldgate</text>
+</g>
+<g id="l-Bank" class="label label-node" data-owner="Bank">
+<text x="1010.1" y="659.9" text-anchor="start">Bank</text>
+</g>
+<g id="l-Bond_Street" class="label label-node" data-owner="Bond Street">
+<text x="750.6" y="638.7" text-anchor="end">Bond Street</text>
+</g>
+<g id="l-Ealing_Common" class="label label-node" data-owner="Ealing Common">
+<text x="338.9" y="649.3" text-anchor="start">Ealing Common</text>
+</g>
+<g id="l-Holborn" class="label label-node" data-owner="Holborn">
+<text x="929.6" y="638.7" text-anchor="end">Holborn</text>
+</g>
+<g id="l-Notting_Hill_Gate" class="label label-node" data-owner="Notting Hill Gate">
+<text x="638.7" y="638.7" text-anchor="end">Notting Hill Gate</text>
+</g>
+<g id="l-Oxford_Circus" class="label label-node conflict" data-owner="Oxford Circus">
+<text x="808.7" y="649.3" text-anchor="start">Oxford Circus</text>
+</g>
+<g id="l-Tottenham_Court_Road" class="label label-node conflict" data-owner="Tottenham Court Road">
+<text x="869.1" y="659.9" text-anchor="middle">Tottenham Court Road</text>
+</g>
+<g id="l-Acton_Town" class="label label-node" data-owner="Acton Town">
+<text x="361.3" y="661.0" text-anchor="start">Acton Town</text>
+</g>
+<g id="l-Hammersmith" class="label label-node" data-owner="Hammersmith">
+<text x="495.5" y="671.7" text-anchor="start">Hammersmith</text>
+</g>
+<g id="l-Heathrow_Terminals_2___3" class="label label-node" data-owner="Heathrow Terminals 2 &amp; 3">
+<text x="153.2" y="661.0" text-anchor="middle">Heathrow Terminals 2 &amp; 3</text>
+</g>
+<g id="l-Tower_Hill" class="label label-node" data-owner="Tower Hill">
+<text x="1032.5" y="671.7" text-anchor="start">Tower Hill</text>
+</g>
+<g id="l-Turnham_Green" class="label label-node" data-owner="Turnham Green">
+<text x="428.4" y="682.3" text-anchor="start">Turnham Green</text>
+</g>
+<g id="l-Green_Park" class="label label-node" data-owner="Green Park">
+<text x="750.6" y="683.4" text-anchor="end">Green Park</text>
+</g>
+<g id="l-Leicester_Square" class="label label-node" data-owner="Leicester Square">
+<text x="831.1" y="704.7" text-anchor="start">Leicester Square</text>
+</g>
+<g id="l-Piccadilly_Circus" class="label label-node conflict" data-owner="Piccadilly Circus">
+<text x="808.7" y="683.4" text-anchor="start">Piccadilly Circus</text>
+</g>
+<g id="l-Charing_Cross" class="label label-node" data-owner="Charing Cross">
+<text x="831.1" y="716.4" text-anchor="start">Charing Cross</text>
+</g>
+<g id="l-Embankment" class="label label-node" data-owner="Embankment">
+<text x="853.5" y="728.1" text-anchor="start">Embankment</text>
+</g>
+<g id="l-High_Street_Kensington" class="label label-node" data-owner="High Street Kensington">
+<text x="638.7" y="728.1" text-anchor="end">High Street Kensington</text>
+</g>
+<g id="l-Kensington__Olympia_" class="label label-node conflict" data-owner="Kensington (Olympia)">
+<text x="616.3" y="749.4" text-anchor="end">Kensington (Olympia)</text>
+</g>
+<g id="l-Richmond" class="label label-node" data-owner="Richmond">
+<text x="428.4" y="738.8" text-anchor="start">Richmond</text>
+</g>
+<g id="l-Barons_Court" class="label label-node" data-owner="Barons Court">
+<text x="571.6" y="771.8" text-anchor="end">Barons Court</text>
+</g>
+<g id="l-Earl_s_Court" class="label label-node" data-owner="Earl&#x27;s Court">
+<text x="652.1" y="771.8" text-anchor="start">Earl&#x27;s Court</text>
+</g>
+<g id="l-Gloucester_Road" class="label label-node conflict" data-owner="Gloucester Road">
+<text x="674.5" y="750.5" text-anchor="start">Gloucester Road</text>
+</g>
+<g id="l-London_Bridge" class="label label-node" data-owner="London Bridge">
+<text x="996.7" y="750.5" text-anchor="end">London Bridge</text>
+</g>
+<g id="l-South_Kensington" class="label label-node" data-owner="South Kensington">
+<text x="696.9" y="771.8" text-anchor="start">South Kensington</text>
+</g>
+<g id="l-Victoria" class="label label-node" data-owner="Victoria">
+<text x="764.0" y="750.5" text-anchor="start">Victoria</text>
+</g>
+<g id="l-Waterloo" class="label label-node" data-owner="Waterloo">
+<text x="875.9" y="750.5" text-anchor="start">Waterloo</text>
+</g>
+<g id="l-Westminster" class="label label-node" data-owner="Westminster">
+<text x="817.7" y="771.8" text-anchor="end">Westminster</text>
+</g>
+<g id="l-Lambeth_North" class="label label-node" data-owner="Lambeth North">
+<text x="898.2" y="772.9" text-anchor="start">Lambeth North</text>
+</g>
+<g id="l-Kennington" class="label label-node" data-owner="Kennington">
+<text x="862.4" y="816.5" text-anchor="end">Kennington</text>
+</g>
+<g id="l-Nine_Elms" class="label label-node" data-owner="Nine Elms">
+<text x="779.7" y="816.5" text-anchor="middle">Nine Elms</text>
+</g>
+<g id="l-Stockwell" class="label label-node" data-owner="Stockwell">
+<text x="875.9" y="873.0" text-anchor="start">Stockwell</text>
+</g>
+<g id="l-Brixton" class="label label-node" data-owner="Brixton">
+<text x="898.2" y="884.8" text-anchor="start">Brixton</text>
+</g>
+<g id="l-Wimbledon" class="label label-node" data-owner="Wimbledon">
+<text x="652.1" y="962.5" text-anchor="start">Wimbledon</text>
+</g>
+<g id="l-South_Wimbledon" class="label label-node" data-owner="South Wimbledon">
+<text x="875.9" y="1074.4" text-anchor="start">South Wimbledon</text>
+</g>
+</g>
+</svg>

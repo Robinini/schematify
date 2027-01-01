@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="314" height="510" viewBox="0 0 314 510">
+<defs>
+<style>
+svg { font-family: Helvetica, Arial, sans-serif; }
+.background { fill: white; }
+.title { font-size: 16px; font-weight: bold; }
+.edge { fill: none; stroke-width: 4.0; stroke-linejoin: round; stroke-linecap: round; }
+.edge.context { stroke-width: 2.4; opacity: 0.6; }
+.line-East_brook { stroke: #e377c2; }
+.line-Lake_outflow { stroke: #637939; }
+.line-River { stroke: #1f5fa8; }
+.line-West_brook { stroke: #17becf; }
+.line-Wood_creek { stroke: #7f7f7f; }
+.symbol { fill: white; stroke: black; stroke-width: 1.2; }
+.symbol.via { stroke-width: 0.8; }
+.symbol.interchange { stroke-width: 2.0; vector-effect: non-scaling-stroke; }
+.tick { fill: none; stroke-width: 3.2; stroke-linecap: butt; }
+.block-outline { stroke: black; stroke-width: 10.4; stroke-linecap: round; }
+.block-fill { stroke: white; stroke-width: 8.0; stroke-linecap: round; }
+.label { font-size: 9.0px; }
+.label-block { font-size: 9.0px; }
+.label-via { font-size: 9.0px; }
+.label-box { fill: none; stroke: #999; stroke-width: 0.6; }
+.label.conflict text { fill: #b00; }
+</style>
+<g id="sym-station" class="symbol-def"><circle r="4.4" class="symbol"/></g>
+</defs>
+<rect class="background" width="100%" height="100%"/>
+<text class="title" x="12" y="22">Schematic: directions=&quot;comb&quot;, flow=&quot;down&quot;</text>
+<g id="edges">
+<polyline id="e-Source-Mill" class="edge line-River" data-from="Source" data-to="Mill" data-lines="River" points="198.6,63.1 198.6,104.5 198.6,145.9"/>
+<polyline id="e-Mill-Bridge" class="edge line-River" data-from="Mill" data-to="Bridge" data-lines="River" points="198.6,145.9 198.6,187.2 198.6,228.6"/>
+<polyline id="e-Bridge-Weir" class="edge line-River" data-from="Bridge" data-to="Weir" data-lines="River" points="198.6,228.6 198.6,270.0 198.6,311.4"/>
+<polyline id="e-Weir-Town" class="edge line-River" data-from="Weir" data-to="Town" data-lines="River" points="198.6,311.4 198.6,352.8 198.6,394.1"/>
+<polyline id="e-Town-Mouth" class="edge line-River" data-from="Town" data-to="Mouth" data-lines="River" points="198.6,394.1 198.6,435.5 198.6,476.9"/>
+<polyline id="e-Fen-Moor" class="edge line-West_brook" data-from="Fen" data-to="Moor" data-lines="West brook" points="33.1,228.6 74.5,228.6 115.9,228.6"/>
+<polyline id="e-Moor-Bridge" class="edge line-West_brook" data-from="Moor" data-to="Bridge" data-lines="West brook" points="115.9,228.6 157.2,228.6 198.6,228.6"/>
+<polyline id="e-Brook-Hill" class="edge line-East_brook" data-from="Brook" data-to="Hill" data-lines="East brook" points="281.4,228.6 281.4,270.0 281.4,311.4"/>
+<polyline id="e-Hill-Weir" class="edge line-East_brook" data-from="Hill" data-to="Weir" data-lines="East brook" points="281.4,311.4 240.0,311.4 198.6,311.4"/>
+<polyline id="e-Wood-Town" class="edge line-Wood_creek" data-from="Wood" data-to="Town" data-lines="Wood creek" points="115.9,394.1 157.2,394.1 198.6,394.1"/>
+<polyline id="e-Lake-Mouth" class="edge line-Lake_outflow" data-from="Lake" data-to="Mouth" data-lines="Lake outflow" points="281.4,476.9 240.0,476.9 198.6,476.9"/>
+</g>
+<g id="nodes">
+<use id="n-Source" href="#sym-station" xlink:href="#sym-station" x="198.6" y="63.1" class="node kind-station" data-label="Source"/>
+<use id="n-Mill" href="#sym-station" xlink:href="#sym-station" x="198.6" y="145.9" class="node kind-station" data-label="Mill"/>
+<use id="n-Bridge" href="#sym-station" xlink:href="#sym-station" x="198.6" y="228.6" class="node kind-station" data-label="Bridge"/>
+<use id="n-Weir" href="#sym-station" xlink:href="#sym-station" x="198.6" y="311.4" class="node kind-station" data-label="Weir"/>
+<use id="n-Town" href="#sym-station" xlink:href="#sym-station" x="198.6" y="394.1" class="node kind-station" data-label="Town"/>
+<use id="n-Mouth" href="#sym-station" xlink:href="#sym-station" x="198.6" y="476.9" class="node kind-station" data-label="Mouth"/>
+<use id="n-Fen" href="#sym-station" xlink:href="#sym-station" x="33.1" y="228.6" class="node kind-station" data-label="Fen"/>
+<use id="n-Moor" href="#sym-station" xlink:href="#sym-station" x="115.9" y="228.6" class="node kind-station" data-label="Moor"/>
+<use id="n-Brook" href="#sym-station" xlink:href="#sym-station" x="281.4" y="228.6" class="node kind-station" data-label="Brook"/>
+<use id="n-Hill" href="#sym-station" xlink:href="#sym-station" x="281.4" y="311.4" class="node kind-station" data-label="Hill"/>
+<use id="n-Wood" href="#sym-station" xlink:href="#sym-station" x="115.9" y="394.1" class="node kind-station" data-label="Wood"/>
+<use id="n-Lake" href="#sym-station" xlink:href="#sym-station" x="281.4" y="476.9" class="node kind-station" data-label="Lake"/>
+</g>
+<g id="labels">
+<text id="l-Source" class="label label-node" x="205.0" y="57.7">Source</text>
+<text id="l-Mill" class="label label-node" x="205.0" y="140.5">Mill</text>
+<text id="l-Bridge" class="label label-node" x="205.0" y="223.2">Bridge</text>
+<text id="l-Weir" class="label label-node" x="205.0" y="306.0">Weir</text>
+<text id="l-Town" class="label label-node" x="205.0" y="388.7">Town</text>
+<text id="l-Mouth" class="label label-node" x="205.0" y="471.5">Mouth</text>
+<text id="l-Fen" class="label label-node" x="39.5" y="223.2">Fen</text>
+<text id="l-Moor" class="label label-node" x="122.3" y="223.2">Moor</text>
+<text id="l-Brook" class="label label-node" x="287.8" y="223.2">Brook</text>
+<text id="l-Hill" class="label label-node" x="287.8" y="306.0">Hill</text>
+<text id="l-Wood" class="label label-node" x="122.3" y="388.7">Wood</text>
+<text id="l-Lake" class="label label-node" x="287.8" y="471.5">Lake</text>
+</g>
+</svg>
